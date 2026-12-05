@@ -741,7 +741,7 @@ const prepareDist = async () => {
   await ensureDir(DIST_JS);
 };
 
-const buildDist = async () => {
+const buildDist = async ({ writeRootSeo = true } = {}) => {
   const [products, travelKits] = await Promise.all([
     readJson("data/products.json"),
     readJson("data/travel-kits.json"),
@@ -750,7 +750,9 @@ const buildDist = async () => {
 
   await emptyDir(DIST);
   await prepareDist();
-  await generateSeoFiles(ROOT, sitemapContext);
+  if (writeRootSeo) {
+    await generateSeoFiles(ROOT, sitemapContext);
+  }
   await Promise.all([
     buildCss(),
     buildJs(),
@@ -823,6 +825,9 @@ if (isMainModule) {
       );
     case "build":
       await buildDist();
+      break;
+    case "preview":
+      await buildDist({ writeRootSeo: false });
       break;
     default:
       throw new Error(`Unknown build-dist command: ${command}`);

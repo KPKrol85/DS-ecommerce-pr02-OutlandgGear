@@ -44,6 +44,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Centralized browser-side detail metadata updates for products and travel kits.
 - Centralized Tab focus wrapping for the mobile navigation drawer and legal modal.
 - Centralized client-side validation setup and BFCache submit-state restoration across contact, checkout, and newsletter forms.
+- Scoped local and Playwright preview builds to `dist/` to preserve tracked root SEO files.
 
 ### Fixed
 

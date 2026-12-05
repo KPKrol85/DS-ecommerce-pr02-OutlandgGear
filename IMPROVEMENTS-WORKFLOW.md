@@ -13,13 +13,9 @@ The repository uses a tracked npm lockfile, a local preview of the production ou
 
 ### IMP-WORKFLOW-01 — Build previews into `dist/` only
 
-- **Affected workflow:** Local production preview and Playwright server startup.
-- **Evidence:** `package.json:36-38`, `playwright.config.js:21-27`, `scripts/build-dist.mjs:744-761`, `scripts/build-dist.mjs:809-818`, `netlify.toml:1-3`, `docs/archive/audits/AUDIT-2026-08-01.md:66-69`.
-- **Current workflow:** `build:preview` and Playwright's server startup both invoke the full build. It generates `robots.txt` and `sitemap.xml` in the repository root and in `dist/`. Git tracks the root copies. The archived audit skipped a full build because it could rewrite those files.
-- **Proposed improvement:** Give preview startup a build mode that writes the complete site to `dist/` only, and use that path when Playwright starts its own server.
-- **Expected practical value:** Maintainers can preview or test HTML, data, and route changes in their working copy without refreshing tracked SEO snapshots as a side effect.
-- **Implementation scope:** Limit the change to the existing build and preview entry points, Playwright startup, and the corresponding README instructions. Keep the standard production build and explicit `build:seo` command responsible for refreshing both copies.
-- **Acceptance criteria:** In an isolated checkout, the local preview and Playwright startup leave the contents and modification times of both tracked SEO files unchanged. Their `dist/` output matches the standard build for the same inputs, including the generated SEO files. The standard build and `build:seo` still refresh both locations.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Local preview and Playwright server startup use the shared build pipeline to generate the complete site in `dist/` while preserving the tracked root SEO files.
+- **Verification:** On Windows with Node.js 22, both preview startups preserved the root SEO file hashes and modification times, and the focused Playwright catalog spec passed. All 146 `dist/` files matched production by relative path and SHA-256, and controlled timestamps confirmed that `build` and `build:seo` refresh both SEO locations. All 49 build tests and the syntax, ESLint, Prettier, and Git diff checks passed.
 - **Impact:** High
 - **Effort:** Medium
 

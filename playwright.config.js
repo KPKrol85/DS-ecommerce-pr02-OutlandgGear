@@ -19,7 +19,7 @@ module.exports = defineConfig({
     ignoreHTTPSErrors: true,
   },
   webServer: {
-    command: "npm run build && node scripts/preview-dist.mjs",
+    command: "npm run build:preview",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: true,
     stdout: "pipe",

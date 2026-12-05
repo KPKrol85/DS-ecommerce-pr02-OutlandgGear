@@ -94,7 +94,7 @@ npm ci
 
 ### Development lokalny
 
-Pełny podgląd lokalny buduje `dist/` i uruchamia serwer pod adresem `http://127.0.0.1:4173`:
+Podgląd lokalny odtwarza `dist/`, zapisuje pliki SEO wyłącznie w tym katalogu i uruchamia serwer pod adresem `http://127.0.0.1:4173`.
 
 ```bash
 npm run build:preview
@@ -113,7 +113,7 @@ npm run watch:js
 npm run build
 ```
 
-Build czyści i odtwarza `dist/`, generuje `css/main.min.css` i `js/app.min.js`, kopiuje `assets/` oraz `data/` z pominięciem `assets/img-src/`, osadza partiale, tworzy prerenderowane strony szczegółowe i generuje pliki SEO.
+Build czyści i odtwarza `dist/`, generuje `css/main.min.css` i `js/app.min.js`, kopiuje `assets/` oraz `data/` z pominięciem `assets/img-src/`, osadza partiale i tworzy prerenderowane strony szczegółowe. Zarówno `npm run build`, jak i `npm run build:seo` odświeżają `robots.txt` i `sitemap.xml` w katalogu głównym repozytorium i w `dist/`.
 
 Optymalizacja obrazów jest osobnym krokiem i nie jest uruchamiana przez `npm run build`. Po zmianie plików w `assets/img-src/` należy najpierw odtworzyć `assets/img/`, a następnie wykonać build:
 
@@ -128,7 +128,7 @@ npm run build
 npm run qa:a11y
 ```
 
-Polecenie Playwright automatycznie wykonuje build, uruchamia podgląd i przeprowadza skany axe w Chromium dla 11 skonfigurowanych tras, w tym strony głównej, katalogu, produktu, koszyka, checkoutu, kontaktu, kompletu podróżnego i stron prawnych. Workflow `.github/workflows/accessibility-ci.yml` uruchamia ten sam audyt dla pull requestów i zmian wysyłanych do gałęzi `main`.
+Gdy Playwright sam uruchamia serwer, używa `npm run build:preview`. Polecenie `npm run qa:a11y` przeprowadza skany axe w Chromium dla 11 skonfigurowanych tras, w tym strony głównej, katalogu, produktu, koszyka, checkoutu, kontaktu, kompletu podróżnego i stron prawnych. Workflow `.github/workflows/accessibility-ci.yml` uruchamia ten sam audyt dla pull requestów i zmian wysyłanych do gałęzi `main`.
 
 ### Wdrożenie
 
@@ -281,7 +281,7 @@ npm ci
 
 ### Local Development
 
-The complete local preview builds `dist/` and starts a server at `http://127.0.0.1:4173`:
+The local preview rebuilds `dist/`, writes SEO files only to that directory, and starts a server at `http://127.0.0.1:4173`.
 
 ```bash
 npm run build:preview
@@ -300,7 +300,7 @@ npm run watch:js
 npm run build
 ```
 
-The build cleans and recreates `dist/`, generates `css/main.min.css` and `js/app.min.js`, copies `assets/` and `data/` while excluding `assets/img-src/`, embeds the partials, creates prerendered detail pages, and generates SEO files.
+The build cleans and recreates `dist/`, generates `css/main.min.css` and `js/app.min.js`, copies `assets/` and `data/` while excluding `assets/img-src/`, embeds the partials, and creates prerendered detail pages. Both `npm run build` and `npm run build:seo` refresh `robots.txt` and `sitemap.xml` in the repository root and in `dist/`.
 
 Image optimization is a separate step and is not run by `npm run build`. After changing files in `assets/img-src/`, recreate `assets/img/` before running the build:
 
@@ -315,7 +315,7 @@ npm run build
 npm run qa:a11y
 ```
 
-The Playwright command automatically builds the project, starts the preview, and runs axe scans in Chromium for 11 configured routes, including the home page, catalog, product, cart, checkout, contact, travel kit, and legal pages. The `.github/workflows/accessibility-ci.yml` workflow runs the same audit for pull requests and changes pushed to the `main` branch.
+When Playwright starts its own server, it runs `npm run build:preview`. `npm run qa:a11y` runs axe scans in Chromium for 11 configured routes, including the home page, catalog, product, cart, checkout, contact, travel kit, and legal pages. The `.github/workflows/accessibility-ci.yml` workflow runs the same audit for pull requests and changes pushed to the `main` branch.
 
 ### Deployment
 

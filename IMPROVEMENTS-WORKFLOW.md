@@ -21,13 +21,9 @@ The repository uses a tracked npm lockfile, a local preview of the production ou
 
 ### IMP-WORKFLOW-02 — Document which checks to run for each type of change
 
-- **Affected workflow:** Local verification before relying on broader CI coverage.
-- **Evidence:** `README.md:125-131`, `README.md:312-318`, `package.json:38-47`, `.github/workflows/code-quality-ci.yml:27-40`, `playwright.config.js:21-27`, `tests/a11y/contact-submission-recovery.spec.js:26-36`.
-- **Current workflow:** Both README sections show `qa:a11y` as the verification command. Code Quality CI runs lint, formatting, and build tests separately. The browser suite includes interaction regressions such as contact retry and can reuse a preview already listening on port 4173.
-- **Proposed improvement:** Add a short guide to both language versions of the README that maps source changes to the existing checks and shows how to select a single browser spec.
-- **Expected practical value:** A maintainer can choose a CSS, JavaScript, template, or browser check without reconstructing the workflow from CI files or defaulting to the full browser suite.
-- **Implementation scope:** Update the existing testing sections. Use the existing commands and explain when the browser run reuses a preview and when a fresh preview is needed.
-- **Acceptance criteria:** Both versions give equivalent guidance for lint, formatting, build tests, and browser QA. The focused browser example selects exactly the documented spec. The guide identifies `qa:a11y` as the full configured browser suite and distinguishes its mocked contact test from verification of Netlify form processing.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Documented check selection, focused and full browser QA, preview reuse, and the limits of the simulated contact submission in both README languages.
+- **Verification:** Matched both guides against the npm scripts, Playwright configuration, and CI workflows. Playwright `--list` discovered one test in the intended spec without executing it. The focused Prettier and Git diff checks passed.
 - **Impact:** Medium
 - **Effort:** Small
 

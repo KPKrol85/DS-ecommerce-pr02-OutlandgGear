@@ -124,11 +124,31 @@ npm run build
 
 ### Testy i walidacja
 
+Dobierz kontrole do zakresu i ryzyka zmiany. Przy zmianie jednego zachowania w przeglądarce zacznij od testu, który je obejmuje.
+
+| Obszar zmiany                         | Kontrola                        |
+| ------------------------------------- | ------------------------------- |
+| CSS                                   | `npm run lint:css`              |
+| JavaScript                            | `npm run lint:js`               |
+| Formatowanie                          | `npm run format:check`          |
+| Proces budowania i transformacje HTML | `npm run test:build`            |
+| Konkretna interakcja w przeglądarce   | Wybrany plik testowy Playwright |
+| Szersza weryfikacja w przeglądarce    | `npm run qa:a11y`               |
+| Wynik kompilacji produkcyjnej         | `npm run build`                 |
+
+Poniższe polecenie wybiera test ponownego wysłania formularza kontaktowego.
+
 ```bash
-npm run qa:a11y
+npm exec -- playwright test --config=playwright.config.js tests/a11y/contact-submission-recovery.spec.js
 ```
 
-Gdy Playwright sam uruchamia serwer, używa `npm run build:preview`. Polecenie `npm run qa:a11y` przeprowadza skany axe w Chromium dla 11 skonfigurowanych tras, w tym strony głównej, katalogu, produktu, koszyka, checkoutu, kontaktu, kompletu podróżnego i stron prawnych. Workflow `.github/workflows/accessibility-ci.yml` uruchamia ten sam audyt dla pull requestów i zmian wysyłanych do gałęzi `main`.
+Test przechwytuje żądanie POST i symuluje odpowiedź HTTP 503 przy pierwszej próbie oraz HTTP 200 przy ponowieniu. Sprawdza obsługę błędu i skuteczne ponowienie po stronie klienta. Działanie formularza w Netlify wymaga osobnej weryfikacji.
+
+`npm run qa:a11y` uruchamia pełny skonfigurowany zestaw testów przeglądarkowych w Chromium, obejmujący skany axe oraz testy regresji interakcji. Playwright może użyć działającego podglądu pod adresem `http://127.0.0.1:4173`. Przed testami upewnij się, że serwer udostępnia aktualny build z właściwego projektu i kopii roboczej. Jeśli potrzebujesz nowego buildu, zatrzymaj ten podgląd, aby Playwright sam uruchomił `npm run build:preview`.
+
+Build podglądu zapisuje pliki SEO tylko w `dist/`, dzięki czemu zachowuje śledzone pliki SEO w katalogu głównym. `npm run build` odświeża pliki SEO w obu katalogach.
+
+Code Quality CI uruchamia lint JavaScriptu i CSS, kontrolę formatowania, testy builda i build produkcyjny. Accessibility CI uruchamia pełny zestaw `npm run qa:a11y` w Chromium. Oba workflow działają dla pull requestów i zmian wysyłanych do gałęzi `main`.
 
 ### Wdrożenie
 
@@ -311,11 +331,31 @@ npm run build
 
 ### Testing and Validation
 
+Choose checks based on the scope and risk of the change. For a change to one browser interaction, start with the spec that covers it.
+
+| Change area                        | Check                     |
+| ---------------------------------- | ------------------------- |
+| CSS                                | `npm run lint:css`        |
+| JavaScript                         | `npm run lint:js`         |
+| Formatting                         | `npm run format:check`    |
+| Build pipeline and HTML transforms | `npm run test:build`      |
+| A specific browser interaction     | A focused Playwright spec |
+| Broader browser verification       | `npm run qa:a11y`         |
+| Production output                  | `npm run build`           |
+
+The following command selects the contact submission recovery spec.
+
 ```bash
-npm run qa:a11y
+npm exec -- playwright test --config=playwright.config.js tests/a11y/contact-submission-recovery.spec.js
 ```
 
-When Playwright starts its own server, it runs `npm run build:preview`. `npm run qa:a11y` runs axe scans in Chromium for 11 configured routes, including the home page, catalog, product, cart, checkout, contact, travel kit, and legal pages. The `.github/workflows/accessibility-ci.yml` workflow runs the same audit for pull requests and changes pushed to the `main` branch.
+The test intercepts the POST request and simulates HTTP 503 on the first attempt and HTTP 200 on retry. It verifies client-side failure recovery and a successful retry. Live Netlify form processing requires separate verification.
+
+`npm run qa:a11y` runs the full configured Chromium suite, including axe scans and interaction regression tests. Playwright can reuse a preview server at `http://127.0.0.1:4173`. Before running the tests, make sure the server serves current output from the correct project and working copy. When you need a fresh build, stop that preview server so Playwright can start its own with `npm run build:preview`.
+
+Preview builds write SEO files only to `dist/`, preserving the tracked root SEO files. `npm run build` refreshes the SEO files in both directories.
+
+Code Quality CI runs JavaScript and CSS linting, formatting checks, build tests, and the production build. Accessibility CI runs the full `npm run qa:a11y` suite in Chromium. Both workflows run for pull requests and pushes to `main`.
 
 ### Deployment
 

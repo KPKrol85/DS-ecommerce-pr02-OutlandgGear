@@ -1,6 +1,6 @@
 /**
- * Contract tests for detail routing and prerender transforms against the real
- * catalog and page templates.
+ * Contract tests for detail routing, prerender transforms, and travel-kit
+ * product references against the real catalog and page templates.
  *
  * The unit tests in html-transforms.test.mjs prove each transform works on
  * markup shaped the way the transform expects. They cannot catch the failure
@@ -17,6 +17,7 @@ import assert from "node:assert/strict";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { inspect } from "node:util";
 import { build } from "esbuild";
 
 import {
@@ -36,6 +37,39 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const readTemplate = (name) => fs.readFile(path.join(ROOT, name), "utf8");
 const readSitemapUrls = (xml) =>
   Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
+
+const assertTravelKitProductReferences = (travelKits, products) => {
+  const catalogIds = products.map((product) => product?.id);
+
+  for (const { slug, productIds } of travelKits) {
+    const kit = `Travel kit ${inspect(slug)}`;
+    assert.ok(
+      Array.isArray(productIds),
+      `${kit} must have a productIds array, received ${inspect(productIds)}`,
+    );
+    assert.ok(productIds.length > 0, `${kit} must have nonempty productIds, received []`);
+
+    const seenIds = new Set();
+    for (const id of productIds) {
+      const reference = `${kit} productIds entry ${inspect(id)}`;
+      assert.ok(Number.isInteger(id), `${reference} must be an integer number`);
+      assert.ok(!seenIds.has(id), `${reference} is duplicated`);
+      seenIds.add(id);
+
+      // Keep every raw ID that would become this number in the browser.
+      const matchingIds = catalogIds.filter((catalogId) => Number(catalogId) === id);
+      assert.ok(matchingIds.length > 0, `${reference} has no matching catalog product`);
+      assert.ok(
+        matchingIds.length === 1,
+        `${reference} is ambiguous, matching catalog IDs ${inspect(matchingIds)}`,
+      );
+      assert.ok(
+        matchingIds[0] === id,
+        `${reference} requires a numeric catalog ID, found ${inspect(matchingIds[0])}`,
+      );
+    }
+  }
+};
 
 const PRODUCT = {
   id: 4242,
@@ -233,6 +267,90 @@ describe("travel-kits.html prerender contract", () => {
   });
 });
 
+describe("travel-kit product reference validation", () => {
+  const slug = "fixture-kit";
+  const products = [{ id: 101 }, { id: 102 }];
+  const validKit = { slug, productIds: [101, 102] };
+
+  it("accepts valid product references", () => {
+    assertTravelKitProductReferences([validKit], products);
+  });
+
+  it("accepts a valid reference shared by two kits", () => {
+    assertTravelKitProductReferences(
+      [validKit, { slug: "another-kit", productIds: [101] }],
+      products,
+    );
+  });
+
+  const invalidCases = [
+    {
+      name: "rejects a missing productIds property",
+      kitFields: {},
+      message: "must have a productIds array, received undefined",
+    },
+    {
+      name: "rejects a non-array productIds value",
+      kitFields: { productIds: "101" },
+      message: "must have a productIds array, received '101'",
+    },
+    {
+      name: "rejects an empty productIds array",
+      kitFields: { productIds: [] },
+      message: "must have nonempty productIds, received []",
+    },
+    {
+      name: "rejects duplicate references within a kit",
+      kitFields: { productIds: [101, 101] },
+      message: "productIds entry 101 is duplicated",
+    },
+    {
+      name: "rejects a string reference",
+      kitFields: { productIds: ["101"] },
+      message: "productIds entry '101' must be an integer number",
+    },
+    {
+      name: "rejects a fractional reference",
+      kitFields: { productIds: [101.5] },
+      message: "productIds entry 101.5 must be an integer number",
+    },
+    {
+      name: "rejects a reference to a nonexistent product",
+      kitFields: { productIds: [999] },
+      message: "productIds entry 999 has no matching catalog product",
+    },
+    {
+      name: "rejects duplicate numeric catalog IDs",
+      catalog: [{ id: 101 }, { id: 101 }],
+      message: "productIds entry 101 is ambiguous, matching catalog IDs [ 101, 101 ]",
+    },
+    {
+      name: "rejects numeric-equivalent catalog IDs with different types",
+      catalog: [{ id: 101 }, { id: "0101" }],
+      message: "productIds entry 101 is ambiguous, matching catalog IDs [ 101, '0101' ]",
+    },
+    {
+      name: "rejects a catalog match that exists only as a string ID",
+      catalog: [{ id: "101" }],
+      message: "productIds entry 101 requires a numeric catalog ID, found '101'",
+    },
+  ];
+
+  for (const {
+    name,
+    kitFields = { productIds: [101] },
+    catalog = products,
+    message,
+  } of invalidCases) {
+    it(name, () => {
+      assert.throws(
+        () => assertTravelKitProductReferences([{ slug, ...kitFields }], catalog),
+        { code: "ERR_ASSERTION", message: `Travel kit '${slug}' ${message}` },
+      );
+    });
+  }
+});
+
 describe("detail route contract", () => {
   const slugWithSpecialCharacters = "Łódź / 50%?#";
   const encodedSlug = "%C5%81%C3%B3d%C5%BA%20%2F%2050%25%3F%23";
@@ -279,6 +397,10 @@ describe("detail route contract", () => {
         resolveSlug: browserRoutes.resolveTravelKitSlug,
       },
     ];
+  });
+
+  it("resolves every checked-in travel-kit product reference to one numeric catalog ID", () => {
+    assertTravelKitProductReferences(catalog.travelKits, catalog.products);
   });
 
   it("keeps browser links, sitemap URLs and prerendered pages aligned for the full catalog", async () => {

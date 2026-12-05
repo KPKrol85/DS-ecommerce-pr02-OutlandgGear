@@ -21,13 +21,9 @@ OutlandGear uses versioned browser storage for the cart and local JSON for catal
 
 ### IMP-QUALITY-02 — Validate travel-kit product references
 
-- **Affected area:** Product membership in travel kits rendered during the build and in the browser.
-- **Evidence:** `data/travel-kits.json:3-47`, `data/products.json`, `scripts/build-dist.mjs:510-514`, `js/modules/travel-kits.js:27-49`, `tests/build/template-contract.test.mjs:199-209`, `tests/build/template-contract.test.mjs:245-263`, `tests/build/template-contract.test.mjs:284-317`
-- **Current implementation:** The build matches `productIds` by value and type. The browser converts the references to numbers and collects unresolved IDs. All 12 checked-in references resolve to catalog records. The card-rendering test uses a matched fixture, and the full-catalog test checks paths and canonical URLs.
-- **Proposed improvement:** Extend the existing Node build-contract tests to validate kit membership against the checked-in product catalog.
-- **Expected quality value:** Catch stale or ambiguous references and ID type mismatches before they can result in missing or inconsistent product cards.
-- **Implementation scope:** Reuse the two JSON inputs already read by the contract suite and check the `productIds` relationship there.
-- **Acceptance criteria:** Each kit has a nonempty list of distinct integer IDs, and every reference resolves to exactly one catalog record with the same numeric ID. A missing, repeated, or wrong-type reference fails the check with the kit slug and offending value.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added a build contract requiring each travel kit to list distinct integer IDs in a nonempty array, with one numeric catalog match per reference. The contract detects collisions after browser normalization.
+- **Verification:** After correcting two diagnostic mismatches found by `npm run test:build`, all 32 tests in `template-contract.test.mjs` passed, including 12 fixtures and all 12 references across 3 kits in the 35-product catalog. Syntax, ESLint, and Prettier checks passed for the test, and Code Quality CI includes it through `npm run test:build`.
 - **Impact:** Medium
 - **Effort:** Small
 

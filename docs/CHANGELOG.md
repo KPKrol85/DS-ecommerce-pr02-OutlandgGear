@@ -31,6 +31,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added build-contract coverage for travel-kit product references, including missing products, duplicate references, invalid ID types, and ambiguous catalog matches.
 - Added Playwright regression coverage for shared catalog filter and sort state across URL restoration, sort changes, and reloads.
 - Added Playwright regression coverage for contact form input retention, submit-button recovery, and successful retry after a failed submission.
+- Added Playwright regression coverage for theme preference precedence and synchronization of both theme controls through system changes and reload.
 
 ### Changed
 

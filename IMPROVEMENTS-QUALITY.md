@@ -45,13 +45,9 @@ OutlandGear uses versioned browser storage for the cart and local JSON for catal
 
 ### IMP-QUALITY-05 — Protect theme preference precedence
 
-- **Affected area:** System color preference, persisted theme choice, and toggle state.
-- **Evidence:** `index.html:60-75`, `partials/header.html:117-145`, `partials/header.html:179-207`, `js/modules/theme.js:45-67`, `js/modules/theme.js:70-106`, `tests/a11y/a11y.spec.js:133-142`, `tests/a11y/a11y.spec.js:158-162`
-- **Current implementation:** Theme initialization uses a saved light or dark choice if present. The runtime follows system changes while storage has no explicit choice and keeps both theme toggles synchronized. The accessibility scans seed a fixed theme and check that it is applied.
-- **Proposed improvement:** Add a Playwright regression test for switching from the system preference to a persisted manual choice.
-- **Expected quality value:** Catch preference resets and stale `aria-pressed` states on the shared header controls.
-- **Implementation scope:** Use the homepage, browser color-scheme emulation, and the existing theme toggle and storage key.
-- **Acceptance criteria:** With no saved choice, a system change updates `html[data-theme]` and both toggle states. A manual selection is stored, takes precedence over a conflicting system preference, and is reflected in both toggles after reload.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added Playwright coverage for system-driven theme changes, saved preference precedence, and desktop and drawer toggle synchronization through reload.
+- **Verification:** The focused Chromium test passed against a fresh worktree production preview. Syntax, ESLint, Prettier, and Git whitespace checks passed. `npm run qa:a11y -- --list` confirmed discovery through the Accessibility CI command.
 - **Impact:** Medium
 - **Effort:** Small
 

@@ -27,6 +27,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 
 - Added the initial Outland Gear frontend with production build tooling, automated tests, and accessibility CI workflows.
 - Added a themed `404.html` page with `noindex`, root-relative asset resolution, and HTTP 404 handling in the production preview.
+- Added Playwright regression coverage protecting cart state when a product removal cannot be persisted, covering the failed removal, the successful retry, and persistence after reload.
 
 ### Changed
 

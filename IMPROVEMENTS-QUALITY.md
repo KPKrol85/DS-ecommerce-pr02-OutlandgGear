@@ -13,13 +13,9 @@ OutlandGear uses versioned browser storage for the cart and local JSON for catal
 
 ### IMP-QUALITY-01 — Protect cart state when removal cannot be saved
 
-- **Affected area:** Cart persistence and recovery on the cart page.
-- **Evidence:** `js/modules/storage.js:20-34`, `js/modules/storage.js:48-52`, `js/modules/cart.js:17-42`, `js/modules/cart.js:73-77`, `js/modules/cart.js:248-261`, `tests/a11y/a11y.spec.js:36-61`, `tests/a11y/a11y-interactive.spec.js:51-81`
-- **Current implementation:** The removal handler saves before refreshing the rows and header count. If the write fails, it shows a storage warning and leaves the rendered cart in place. Existing accessibility tests seed a cart for a page scan and exercise a failed add from a product page.
-- **Proposed improvement:** Add a Playwright regression test for a failed removal followed by a successful retry.
-- **Expected quality value:** Detect a regression that makes an item appear removed while it is still stored in the cart.
-- **Implementation scope:** Seed one valid item and simulate a transient write failure for the existing cart key. Exercise the cart page's remove control and storage warning.
-- **Acceptance criteria:** The failed removal preserves the stored cart, item row, and header count, and shows the storage warning. After writes recover, a second removal clears the row and warning, updates the count, and remains effective after reload.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added `tests/a11y/cart-persistence.spec.js`, a Playwright regression test that seeds one catalog product, fails the cart-key write, and exercises the visible remove control. It asserts the preserved stored cart, item row, header count, and storage warning, then the cleared row, warning, count, and empty state after writes recover and after a reload.
+- **Verification:** The focused Playwright run passed, and `playwright test tests/a11y --list` collects the spec, so `npm run qa:a11y` and the accessibility CI workflow include it without configuration changes. ESLint and Prettier report no issues. The spec was not validated against a deliberately regressed cart implementation, because changing production code is outside this task's scope.
 - **Impact:** High
 - **Effort:** Small
 

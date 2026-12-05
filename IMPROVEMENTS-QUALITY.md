@@ -29,13 +29,9 @@ OutlandGear uses versioned browser storage for the cart and local JSON for catal
 
 ### IMP-QUALITY-03 — Protect filters in shared catalog URLs
 
-- **Affected area:** Catalog filter and sort state restored from a URL.
-- **Evidence:** `catalog.html:181-205`, `catalog.html:225-236`, `js/modules/catalog.js:33-48`, `js/modules/catalog.js:124-150`, `js/modules/catalog.js:229-264`, `js/modules/catalog.js:285-301`, `tests/a11y/a11y.spec.js:12-25`
-- **Current implementation:** The catalog restores filter and sort controls from query parameters, renders from that state, and updates the URL when a control changes. The catalog accessibility test waits for a grid or state message before scanning.
-- **Proposed improvement:** Add a Playwright regression test that opens a filtered link, changes the sort order, and reloads the resulting URL.
-- **Expected quality value:** Catch divergence between the link, the visible controls, and the products shown to someone opening or reloading that link.
-- **Implementation scope:** Use the existing subcategory and sort selects with a small catalog fixture containing matching products at different prices and a nonmatching product.
-- **Acceptance criteria:** The initial URL sets both controls and shows only matching products in the requested order. Changing the sort updates the URL and visible order. Reloading restores the filter and the new order.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added `tests/a11y/catalog-url-state.spec.js` to verify shared catalog URL restoration, sort synchronization, and persistence after reload. The test checks product order, exclusion, and result count throughout.
+- **Verification:** The focused Chromium run passed on the verified worktree production preview. Syntax, ESLint, and Prettier checks passed. `npm run qa:a11y -- --list` confirmed discovery through the command used by Accessibility CI.
 - **Impact:** Medium
 - **Effort:** Small
 

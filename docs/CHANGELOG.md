@@ -30,6 +30,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added Playwright regression coverage protecting cart state when a product removal cannot be persisted, covering the failed removal, the successful retry, and persistence after reload.
 - Added build-contract coverage for travel-kit product references, including missing products, duplicate references, invalid ID types, and ambiguous catalog matches.
 - Added Playwright regression coverage for shared catalog filter and sort state across URL restoration, sort changes, and reloads.
+- Added Playwright regression coverage for contact form input retention, submit-button recovery, and successful retry after a failed submission.
 
 ### Changed
 

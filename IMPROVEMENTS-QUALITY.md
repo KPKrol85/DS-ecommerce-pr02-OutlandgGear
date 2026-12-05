@@ -37,13 +37,9 @@ OutlandGear uses versioned browser storage for the cart and local JSON for catal
 
 ### IMP-QUALITY-04 — Protect contact form recovery after a failed submission
 
-- **Affected area:** Contact form input retention and retry.
-- **Evidence:** `contact.html:197-212`, `js/modules/contact.js:28-54`, `js/modules/form-ux.js:62-80`, `tests/a11y/a11y.spec.js:70-76`
-- **Current implementation:** The handler posts URL-encoded form data. An unsuccessful response re-enables submission and sets an error message, and a successful response navigates to confirmation. The contact accessibility test scans the rendered form.
-- **Proposed improvement:** Add a Playwright regression test that rejects one submission and accepts the next.
-- **Expected quality value:** Catch regressions that discard an entered message or leave the form unusable after a failed attempt.
-- **Implementation scope:** Use synthetic input and intercept the form's existing POST with one unsuccessful response followed by a successful response.
-- **Acceptance criteria:** After failure, the status reports the error, the button is enabled, and the input values are preserved. Retrying sends the same field values and reaches `/contact-confirmation.html` after success.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added Playwright coverage for contact form input retention and submit-button recovery after HTTP 503. The test verifies both URL-encoded POST payloads and navigation to the confirmation page on successful retry.
+- **Verification:** The focused Chromium run passed on the verified worktree production preview. Syntax, ESLint, Prettier, and `npm run qa:a11y -- --list` checks passed. The test simulates submission responses locally.
 - **Impact:** Medium
 - **Effort:** Small
 

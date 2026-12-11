@@ -29,13 +29,9 @@ The repository uses a tracked npm lockfile, a local preview of the production ou
 
 ### IMP-WORKFLOW-03 — Regenerate variants for one edited source image
 
-- **Affected workflow:** Local image preparation before preview or production builds.
-- **Evidence:** `README.md:116-123`, `package.json:27-42`, `scripts/optimize-images.mjs:10-15`, `scripts/optimize-images.mjs:104-173`, `scripts/build-dist.mjs:79-89`, `scripts/build-dist.mjs:751-761`, `.gitignore:81-89`.
-- **Current workflow:** The documented `build:images` command clears the entire generated image directory and processes the source tree. Git tracks 18 source images and 54 optimized files. The site build copies the prepared variants and excludes `assets/img-src/`.
-- **Proposed improvement:** Add an explicit mode to the existing image optimizer for regenerating the variants of one edited source image.
-- **Expected practical value:** Replacing one product or hero image requires encoding and reviewing only the affected variants.
-- **Implementation scope:** Limit the mode to in-place replacements of an existing JPG or PNG under `assets/img-src/`, using the current output paths and sharp settings. Use the documented full refresh for renames, additions, removals, and codec changes.
-- **Acceptance criteria:** For one edited source, the scoped mode refreshes its JPG or PNG, WebP, and AVIF outputs and leaves unrelated files untouched. An invalid source path or a request combining scoped regeneration with `--clean` fails before writing. The full command still recreates the tracked variant tree for the site build to copy.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Added `npm run build:image` to regenerate the original-format, WebP, and AVIF variants of one existing JPG or PNG after validating the source and all three output paths.
+- **Verification:** An isolated Windows copy confirmed JPG and PNG regeneration, identical paths, SHA-256 hashes, and modification times for the other 51 variants, and rejection of invalid requests including directory link escapes. Both full commands recreated all 54 valid variants, and the focused Node.js syntax, ESLint, Prettier, and Git diff checks passed. Windows denied file symlink creation, and local Ubuntu lacked Node.js on its PATH.
 - **Impact:** Medium
 - **Effort:** Medium
 

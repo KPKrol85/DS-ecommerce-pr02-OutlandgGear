@@ -115,7 +115,13 @@ npm run build
 
 Build czyści i odtwarza `dist/`, generuje `css/main.min.css` i `js/app.min.js`, kopiuje `assets/` oraz `data/` z pominięciem `assets/img-src/`, osadza partiale i tworzy prerenderowane strony szczegółowe. Zarówno `npm run build`, jak i `npm run build:seo` odświeżają `robots.txt` i `sitemap.xml` w katalogu głównym repozytorium i w `dist/`.
 
-Optymalizacja obrazów jest osobnym krokiem i nie jest uruchamiana przez `npm run build`. Po zmianie plików w `assets/img-src/` należy najpierw odtworzyć `assets/img/`, a następnie wykonać build:
+Optymalizacja obrazów to osobny krok przed `npm run build`. Po edycji istniejącego pliku `.jpg` lub `.png` w `assets/img-src/` podaj jego ścieżkę względem katalogu głównego repozytorium.
+
+```bash
+npm run build:image -- "assets/img-src/products/pr-id-105-640x427.jpg"
+```
+
+Polecenie regeneruje trzy istniejące warianty tego obrazu w `assets/img/` w formacie źródłowym, WebP i AVIF. Pełnej regeneracji wymagają dodanie, usunięcie lub zmiana nazwy obrazu, zmiana kodeka i brak któregokolwiek wariantu.
 
 ```bash
 npm run build:images
@@ -322,7 +328,13 @@ npm run build
 
 The build cleans and recreates `dist/`, generates `css/main.min.css` and `js/app.min.js`, copies `assets/` and `data/` while excluding `assets/img-src/`, embeds the partials, and creates prerendered detail pages. Both `npm run build` and `npm run build:seo` refresh `robots.txt` and `sitemap.xml` in the repository root and in `dist/`.
 
-Image optimization is a separate step and is not run by `npm run build`. After changing files in `assets/img-src/`, recreate `assets/img/` before running the build:
+Run image optimization as a separate step before `npm run build`. After editing an existing `.jpg` or `.png` in `assets/img-src/`, pass its path relative to the repository root.
+
+```bash
+npm run build:image -- "assets/img-src/products/pr-id-105-640x427.jpg"
+```
+
+The command regenerates the image's three existing variants in `assets/img/` in its original format, WebP, and AVIF. Run a full regeneration when adding, removing, or renaming an image, changing its codec, or restoring a missing variant.
 
 ```bash
 npm run build:images

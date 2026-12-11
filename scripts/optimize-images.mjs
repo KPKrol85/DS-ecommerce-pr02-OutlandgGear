@@ -1,8 +1,19 @@
 #!/usr/bin/env node
 
-import { readdir, mkdir, copyFile, rm, stat } from "node:fs/promises";
+import {
+  readdir,
+  mkdir,
+  copyFile,
+  rm,
+  stat,
+  lstat,
+  realpath,
+  mkdtemp,
+  rename,
+} from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import sharp from "sharp";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -101,10 +112,15 @@ async function optimizeSameFamily(image, targetPath, ext) {
   }
 }
 
+function rasterOutputPaths(relativePath, outputDir) {
+  const outputOriginal = path.join(outputDir, relativePath);
+  const baseOutput = outputOriginal.slice(0, -path.extname(relativePath).length);
+  return [outputOriginal, `${baseOutput}.webp`, `${baseOutput}.avif`];
+}
+
 async function optimizeRaster(sourcePath, relativePath, outputDir) {
   const ext = path.extname(sourcePath).toLowerCase();
-  const outputOriginal = path.join(outputDir, relativePath);
-  const baseOutput = outputOriginal.slice(0, -ext.length);
+  const [outputOriginal, webpPath, avifPath] = rasterOutputPaths(relativePath, outputDir);
 
   await ensureDirForFile(outputOriginal);
 
@@ -112,12 +128,10 @@ async function optimizeRaster(sourcePath, relativePath, outputDir) {
 
   await optimizeSameFamily(image.clone(), outputOriginal, ext);
 
-  const webpPath = `${baseOutput}.webp`;
   if (ext !== ".webp") {
     await image.clone().webp(webpOptions).toFile(webpPath);
   }
 
-  const avifPath = `${baseOutput}.avif`;
   if (ext !== ".avif") {
     await image.clone().avif(avifOptions).toFile(avifPath);
   }
@@ -187,11 +201,119 @@ export async function buildImages({
   };
 }
 
+async function requireRegularFile(filePath, directory, label) {
+  const relativePath = path.relative(ROOT_DIR, filePath);
+  const stats = await lstat(filePath).catch((error) => {
+    if (error.code === "ENOENT" || error.code === "ENOTDIR") {
+      throw new Error(`${label} is missing: ${relativePath}`);
+    }
+    throw error;
+  });
+  const resolvedPath = stats.isFile() ? await realpath(filePath) : null;
+
+  if (
+    !resolvedPath?.startsWith(`${directory}${path.sep}`) ||
+    path.relative(filePath, resolvedPath)
+  ) {
+    throw new Error(`${label} must be a regular file with no symlinks: ${relativePath}`);
+  }
+  return resolvedPath;
+}
+
+async function regenerateImage(file) {
+  if (!file.trim() || path.win32.parse(file).root || file.includes("\0")) {
+    throw new Error("--file requires one repository-relative source path.");
+  }
+
+  const requestedPath = path.resolve(ROOT_DIR, file);
+  const relativeRequest = path.relative(SOURCE_DIR, requestedPath);
+  if (
+    !relativeRequest ||
+    relativeRequest === ".." ||
+    relativeRequest.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relativeRequest)
+  ) {
+    throw new Error("--file must point to a source image in assets/img-src/.");
+  }
+
+  const ext = path.extname(relativeRequest).toLowerCase();
+  if (ext !== ".jpg" && ext !== ".png") {
+    throw new Error("--file supports .jpg and .png source images.");
+  }
+
+  const sourcePath = await requireRegularFile(requestedPath, SOURCE_DIR, "Source image");
+  const relativePath = path.relative(SOURCE_DIR, sourcePath);
+  const { dir, base, name } = path.parse(sourcePath);
+  const siblings = await readdir(dir, { withFileTypes: true });
+  const sharesVariants = siblings.some((entry) => {
+    const sibling = path.parse(entry.name);
+    return (
+      entry.isFile() &&
+      entry.name !== base &&
+      RASTER_INPUTS.has(sibling.ext.toLowerCase()) &&
+      !path.relative(path.join(dir, name), path.join(dir, sibling.name))
+    );
+  });
+  if (sharesVariants) {
+    throw new Error(`Multiple raster sources share variant paths for ${relativePath}.`);
+  }
+
+  const outputPaths = [];
+  for (const variant of rasterOutputPaths(relativePath, DEFAULT_OUTPUT_DIR)) {
+    outputPaths.push(
+      await requireRegularFile(variant, DEFAULT_OUTPUT_DIR, "Output variant"),
+    );
+  }
+
+  const { format } = await sharp(sourcePath, { failOn: "warning" }).metadata();
+  if (format !== (ext === ".jpg" ? "jpeg" : "png")) {
+    throw new Error(`Source image format does not match ${ext}: ${relativePath}`);
+  }
+
+  // Encode the whole set before replacing any existing variants.
+  const stagingDir = await mkdtemp(path.join(path.dirname(outputPaths[0]), ".optimize-"));
+  try {
+    await optimizeRaster(sourcePath, base, stagingDir);
+    const stagedPaths = rasterOutputPaths(base, stagingDir);
+    for (const [index, outputPath] of outputPaths.entries()) {
+      await rename(stagedPaths[index], outputPath);
+    }
+  } finally {
+    await rm(stagingDir, { recursive: true, force: true });
+  }
+
+  log.info(`Regenerated three variants for ${relativePath}`);
+}
+
+async function runCli() {
+  const { values, tokens } = parseArgs({
+    options: {
+      clean: { type: "boolean" },
+      file: { type: "string" },
+    },
+    tokens: true,
+  });
+
+  if (values.clean && values.file !== undefined) {
+    throw new Error("--file cannot be combined with --clean.");
+  }
+  if (tokens.length > 1 || tokens[0]?.kind === "option-terminator") {
+    throw new Error(
+      "Use either --clean or --file <repository-relative source path> once.",
+    );
+  }
+  if (values.file !== undefined) {
+    await regenerateImage(values.file);
+    return;
+  }
+  await buildImages({ clean: values.clean });
+}
+
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 
 if (isDirectRun) {
-  buildImages({ clean: process.argv.includes("--clean") }).catch((error) => {
-    log.error(error instanceof Error ? (error.stack ?? error.message) : String(error));
-    process.exit(1);
+  runCli().catch((error) => {
+    log.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
   });
 }

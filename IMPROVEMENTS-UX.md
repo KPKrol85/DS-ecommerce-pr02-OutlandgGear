@@ -35,17 +35,9 @@ The main opportunities concern continuity between steps rather than individual c
 
 ### IMP-UX-03 — Give the mobile navigation drawer direct category links
 
-- **Affected journey:** Navigating to a product category below the 1040 px desktop-navigation breakpoint.
-- **Evidence:** `partials/header.html:88-111`, `partials/header.html:174-179`; `css/components/nav.css:140-146`, `css/components/nav.css:546-575`; `js/modules/nav.js:4-11`, `js/modules/nav.js:42-47`, `js/modules/nav.js:155-167`.
-- **Current experience:** On desktop, the "Kategorie" dropdown offers five category links. Below 1040 px, the desktop navigation is hidden and the drawer is the only menu. The drawer's "Kategorie" link opens `catalog.html` without a category, the same destination as the next item, "Sklep". A local browser check at 1024 px confirmed both drawer links point to `catalog.html`.
-- **Proposed improvement:** Replace the drawer's generic "Kategorie" link with a labelled group containing the same five category links as the desktop dropdown.
-- **Expected user value:** Users on mobile and tablet can reach a category in one step, as desktop users can, instead of opening the full catalog and filtering manually.
-- **Implementation scope:** The drawer markup in `partials/header.html`, plus drawer styles in `css/components/nav.css` only if needed. No JavaScript change is expected, because drawer focus wrapping uses a generic focusable-element selector. Keep the "Sklep" link, `data-nav-link` current-page marking, `aria-hidden` and `aria-expanded` synchronization, Escape handling, focus return, and the desktop dropdown unchanged. The build embeds the partial, so do not edit generated output.
-- **Acceptance criteria:**
-  - Below 1040 px, the open drawer shows five category links whose destinations match the desktop dropdown links.
-  - Activating a drawer category link opens the catalog with the matching `category` parameter applied.
-  - Tab and Shift+Tab wrap through all drawer controls, including the new links, and Escape closes the drawer and returns focus to the menu button; `tests/a11y/overlay-keyboard.spec.js` passes.
-  - `npm run test:build` passes, and an axe scan with the drawer open reports no new violations.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** The drawer's generic "Kategorie" link was replaced with a labelled `role="group"` containing the five desktop category links with identical destinations; "Sklep" and the remaining links are unchanged. The drawer panel now scrolls independently so all controls stay reachable on short viewports; no JavaScript changed.
+- **Verification:** `overlay-keyboard.spec.js` covers matching category destinations, Tab and Shift+Tab wrapping through all 11 drawer controls, and opening the catalog with "Kemping" selected; it passes with `a11y-interactive.spec.js` (drawer axe scans in both themes) and `theme-preference.spec.js` (27 tests), `npm run test:build` (49 tests), and `npm run lint`. A browser check against the `dist/` preview confirmed panel scrolling at 812 × 375 and the layout at 375 px in both themes; screen readers were not tested.
 - **Impact:** Medium
 - **Effort:** Small
 

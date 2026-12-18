@@ -71,6 +71,48 @@ test.describe("navigation drawer keyboard behavior", () => {
     await expect(toggle).toBeFocused();
   });
 
+  test("exposes the desktop categories in the drawer and keeps them in the Tab cycle", async ({
+    page,
+  }) => {
+    const drawer = page.locator("[data-nav-drawer]");
+    const group = drawer.getByRole("group", { name: "Kategorie" });
+    const categoryLinks = group.getByRole("link");
+    const desktopCategoryHrefs = await page
+      .locator("#nav-categories a[href]")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+
+    expect(desktopCategoryHrefs).toHaveLength(5);
+    await expect(categoryLinks).toHaveCount(5);
+    await expect(categoryLinks.first()).toBeVisible();
+    await expect(categoryLinks.last()).toBeVisible();
+    expect(
+      await categoryLinks.evaluateAll((links) =>
+        links.map((link) => link.getAttribute("href")),
+      ),
+    ).toEqual(desktopCategoryHrefs);
+    await expect(drawer.locator('a[href="catalog.html"]')).toHaveCount(1);
+
+    const controls = drawer.locator("a[href], button:not([disabled])");
+    const count = await controls.count();
+    expect(count).toBe(11);
+
+    await expect(controls.first()).toBeFocused();
+    for (let index = 1; index < count; index += 1) {
+      await page.keyboard.press("Tab");
+      await expect(controls.nth(index)).toBeFocused();
+    }
+    await page.keyboard.press("Tab");
+    await expect(controls.first()).toBeFocused();
+    for (let index = count - 1; index >= 0; index -= 1) {
+      await page.keyboard.press("Shift+Tab");
+      await expect(controls.nth(index)).toBeFocused();
+    }
+
+    await categoryLinks.filter({ hasText: "Kemping" }).press("Enter");
+    await expect(page).toHaveURL(/\/catalog\.html\?category=Kemping$/);
+    await expect(page.getByLabel("Wybierz kategorię")).toHaveValue("Kemping");
+  });
+
   test("uses the drawer panel fallback and cancels Tab with an absent panel", async ({
     page,
   }) => {

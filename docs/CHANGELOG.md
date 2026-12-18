@@ -35,6 +35,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added `npm run build:image` to regenerate the three variants of one edited JPG or PNG source image.
 - Added a catalog category filter synchronized with the `category` URL parameter that limits subcategory options to the selected category.
 - Added a checkout order summary listing cart items, quantities, and totals, and blocked demo orders for empty, unloaded, or changed carts.
+- Added direct links to the five product categories in the mobile navigation drawer, matching the desktop category menu.
 
 ### Changed
 

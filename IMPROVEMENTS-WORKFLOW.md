@@ -37,13 +37,9 @@ The repository uses a tracked npm lockfile, a local preview of the production ou
 
 ### IMP-WORKFLOW-04 — Discover build tests by location
 
-- **Affected workflow:** Registration of Node.js build tests for local runs and Code Quality CI.
-- **Evidence:** `package.json:38-39`, `.github/workflows/code-quality-ci.yml:36-40`, `tests/build/html-transforms.test.mjs:1-15`, `tests/build/template-contract.test.mjs:15-37`.
-- **Current workflow:** `test:build` explicitly lists the two Node.js test files in `tests/build/`. Code Quality CI invokes that same command. A new test file requires a separate edit to the package script to be included in both places.
-- **Proposed improvement:** Have the existing Node.js runner discover build test files by their location and `.test.mjs` naming convention.
-- **Expected practical value:** A new build spec follows the same local and CI entry point as the existing files as soon as it is placed in `tests/build/`.
-- **Implementation scope:** Change test selection in `test:build`. Keep `tests/build/` as the boundary and `qa:a11y` as the browser entry point.
-- **Acceptance criteria:** On Windows and the configured Ubuntu runner, `test:build` runs both existing files and discovers a temporary third build test without a package-script edit. A failure in that file produces a nonzero exit status. Browser specs are outside the discovered set.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** `test:build` now runs every `.test.mjs` file under `tests/build/` through the native Node.js test runner, with deterministic ordering and exit status propagation, so new build tests need no package-script edit.
+- **Verification:** Windows checks at implementation and a temporary GitHub Actions job on `ubuntu-latest` (Ubuntu 26.04.1, Node.js 20.20.2, `npm ci`) confirmed that a temporary third test was discovered alongside both existing files (50/50 passed), and that its failure returned exit status 1. Decoy files in `tests/a11y/` and a `.spec.js` file in `tests/build/` were not run, and the baseline suite passed 49/49 after the probes were removed. The temporary branch and workflow were deleted afterwards.
 - **Impact:** Low
 - **Effort:** Small
 

@@ -85,7 +85,7 @@ const updateQty = (id, qty) => {
   return setCart(cart);
 };
 
-const calculateTotals = (items) => {
+export const calculateCartTotals = (items) => {
   const subtotal = items.reduce(
     (sum, item) => sum + Number(item.price || 0) * Number(item.qty || 0),
     0,
@@ -93,6 +93,12 @@ const calculateTotals = (items) => {
   const delivery = subtotal > 600 ? 0 : 24;
   return { subtotal, delivery, total: subtotal + delivery };
 };
+
+export const formatCartTotals = (totals) => ({
+  subtotal: formatCurrency(totals.subtotal),
+  delivery: totals.delivery ? formatCurrency(totals.delivery) : "0 PLN",
+  total: formatCurrency(totals.total),
+});
 
 const syncCartLayout = (summary, isEmpty) => {
   if (!summary) return;
@@ -178,21 +184,21 @@ const renderCart = (items, stateRegion) => {
     container.appendChild(row);
   });
 
-  const totals = calculateTotals(items);
+  const totals = formatCartTotals(calculateCartTotals(items));
   summary.innerHTML = `
     <div class="cart-summary__header">
       <p class="kicker">Podsumowanie</p>
       <h2 class="cart-summary__title">Wartość zamówienia</h2>
     </div>
     <div class="cart-summary__rows">
-      <div class="cart-summary__row"><span>Subtotal</span><span>${formatCurrency(totals.subtotal)}</span></div>
-      <div class="cart-summary__row"><span>Dostawa</span><span>${totals.delivery ? formatCurrency(totals.delivery) : "0 PLN"}</span></div>
-      <div class="cart-summary__row cart-summary__row--total"><span>Razem</span><span>${formatCurrency(totals.total)}</span></div>
+      <div class="cart-summary__row"><span>Subtotal</span><span>${totals.subtotal}</span></div>
+      <div class="cart-summary__row"><span>Dostawa</span><span>${totals.delivery}</span></div>
+      <div class="cart-summary__row cart-summary__row--total"><span>Razem</span><span>${totals.total}</span></div>
     </div>
   `;
 };
 
-const hydrateItems = (products, cart) =>
+export const hydrateCartItems = (products, cart) =>
   cart.items
     .map((item) => {
       const product = findProductById(products, item.id);
@@ -238,7 +244,7 @@ export const initCart = async () => {
   }
 
   const cart = getCart();
-  const items = hydrateItems(productsCache, cart);
+  const items = hydrateCartItems(productsCache, cart);
   renderCart(items, stateRegion);
   updateCartCount();
   upsertStorageNotice(container, "Odśwież stronę", () => window.location.reload());
@@ -254,7 +260,7 @@ export const initCart = async () => {
       return;
     }
 
-    const refreshed = hydrateItems(productsCache, getCart());
+    const refreshed = hydrateCartItems(productsCache, getCart());
     renderCart(refreshed, stateRegion);
     updateCartCount();
     upsertStorageNotice(container, "Odśwież stronę", () => window.location.reload());
@@ -271,7 +277,7 @@ export const initCart = async () => {
       return;
     }
 
-    const refreshed = hydrateItems(productsCache, getCart());
+    const refreshed = hydrateCartItems(productsCache, getCart());
     renderCart(refreshed, stateRegion);
     updateCartCount();
     upsertStorageNotice(container, "Odśwież stronę", () => window.location.reload());

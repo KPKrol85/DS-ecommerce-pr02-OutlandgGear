@@ -168,7 +168,11 @@ export const loadNormalizedProducts = async () => {
 
     reportValidation(issues);
     return normalized;
-  })();
+  })().catch((error) => {
+    // A failed load must not be memoized, so retry actions can fetch again.
+    normalizedProductsPromise = undefined;
+    throw error;
+  });
 
   return normalizedProductsPromise;
 };

@@ -27,18 +27,9 @@ The main opportunities concern continuity between steps rather than individual c
 
 ### IMP-UX-02 — Show the order contents and total at checkout
 
-- **Affected journey:** Cart → checkout → demo order confirmation.
-- **Evidence:** `checkout.html:293-319`; `js/modules/checkout.js:19-38`; `js/modules/cart.js:88-95`, `js/modules/cart.js:195-202`; `cart.html:185-186`; `checkout-confirmation.html:142`.
-- **Current experience:** The checkout summary panel contains only static content: a heading, delivery and return notes, benefit chips, and a catalog link. It lists no products, quantities, or totals. A local browser check with two products in the cart confirmed that the panel shows none of them. Submission never checks the cart, so a valid form with an empty cart still opens "Zamówienie przyjęte (demo)". The cart page shows "Przejdź do checkout" even when the cart is empty.
-- **Proposed improvement:** In the checkout summary panel, render a read-only order summary built from the current cart: item names, quantities, subtotal, delivery, and total. When the cart is empty, show an empty state that links to the catalog, and prevent the demo submission with a clear status message.
-- **Expected user value:** Users can confirm what they are ordering and what it costs before placing the order. They are no longer led to confirm an order with no items.
-- **Implementation scope:** `js/modules/checkout.js` and the summary area in `checkout.html`; keep the current static content as the no-JavaScript fallback. Reuse the existing cart loading, product hydration, and totals calculation from `js/modules/cart.js` (export or share them) instead of duplicating pricing logic. Handle product-data load failures with the existing fallback or UI-state pattern. Keep field validation, the busy submit state, BFCache restoration, cart clearing, and the confirmation redirect unchanged for non-empty carts. Do not add payment, backend, or order persistence.
-- **Acceptance criteria:**
-  - With items in the cart, the checkout summary lists each item's name and quantity, plus subtotal, delivery, and total values identical to those on `cart.html`.
-  - With an empty cart, the summary states that the cart is empty and links to the catalog; submitting a valid form does not open `checkout-confirmation.html` and shows a status message explaining why.
-  - With a non-empty cart, a valid submission still clears the cart and opens the confirmation page; invalid-field handling and focus behavior are unchanged.
-  - With JavaScript disabled, the existing static summary remains visible.
-  - A focused Playwright check covers the filled and empty cart cases, and the checkout axe scan reports no new violations.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** The checkout summary renders a read-only order from the stored cart (item names, quantities, subtotal, delivery, total) using the cart's exported hydration and totals helpers; empty carts show an actionable state and submission is blocked with a status message. Submission is also blocked while product data is loading or failed (with in-place retry), and the summary is re-read at submit, on BFCache restore, and on cross-tab cart changes; the static summary remains the no-JavaScript fallback.
+- **Verification:** `checkout-order-summary.spec.js` (8 tests) covers totals matching `cart.html`, the empty cart, unchanged invalid-field focus, data-load failure and retry, stale carts, back navigation, BFCache restore, and the no-JavaScript fallback; the full `tests/a11y` suite (62 tests, including checkout axe scans with empty and filled carts in both themes), `npm run test:build`, and `npm run lint` pass. A browser check against the `dist/` preview confirmed both themes and a 375 px layout without overflow; screen readers were not tested.
 - **Impact:** High
 - **Effort:** Medium
 

@@ -63,8 +63,31 @@ const ROUTES = [
   {
     name: "checkout",
     path: "/checkout.html",
-    waitFor(page) {
-      return page.locator("[data-checkout-form]").waitFor();
+    async waitFor(page) {
+      await page.locator("[data-checkout-form]").waitFor();
+      await page.locator("[data-checkout-summary] .ui-state--empty").waitFor();
+    },
+  },
+  {
+    name: "checkout with cart items",
+    path: "/checkout.html",
+    async beforeVisit(page) {
+      await page.addInitScript(() => {
+        localStorage.setItem(
+          "outlandGearCart",
+          JSON.stringify({
+            version: 1,
+            items: [
+              { id: 105, qty: 2 },
+              { id: 102, qty: 1 },
+            ],
+          }),
+        );
+      });
+    },
+    async waitFor(page) {
+      await page.locator("[data-checkout-form]").waitFor();
+      await page.locator("[data-checkout-item]").first().waitFor();
     },
   },
   {

@@ -34,6 +34,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added Playwright regression coverage for theme preference precedence and synchronization of both theme controls through system changes and reload.
 - Added `npm run build:image` to regenerate the three variants of one edited JPG or PNG source image.
 - Added a catalog category filter synchronized with the `category` URL parameter that limits subcategory options to the selected category.
+- Added a checkout order summary listing cart items, quantities, and totals, and blocked demo orders for empty, unloaded, or changed carts.
 
 ### Changed
 
@@ -58,6 +59,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Fixed legal-page card readability in dark mode by replacing the hardcoded white background with `--color-surface-base`.
 - Fixed prerendered travel-kit content remaining hidden without JavaScript by correcting whitespace handling in `removeHiddenAttributeFromElement`.
 - Fixed prerendered detail pages being unnecessarily rebuilt by introducing the `data-prerendered` contract and non-blocking data-fetch error handling.
+- Fixed product-data retry actions by no longer memoizing failed `loadNormalizedProducts` requests.
 - Fixed incorrect product fallback behavior when a requested slug does not match the catalog data.
 - Removed invalid product image references from `outland-summit-2p` and `outland-trek-pro-55l`, correcting their structured-data image URLs.
 - Removed unused `--ui-state-bg` properties and introduced theme-aware error and success border tokens.

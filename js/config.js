@@ -19,6 +19,7 @@ export const CONFIG = {
     relatedGrid: "[data-related-grid]",
     checkoutForm: "[data-checkout-form]",
     checkoutStatus: "[data-checkout-status]",
+    checkoutSummary: "[data-checkout-summary]",
     toastRegion: "[data-toast]",
   },
 };

@@ -37,6 +37,51 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const readTemplate = (name) => fs.readFile(path.join(ROOT, name), "utf8");
 const readSitemapUrls = (xml) =>
   Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
+const readTagText = (html) =>
+  html
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+// Text stays HTML-escaped so assertions also prove the transform escaped it.
+const readBreadcrumbItems = (html) => {
+  const list = html.match(/<ol class="breadcrumbs__list">([\s\S]*?)<\/ol>/)?.[1] ?? "";
+  return Array.from(
+    list.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/g),
+    ([, attrs, body]) => ({
+      text: readTagText(body),
+      href: body.match(/\shref="([^"]*)"/)?.[1] ?? null,
+      hidden: /\shidden\b/.test(attrs),
+      current: /aria-current="page"/.test(body),
+    }),
+  );
+};
+
+const readRelatedCategoryLink = (html) => {
+  const link = html.match(
+    /<a\b([^>]*\sdata-related-category-link\b[^>]*)>([\s\S]*?)<\/a/,
+  );
+  return (
+    link && { href: link[1].match(/\shref="([^"]*)"/)?.[1], text: readTagText(link[2]) }
+  );
+};
+
+// The header's category navigation is the URL convention product pages follow.
+const readHeaderCategoryHrefs = (headerHtml) => {
+  const hrefsByCategory = new Map();
+  for (const [, href, body] of headerHtml.matchAll(
+    /<a\b[^>]*\shref="(catalog\.html\?category=[^"]*)"[^>]*>([\s\S]*?)<\/a/g,
+  )) {
+    const category = readTagText(body);
+    const knownHref = hrefsByCategory.get(category);
+    assert.ok(
+      !knownHref || knownHref === href,
+      `Header links ${category} inconsistently`,
+    );
+    hrefsByCategory.set(category, href);
+  }
+  return hrefsByCategory;
+};
 
 const assertTravelKitProductReferences = (travelKits, products) => {
   const catalogIds = products.map((product) => product?.id);
@@ -129,8 +174,79 @@ describe("product.html prerender contract", () => {
     const result = applyProductPrerender(await readTemplate("product.html"), PRODUCT);
 
     assert.match(result, /<h1 data-product-title>Contract Test Backpack<\/h1>/);
-    assert.match(result, /aria-current="page">Contract Test Backpack</);
+    assert.match(result, /aria-current="page"\s*>Contract Test Backpack</);
   });
+
+  it("links the product's category between the catalog and the product", async () => {
+    const result = applyProductPrerender(await readTemplate("product.html"), PRODUCT);
+
+    assert.deepEqual(readBreadcrumbItems(result), [
+      { text: "Strona główna", href: "index.html", hidden: false, current: false },
+      { text: "Katalog", href: "catalog.html", hidden: false, current: false },
+      {
+        text: "Plecaki",
+        href: "catalog.html?category=Plecaki",
+        hidden: false,
+        current: false,
+      },
+      { text: "Contract Test Backpack", href: null, hidden: false, current: true },
+    ]);
+  });
+
+  it("points the related products link to the same category URL", async () => {
+    const result = applyProductPrerender(await readTemplate("product.html"), PRODUCT);
+
+    assert.deepEqual(readRelatedCategoryLink(result), {
+      href: "catalog.html?category=Plecaki",
+      text: "Zobacz więcej",
+    });
+  });
+
+  it("encodes the category URL and escapes the category text", async () => {
+    const category = 'Śpiwory & "maty" <zimowe>';
+    const result = applyProductPrerender(await readTemplate("product.html"), {
+      ...PRODUCT,
+      category,
+    });
+    const categoryHref = `catalog.html?category=${encodeURIComponent(category)}`;
+    const categoryItem = readBreadcrumbItems(result)[2];
+
+    assert.equal(
+      categoryHref,
+      "catalog.html?category=%C5%9Apiwory%20%26%20%22maty%22%20%3Czimowe%3E",
+    );
+    assert.equal(categoryItem.href, categoryHref);
+    assert.equal(categoryItem.text, "Śpiwory &amp; &quot;maty&quot; &lt;zimowe&gt;");
+    assert.equal(readRelatedCategoryLink(result).href, categoryHref);
+    assert.doesNotMatch(result, /<zimowe>/);
+  });
+
+  it("keeps the category crumb hidden and the catalog link without a category", async () => {
+    const result = applyProductPrerender(await readTemplate("product.html"), {
+      ...PRODUCT,
+      category: " ",
+    });
+    const [, catalogItem, categoryItem, currentItem] = readBreadcrumbItems(result);
+
+    assert.equal(catalogItem.href, "catalog.html");
+    assert.equal(categoryItem.hidden, true);
+    assert.equal(currentItem.text, "Contract Test Backpack");
+    assert.equal(readRelatedCategoryLink(result).href, "catalog.html");
+  });
+
+  for (const hook of [
+    "data-product-category-link",
+    "data-product-breadcrumb-current",
+    "data-related-category-link",
+  ]) {
+    it(`fails instead of shipping the placeholder when ${hook} is missing`, async () => {
+      const template = (await readTemplate("product.html")).replace(` ${hook}`, "");
+
+      assert.throws(() => applyProductPrerender(template, PRODUCT), {
+        message: new RegExp(`Missing <\\w+ ${hook}>`),
+      });
+    });
+  }
 
   it("writes price, stock, rating and description into the page", async () => {
     const result = applyProductPrerender(await readTemplate("product.html"), PRODUCT);
@@ -357,6 +473,7 @@ describe("detail route contract", () => {
   const staticSitemapUrls = INDEXABLE_PAGE_PATHS.map(
     (pathname) => new URL(pathname, SEO_ORIGIN).href,
   );
+  let browserRoutes;
   let catalog;
   let routeFamilies;
 
@@ -374,7 +491,7 @@ describe("detail route contract", () => {
       }),
     ]);
     const moduleSource = Buffer.from(bundle.outputFiles[0].text).toString("base64");
-    const browserRoutes = await import(`data:text/javascript;base64,${moduleSource}`);
+    browserRoutes = await import(`data:text/javascript;base64,${moduleSource}`);
     catalog = {
       products: JSON.parse(productData),
       travelKits: JSON.parse(travelKitData),
@@ -437,6 +554,42 @@ describe("detail route contract", () => {
       ...staticSitemapUrls,
       ...expectedDetailUrls,
     ]);
+  });
+
+  it("links every prerendered product to its header category URL", async () => {
+    const headerCategoryHrefs = readHeaderCategoryHrefs(
+      await readTemplate("partials/header.html"),
+    );
+    const pages = new Map();
+    await buildPrerenderedDetailPages(catalog.products, [], (relativePath, html) => {
+      pages.set(relativePath, html);
+    });
+
+    assert.ok(headerCategoryHrefs.size > 0, "Header has no category links");
+    for (const [category, href] of headerCategoryHrefs) {
+      assert.equal(browserRoutes.buildCatalogCategoryPath(category), href);
+    }
+
+    for (const { slug, name, category } of catalog.products) {
+      const html = pages.get(path.join("produkt", slug, "index.html"));
+      const [, , categoryItem, currentItem] = readBreadcrumbItems(html);
+      const expectedHref = headerCategoryHrefs.get(category);
+
+      assert.ok(expectedHref, `Product ${slug} has a category missing from the header`);
+      assert.deepEqual(
+        categoryItem,
+        { text: category, href: expectedHref, hidden: false, current: false },
+        `Category breadcrumb of ${slug}`,
+      );
+      assert.equal(currentItem.text, name);
+      assert.equal(readRelatedCategoryLink(html).href, expectedHref);
+    }
+
+    const summitPage = pages.get(path.join("produkt", "outland-summit-2p", "index.html"));
+    assert.deepEqual(
+      readBreadcrumbItems(summitPage).map(({ text }) => text),
+      ["Strona główna", "Katalog", "Kemping", "Outland Summit 2P"],
+    );
   });
 
   it("links the static homepage detail cards to catalog entries", async () => {

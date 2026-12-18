@@ -51,17 +51,9 @@ The main opportunities concern continuity between steps rather than individual c
 
 ### IMP-UX-05 — Add a category return path to product pages
 
-- **Affected journey:** Product detail page → returning to related products in the same category.
-- **Evidence:** `product.html:160-172`, `product.html:309`, `product.html:354-355`; `js/modules/product.js:63-88`, `js/modules/product.js:186-192`; `scripts/build-dist.mjs:395-398`; `tests/build/template-contract.test.mjs:128`.
-- **Current experience:** The product breadcrumb is "Strona główna › Katalog › [product name]". The build fills in only the current item, and the client never changes the breadcrumb. The product's category is not shown anywhere on the page; the kicker reads "Outland Gear". The "Często kupowane razem" section shows products from the same category, but its "Zobacz więcej" link opens the unfiltered catalog. As a result, both the "Katalog" breadcrumb and "Zobacz więcej" return users to the full 35-product list.
-- **Proposed improvement:** Add a category breadcrumb item linking to `catalog.html?category=<category>` between "Katalog" and the product name, and point "Zobacz więcej" to the same category URL.
-- **Expected user value:** Users can see where a product sits in the assortment and return to comparable products in one step.
-- **Implementation scope:** The `product.html` template, the prerender transform for `/produkt/<slug>/` in `scripts/build-dist.mjs` with build-test coverage, and `js/modules/product.js` for client-rendered `?slug=` pages. Encode category names as the existing header links do, and rely on the existing `<base href="/">` link handling. Keep product metadata, JSON-LD, the `data-prerendered` refresh contract, related-product selection, and travel-kit pages unchanged. IMP-UX-01 makes the destination's category visible, so implement it first.
-- **Acceptance criteria:**
-  - A prerendered product page, for example `/produkt/outland-summit-2p/`, shows "Strona główna › Katalog › Kemping › Outland Summit 2P", and the "Kemping" item opens the catalog filtered to Kemping.
-  - Client-rendered `product.html?slug=…` pages show the same breadcrumb for the resolved product.
-  - "Zobacz więcej" in the related-products section opens the same category URL.
-  - `npm run test:build` includes and passes an assertion for the category breadcrumb, and the product-page axe scan reports no new violations.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Product pages show "Strona główna › Katalog › [kategoria] › [produkt]" with the category linked to `catalog.html?category=<category>`, encoded like the header links, and "Zobacz więcej" opens the same URL. The prerender and the client renderer fill the same template hooks through one shared URL helper, so prerendered pages keep the path without JavaScript or after a failed data refresh, and the build fails if a hook is missing.
+- **Verification:** `template-contract.test.mjs` covers breadcrumb order, the related link, encoding and escaping, the no-category fallback, missing hooks, and every catalog product against the header's category URLs; `npm run test:build` (57 tests) and `npm run lint` pass. `product-category-path.spec.js` covers both rendering paths, filtered catalog navigation, markup-safe categories, refresh failure, and no-JavaScript, and passes within the full `tests/a11y` suite (77 tests, including prerendered and client-rendered product axe scans in both themes); a 375 px check of all 35 products on both paths found no overflow, and screen readers were not tested.
 - **Impact:** Medium
 - **Effort:** Medium
 

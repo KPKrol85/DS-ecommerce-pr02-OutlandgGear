@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   PRODUCT_ROUTE_SEGMENT,
   TRAVEL_KIT_ROUTE_SEGMENT,
+  buildCatalogCategoryPath,
 } from "../js/modules/detail-routes.mjs";
 
 // postcss, cssnano and esbuild are loaded on demand inside buildCss/buildJs.
@@ -213,6 +214,65 @@ export const markPrerenderedRoot = (html, rootAttribute) => {
   return html.replace(pattern, `<main$1 data-prerendered="true"$2>`);
 };
 
+// Replaces the content of the one element carrying `hookAttribute`. A missing
+// hook fails the build instead of silently shipping the template placeholder.
+const replaceHookedElement = (html, tag, hookAttribute, rewrite) => {
+  const pattern = new RegExp(
+    `(<${tag}\\b[^>]*\\s${escapeForRegExp(hookAttribute)}\\b[^>]*>)([\\s\\S]*?)(<\\/${tag}\\s*>)`,
+    "i",
+  );
+
+  if (!pattern.test(html)) {
+    throw new Error(`Missing <${tag} ${hookAttribute}> in the page template`);
+  }
+
+  return html.replace(pattern, (match, openingTag, content, closingTag) => {
+    const next = rewrite({ openingTag, content });
+    return `${next.openingTag ?? openingTag}${next.content ?? content}${closingTag}`;
+  });
+};
+
+const replaceHrefAttribute = (openingTag, href) =>
+  openingTag.replace(/(\shref=")[^"]*(")/i, `$1${escapeHtml(href)}$2`);
+
+// Breadcrumb and "Zobacz więcej" lead back to the product's catalog category.
+// Without a category the crumb stays hidden and both links keep the catalog.
+const applyProductCategoryNavigation = (html, product) => {
+  const category = typeof product.category === "string" ? product.category.trim() : "";
+  const categoryHref = category ? buildCatalogCategoryPath(category) : "catalog.html";
+
+  let nextHtml = html;
+  if (category) {
+    nextHtml = removeHiddenAttributeFromElement(
+      nextHtml,
+      /<li\b[^>]*\sdata-product-category-crumb\b[^>]*>/i,
+    );
+  }
+  nextHtml = replaceHookedElement(
+    nextHtml,
+    "a",
+    "data-product-category-link",
+    ({ openingTag }) => ({
+      openingTag: replaceHrefAttribute(openingTag, categoryHref),
+      content: escapeHtml(category),
+    }),
+  );
+  nextHtml = replaceHookedElement(
+    nextHtml,
+    "span",
+    "data-product-breadcrumb-current",
+    () => ({ content: escapeHtml(product.name) }),
+  );
+  return replaceHookedElement(
+    nextHtml,
+    "a",
+    "data-related-category-link",
+    ({ openingTag }) => ({
+      openingTag: replaceHrefAttribute(openingTag, categoryHref),
+    }),
+  );
+};
+
 const buildOrganizationSchema = () => ({
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -392,10 +452,7 @@ export const applyProductPrerender = (html, product) => {
   nextHtml = replaceJsonLdScript(nextHtml, "organization", buildOrganizationSchema());
   nextHtml = replaceJsonLdScript(nextHtml, "webpage", metadata.webpageSchema);
   nextHtml = replaceJsonLdScript(nextHtml, "product", metadata.productSchema);
-  nextHtml = nextHtml.replace(
-    /(<span class="breadcrumbs__current" aria-current="page">)[\s\S]*?(<\/span>)/i,
-    `$1${escapeHtml(product.name)}$2`,
-  );
+  nextHtml = applyProductCategoryNavigation(nextHtml, product);
   nextHtml = nextHtml.replace(
     /(<img\s+data-product-main[^>]*src=")[^"]*("\s+alt=")[^"]*("[^>]*>)/i,
     `$1${escapeHtml(images[0])}$2${escapeHtml(product.imageAlt || product.name)}$3`,

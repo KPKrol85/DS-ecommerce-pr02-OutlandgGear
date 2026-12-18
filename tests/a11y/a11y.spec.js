@@ -34,6 +34,17 @@ const ROUTES = [
     },
   },
   {
+    name: "product (client-rendered)",
+    path: "/product.html?slug=outland-summit-2p",
+    async waitFor(page) {
+      await page.locator("[data-product-root]").waitFor();
+      await expect(page.locator("[data-product-breadcrumb-current]")).toHaveText(
+        "Outland Summit 2P",
+      );
+      await page.locator("[data-related-grid] .product-card").first().waitFor();
+    },
+  },
+  {
     name: "cart",
     path: "/cart.html",
     async beforeVisit(page) {

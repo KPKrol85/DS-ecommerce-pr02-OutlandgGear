@@ -37,6 +37,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added a checkout order summary listing cart items, quantities, and totals, and blocked demo orders for empty, unloaded, or changed carts.
 - Added direct links to the five product categories in the mobile navigation drawer, matching the desktop category menu.
 - Added the active search phrase and a "Wyczyść filtry" reset to the empty catalog state, restoring the full catalog while keeping the selected sort order.
+- Added a linked category breadcrumb to prerendered and client-rendered product pages and pointed the related-products "Zobacz więcej" link to the same filtered catalog view.
 
 ### Changed
 

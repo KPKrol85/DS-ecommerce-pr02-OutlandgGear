@@ -5,7 +5,12 @@ import { addToCart, updateCartCount } from "./cart.js";
 import { showToast } from "./toast.js";
 import { createFallbackNotice } from "./fallback.js";
 import { findProductBySlug, loadNormalizedProducts } from "./product-data.js";
-import { buildProductUrl, isPrerenderedRoot, resolveProductSlug } from "./routes.js";
+import {
+  buildCatalogCategoryPath,
+  buildProductUrl,
+  isPrerenderedRoot,
+  resolveProductSlug,
+} from "./routes.js";
 import { SITE_NAME, setDetailMetadata, setJsonLd } from "./detail-metadata.js";
 import { setUiState, clearUiState } from "./ui-state.js";
 
@@ -183,6 +188,25 @@ const renderProduct = (product) => {
   });
 };
 
+// Mirrors the build-time prerender (scripts/build-dist.mjs): the breadcrumb and
+// "Zobacz więcej" lead back to the product's catalog category.
+const renderCategoryNavigation = (root, product) => {
+  const category = product.category || "";
+  const categoryHref = category ? buildCatalogCategoryPath(category) : "catalog.html";
+  const categoryCrumb = qs("[data-product-category-crumb]", root);
+  const categoryLink = qs("[data-product-category-link]", root);
+  const currentCrumb = qs("[data-product-breadcrumb-current]", root);
+  const relatedLink = qs("[data-related-category-link]", root);
+
+  if (categoryLink) {
+    categoryLink.href = categoryHref;
+    categoryLink.textContent = category;
+  }
+  if (categoryCrumb) categoryCrumb.hidden = !category;
+  if (currentCrumb) currentCrumb.textContent = product.name || "";
+  if (relatedLink) relatedLink.href = categoryHref;
+};
+
 const renderRelated = (products, current) => {
   const grid = qs(CONFIG.selectors.relatedGrid);
   if (!grid) return;
@@ -306,6 +330,7 @@ export const initProduct = async () => {
   }
 
   renderProduct(product);
+  renderCategoryNavigation(root, product);
   renderRelated(products, product);
 
   if (!matchedProduct && normalizedSlug) {

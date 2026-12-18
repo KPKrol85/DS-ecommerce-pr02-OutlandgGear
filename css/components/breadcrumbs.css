@@ -20,6 +20,11 @@
   min-width: 0;
 }
 
+/* The display rule above would otherwise override the UA [hidden] style. */
+.breadcrumbs__item[hidden] {
+  display: none;
+}
+
 .breadcrumbs__item + .breadcrumbs__item::before {
   content: "/";
   margin-right: var(--space-02);

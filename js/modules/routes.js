@@ -6,6 +6,8 @@ import {
   normalizeSlug,
 } from "./detail-routes.mjs";
 
+export { buildCatalogCategoryPath } from "./detail-routes.mjs";
+
 const normalizePathname = (pathname = "/") =>
   pathname.replace(/\/+/g, "/").replace(/\/$/, "") || "/";
 

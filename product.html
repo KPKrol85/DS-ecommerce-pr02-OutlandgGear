@@ -165,8 +165,21 @@
               <li class="breadcrumbs__item">
                 <a class="breadcrumbs__link" href="catalog.html">Katalog</a>
               </li>
+              <li class="breadcrumbs__item" data-product-category-crumb hidden>
+                <a
+                  class="breadcrumbs__link"
+                  href="catalog.html"
+                  data-product-category-link
+                  >Kategoria</a
+                >
+              </li>
               <li class="breadcrumbs__item">
-                <span class="breadcrumbs__current" aria-current="page">Produkt</span>
+                <span
+                  class="breadcrumbs__current"
+                  data-product-breadcrumb-current
+                  aria-current="page"
+                  >Produkt</span
+                >
               </li>
             </ol>
           </nav>
@@ -352,7 +365,9 @@
         <div class="container">
           <div class="section-header">
             <h2 class="section-header__title">Często kupowane razem</h2>
-            <a class="btn btn--ghost" href="catalog.html">Zobacz więcej</a>
+            <a class="btn btn--ghost" href="catalog.html" data-related-category-link
+              >Zobacz więcej</a
+            >
           </div>
           <div class="grid grid--3" data-related-grid></div>
         </div>

@@ -1,3 +1,5 @@
+import { on } from "./dom.js";
+
 const ALLOWED_TYPES = new Set(["loading", "empty", "error", "success", "info"]);
 
 const getType = (type) => (ALLOWED_TYPES.has(type) ? type : "info");
@@ -41,5 +43,18 @@ export const setUiState = (container, options = {}) => {
     message.className = "ui-state__message";
     message.textContent = messageText;
     container.appendChild(message);
+  }
+
+  const actionLabel = options.actionLabel?.trim() || "";
+  if (actionLabel && typeof options.onAction === "function") {
+    const actions = document.createElement("div");
+    actions.className = "ui-state__actions";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn--outline btn--small";
+    button.textContent = actionLabel;
+    on(button, "click", options.onAction);
+    actions.appendChild(button);
+    container.appendChild(actions);
   }
 };

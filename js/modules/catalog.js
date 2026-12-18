@@ -202,6 +202,7 @@ export const initCatalog = async () => {
   const loadMoreBtn = qs(CONFIG.selectors.listingLoad);
   const searchInput = qs(CONFIG.selectors.searchInput);
   const stateRegion = qs("[data-listing-state]");
+  const resultsTitle = qs("[data-listing-title]");
 
   let products = [];
   try {
@@ -249,6 +250,17 @@ export const initCatalog = async () => {
     );
   };
 
+  // Subcategory options must already match nextState.category.
+  const syncControls = (nextState) => {
+    if (searchInput) searchInput.value = nextState.searchTerm;
+    for (const [name, select] of Object.entries(filterSelects)) {
+      if (select) select.value = nextState[name];
+    }
+    badgeInputs.forEach((input) => {
+      input.checked = nextState.badges.includes(input.value);
+    });
+  };
+
   const restoreStateFromUrl = () => {
     const params = new URLSearchParams(window.location.search);
     const selectedBadges = new Set(
@@ -270,18 +282,62 @@ export const initCatalog = async () => {
       limit: Number.isInteger(limit) && limit >= CONFIG.perPage ? limit : CONFIG.perPage,
     };
 
-    if (searchInput) searchInput.value = restoredState.searchTerm;
-    for (const [name, select] of Object.entries(filterSelects)) {
-      if (select) select.value = restoredState[name];
-    }
-    badgeInputs.forEach((input) => {
-      input.checked = restoredState.badges.includes(input.value);
-    });
-
+    syncControls(restoredState);
     return restoredState;
   };
 
   let state = restoreStateFromUrl();
+
+  const hasActiveFilters = () =>
+    Boolean(
+      state.searchTerm ||
+      state.price ||
+      state.rating ||
+      state.category ||
+      state.subcategory ||
+      state.badges.length,
+    );
+
+  // Clears the search phrase, every narrowing filter and the pagination limit,
+  // keeping only the selected sort order.
+  const resetFilters = () => {
+    // Replacing the state object also discards any queued search update.
+    state = {
+      searchTerm: "",
+      price: "",
+      rating: "",
+      category: "",
+      subcategory: "",
+      badges: [],
+      sort: state.sort,
+      limit: CONFIG.perPage,
+    };
+    syncSubcategoryOptions(state.category);
+    syncControls(state);
+    updateListing();
+    // The activated button is removed with the empty state, so move focus to
+    // the stable results heading instead of letting it fall back to <body>.
+    resultsTitle?.focus();
+  };
+
+  const showEmptyState = () => {
+    const hint = "Zmień filtry lub wpisz inną frazę wyszukiwania.";
+    // The result count above already announces via its own live region
+    // (data-listing-count); silence this one so the empty state doesn't
+    // fire a second, competing announcement for the same filter change.
+    setUiState(stateRegion, {
+      type: "empty",
+      title: "Brak wyników",
+      message: state.searchTerm
+        ? `Nie znaleziono produktów dla frazy „${state.searchTerm}”. ${hint}`
+        : hint,
+      announce: false,
+      ...(hasActiveFilters() && {
+        actionLabel: "Wyczyść filtry",
+        onAction: resetFilters,
+      }),
+    });
+  };
 
   const updateListing = () => {
     const filtered = applyFilters(products, state);
@@ -294,15 +350,7 @@ export const initCatalog = async () => {
     }
 
     if (filtered.length === 0) {
-      // The result count above already announces via its own live region
-      // (data-listing-count); silence this one so the empty state doesn't
-      // fire a second, competing announcement for the same filter change.
-      setUiState(stateRegion, {
-        type: "empty",
-        title: "Brak wyników",
-        message: "Zmień filtry lub wpisz inną frazę wyszukiwania.",
-        announce: false,
-      });
+      showEmptyState();
     } else {
       clearUiState(stateRegion);
     }
@@ -332,7 +380,8 @@ export const initCatalog = async () => {
 
   if (searchInput) {
     const updateSearch = debounce((scheduledState) => {
-      // Navigation replaces the state, making a queued search obsolete.
+      // Navigation and the filter reset replace the state, making a queued
+      // search obsolete.
       if (scheduledState !== state) return;
       state.searchTerm = searchInput.value.trim();
       state.limit = CONFIG.perPage;

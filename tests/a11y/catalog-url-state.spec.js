@@ -168,3 +168,121 @@ test("shows, changes and clears the active category in the catalog filters", asy
     await expectUrlParams({ category: "Kemping", subcategory: null });
   });
 });
+
+test.describe("empty catalog state", () => {
+  const getEmptyState = (page) => page.locator("[data-listing-state]");
+  const getResetButton = (page) =>
+    getEmptyState(page).getByRole("button", { name: "Wyczyść filtry" });
+
+  test("names the search phrase and resets every filter while keeping the sort order", async ({
+    page,
+  }) => {
+    const form = page.locator("[data-filters-form]");
+    const select = (name) => form.locator(`select[name="${name}"]`);
+    const searchInput = page.locator("[data-search-input]");
+    const emptyState = getEmptyState(page);
+    const resetButton = getResetButton(page);
+    const titles = page.locator("[data-listing-grid] .product-card__title");
+    const resultCount = page.locator("[data-listing-count]");
+    // Markup in the phrase must be rendered as plain text.
+    const phrase = "<b>namiot</b>";
+
+    await test.step("Name the active search phrase in the empty state", async () => {
+      const params = new URLSearchParams({
+        q: phrase,
+        category: "Kemping",
+        subcategory: "Kuchenki",
+        price: "0-150",
+        rating: "4",
+        badges: "Eco",
+        sort: "priceAsc",
+        limit: "16",
+      });
+      await page.goto(`/catalog.html?${params}`);
+      await expect(resultCount).toHaveText("0 produktów");
+      await expect(emptyState).toBeVisible();
+      await expect(emptyState).toContainText("Brak wyników");
+      await expect(emptyState).toContainText(`„${phrase}”`);
+      await expect(emptyState.locator("b")).toHaveCount(0);
+      await expect(resetButton).toBeVisible();
+      // The result count stays the only live announcement for filter changes.
+      await expect(emptyState).not.toHaveAttribute("role");
+      await expect(emptyState).not.toHaveAttribute("aria-live");
+    });
+
+    await test.step("Restore the full catalog with one keyboard action", async () => {
+      await resetButton.focus();
+      await page.keyboard.press("Enter");
+      await expect(resultCount).toHaveText("5 produktów");
+      await expect(titles).toHaveText([
+        "Test Mug C",
+        "Test Thermos A",
+        "Test Stove D",
+        "Test Thermos B",
+        "Test Tent E",
+      ]);
+      await expect(emptyState).toBeHidden();
+      await expect(
+        page.getByRole("heading", { name: "Lista produktów", exact: true }),
+      ).toBeFocused();
+    });
+
+    await test.step("Clear the URL, the form and the header search input", async () => {
+      await expect(page).toHaveURL(
+        (url) => url.pathname === "/catalog.html" && url.search === "?sort=priceAsc",
+      );
+      await expect(searchInput).toHaveValue("");
+      for (const name of ["category", "subcategory", "price", "rating"]) {
+        await expect(select(name)).toHaveValue("");
+      }
+      await expect(select("sort")).toHaveValue("priceAsc");
+      for (const badge of await form.locator('input[name="badge"]').all()) {
+        await expect(badge).not.toBeChecked();
+      }
+      await expect(select("subcategory").locator("option")).toHaveCount(
+        ALL_SUBCATEGORY_COUNT,
+      );
+    });
+  });
+
+  test("offers the reset for filters without a search phrase", async ({ page }) => {
+    const emptyState = getEmptyState(page);
+
+    await page.goto("/catalog.html?category=Kemping&price=0-150&rating=4.5");
+    await expect(emptyState).toBeVisible();
+    await expect(emptyState).toContainText(
+      "Zmień filtry lub wpisz inną frazę wyszukiwania.",
+    );
+    await expect(emptyState).not.toContainText("frazy");
+
+    await getResetButton(page).click();
+    await expect(page.locator("[data-listing-count]")).toHaveText("5 produktów");
+    await expect(page).toHaveURL(
+      (url) => url.pathname === "/catalog.html" && !url.search,
+    );
+  });
+
+  test("discards a search update still pending when the filters are reset", async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.goto("/catalog.html?q=nieznany-produkt");
+    await expect(getResetButton(page)).toBeVisible();
+
+    // Type a phrase and reset within the same task, so the debounced search
+    // is still queued when the reset runs.
+    await page.evaluate(() => {
+      const input = document.querySelector("[data-search-input]");
+      input.value = "Thermos";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      document.querySelector("[data-listing-state] button").click();
+    });
+    await page.clock.runFor(1_000);
+
+    await expect(page.locator("[data-listing-count]")).toHaveText("5 produktów");
+    await expect(page.locator("[data-search-input]")).toHaveValue("");
+    await expect(page).toHaveURL(
+      (url) => url.pathname === "/catalog.html" && !url.search,
+    );
+  });
+});

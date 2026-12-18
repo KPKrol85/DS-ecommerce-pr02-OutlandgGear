@@ -43,17 +43,9 @@ The main opportunities concern continuity between steps rather than individual c
 
 ### IMP-UX-04 — Make the empty catalog state actionable
 
-- **Affected journey:** Searching from the header or a travel-kit CTA, or combining filters, until the catalog returns no products.
-- **Evidence:** `js/modules/catalog.js:248`, `js/modules/catalog.js:271-280`; `js/modules/ui-state.js:14-45`; `js/modules/fallback.js:3-35`; `js/modules/nav.js:183-248`; `catalog.html:273`.
-- **Current experience:** When no products match, the catalog shows "Brak wyników" and "Zmień filtry lub wpisz inną frazę wyszukiwania." with no action. A local browser check confirmed the state contains no links or buttons. The active search phrase appears only in the header search input. Below 1040 px, that input sits in a collapsed search panel, so the user cannot see which phrase produced the empty result. Recovering requires clearing the search and each filter separately.
-- **Proposed improvement:** When the empty state is shown, name the active search phrase if there is one, and add a "Wyczyść filtry" action that resets the search phrase and all narrowing filters in one step.
-- **Expected user value:** Users can see why nothing matched and return to the full product list with one action instead of finding and resetting each criterion.
-- **Implementation scope:** The empty-state branch and a reset path in `js/modules/catalog.js`, which updates state, form controls, the header search input, and the URL through the existing `syncUrlState`. Add optional action support to `js/modules/ui-state.js` or follow the existing action-button pattern in `js/modules/fallback.js`. Keep the current live-region rule: the result count announces the change, and the empty state does not add a second announcement. Keep the selected sort order. After the reset, move focus to a stable element in the results area, because the activated button is removed. Coordinate with IMP-UX-01 so that the reset also clears the category.
-- **Acceptance criteria:**
-  - Opening the catalog with a search phrase that matches no products shows an empty state that names the phrase and contains a "Wyczyść filtry" button.
-  - Activating the button lists all 35 products, clears the search phrase and narrowing filters from the URL, the form, and the header search input, and keeps the selected sort order.
-  - After activation, keyboard focus is on an element in the results area, not on `<body>`.
-  - Screen readers still receive a single announcement per filter change, and the catalog axe scan reports no new violations.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** The catalog empty state names the active search phrase as plain text and offers a "Wyczyść filtry" button through a new optional action in the shared `setUiState` component. The reset clears the phrase, all narrowing filters, and the pagination limit while keeping the sort order, synchronizes the form, subcategory options, header search input, and URL, discards queued search updates, and moves focus to the "Lista produktów" heading.
+- **Verification:** `catalog-url-state.spec.js` covers the named and markup-safe phrase, the keyboard reset with sort preservation, cleared URL, form, and header input, heading focus, the silent empty state, a filter-only empty state, and a reset during a pending debounced search; `a11y-interactive.spec.js` adds empty-state axe scans in both themes. These specs pass with `a11y.spec.js`, the cart and checkout specs, `npm run test:build` (49 tests), and `npm run lint`; a browser check against the `dist/` preview confirmed 35 products after reset in both themes and a 375 px layout without overflow, and screen readers were not tested.
 - **Impact:** Medium
 - **Effort:** Small
 

@@ -189,6 +189,20 @@ const STATES = [
     scope: "[data-cart-state]",
   },
   {
+    name: "catalog empty state with reset action",
+    path: "/catalog.html?q=brak-takiego-produktu",
+    waitFor(page) {
+      return page.locator("[data-listing-grid]").waitFor({ state: "attached" });
+    },
+    async assertPresent(page) {
+      const state = page.locator("[data-listing-state]");
+      await expect(state).toBeVisible();
+      await expect(state).toHaveClass(/ui-state--empty/);
+      await expect(state.getByRole("button", { name: "Wyczyść filtry" })).toBeVisible();
+    },
+    scope: "[data-listing-state]",
+  },
+  {
     name: "checkout form validation error state banner",
     path: "/checkout.html",
     waitFor(page) {

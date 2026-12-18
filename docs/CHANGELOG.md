@@ -36,6 +36,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added a catalog category filter synchronized with the `category` URL parameter that limits subcategory options to the selected category.
 - Added a checkout order summary listing cart items, quantities, and totals, and blocked demo orders for empty, unloaded, or changed carts.
 - Added direct links to the five product categories in the mobile navigation drawer, matching the desktop category menu.
+- Added the active search phrase and a "Wyczyść filtry" reset to the empty catalog state, restoring the full catalog while keeping the selected sort order.
 
 ### Changed
 

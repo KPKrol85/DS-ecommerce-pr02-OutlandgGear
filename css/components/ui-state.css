@@ -30,6 +30,11 @@
 .ui-state__message {
   margin: 0;
   font-size: var(--fs-03);
+  overflow-wrap: anywhere;
+}
+
+.ui-state__actions {
+  margin-top: var(--space-02);
 }
 
 .ui-state--loading {

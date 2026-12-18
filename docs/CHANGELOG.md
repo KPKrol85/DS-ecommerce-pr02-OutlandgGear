@@ -33,6 +33,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added Playwright regression coverage for contact form input retention, submit-button recovery, and successful retry after a failed submission.
 - Added Playwright regression coverage for theme preference precedence and synchronization of both theme controls through system changes and reload.
 - Added `npm run build:image` to regenerate the three variants of one edited JPG or PNG source image.
+- Added a catalog category filter synchronized with the `category` URL parameter that limits subcategory options to the selected category.
 
 ### Changed
 

@@ -221,10 +221,33 @@ export const initCatalog = async () => {
   const filterSelects = {
     price: form && qs("[name=price]", form),
     rating: form && qs("[name=rating]", form),
+    category: form && qs("[name=category]", form),
     subcategory: form && qs("[name=subcategory]", form),
     sort: form && qs("[name=sort]", form),
   };
   const badgeInputs = form ? qsa("[name=badge]", form) : [];
+
+  const subcategoryOptions = filterSelects.subcategory
+    ? qsa("option", filterSelects.subcategory)
+    : [];
+  const subcategoriesByCategory = products.reduce((map, product) => {
+    if (!map.has(product.category)) map.set(product.category, new Set());
+    map.get(product.category).add(product.subcategory);
+    return map;
+  }, new Map());
+
+  // Offer only the subcategories that exist in the selected category, keeping
+  // the markup order and the empty "Wszystkie" option.
+  const syncSubcategoryOptions = (category) => {
+    const select = filterSelects.subcategory;
+    if (!select) return;
+    const allowed = category ? subcategoriesByCategory.get(category) || new Set() : null;
+    select.replaceChildren(
+      ...subcategoryOptions.filter(
+        (option) => !option.value || !allowed || allowed.has(option.value),
+      ),
+    );
+  };
 
   const restoreStateFromUrl = () => {
     const params = new URLSearchParams(window.location.search);
@@ -232,11 +255,13 @@ export const initCatalog = async () => {
       (params.get("badges") || "").split(",").map((badge) => badge.trim()),
     );
     const limit = Number.parseInt(params.get("limit") || "", 10);
+    const category = getOptionValue(filterSelects.category, params.get("category"));
+    syncSubcategoryOptions(category);
     const restoredState = {
       searchTerm: params.get("q")?.trim() || "",
       price: getOptionValue(filterSelects.price, params.get("price")),
       rating: getOptionValue(filterSelects.rating, params.get("rating")),
-      category: params.get("category") || "",
+      category,
       subcategory: getOptionValue(filterSelects.subcategory, params.get("subcategory")),
       badges: badgeInputs
         .filter((input) => selectedBadges.has(input.value))
@@ -293,6 +318,11 @@ export const initCatalog = async () => {
         .map((input) => input.value);
     } else if (filterSelects[name] === target) {
       state[name] = value || (name === "sort" ? DEFAULT_SORT : "");
+      if (name === "category" && filterSelects.subcategory) {
+        syncSubcategoryOptions(state.category);
+        state.subcategory = getOptionValue(filterSelects.subcategory, state.subcategory);
+        filterSelects.subcategory.value = state.subcategory;
+      }
     } else {
       return;
     }

@@ -19,18 +19,9 @@ The main opportunities concern continuity between steps rather than individual c
 
 ### IMP-UX-01 — Show and control the active category in the catalog filters
 
-- **Affected journey:** Browsing a category from the header dropdown or home-page category cards, then refining results in `catalog.html`.
-- **Evidence:** `partials/header.html:88-111`; `index.html:202`, `index.html:226`, `index.html:252`; `js/modules/catalog.js:139-140`, `js/modules/catalog.js:221-246`; `catalog.html:136-142`, `catalog.html:155-238`; `data/categories.json`.
-- **Current experience:** Category links open `catalog.html?category=…`. The catalog reads `category` from the URL and filters by it, but the filter form has no category control. The heading stays "Nowości i bestsellery", and the breadcrumb stays "Katalog". The subcategory select always lists all 16 subcategories, whatever the active category. A local browser check confirmed that `?category=Kemping` shows "8 produktów" with no visible category indicator. Selecting the subcategory "Latarki" in that view returns "0 produktów", and the only way to remove the category is to navigate away.
-- **Proposed improvement:** Add a category select to the existing filter form, synchronized with the existing `category` URL parameter, and limit subcategory options to those of the selected category.
-- **Expected user value:** Users can see why the list is narrowed and change or clear the category in place. Category and subcategory combinations that cannot match any product are avoided.
-- **Implementation scope:** `catalog.html` filter form, using the existing fieldset, label, and select pattern with Polish labels, and `js/modules/catalog.js` state, URL restoration, and change handling. Build the category-to-subcategory mapping from the product data already loaded or from `data/categories.json`, without adding a new data source. Keep the `category` parameter name, existing header and home-page links, other filters, sorting, `limit` handling, `replaceState` behavior, the hero heading, SEO metadata, and the no-JavaScript notice unchanged.
-- **Acceptance criteria:**
-  - Opening `catalog.html?category=Kemping` shows "Kemping" selected in a labelled category control and lists the eight Kemping products.
-  - Selecting "Wszystkie" lists all 35 products and removes `category` from the URL; selecting another category updates the results and the `category` parameter.
-  - When a category is selected, the subcategory control offers only that category's subcategories. Changing the category clears a subcategory selection that no longer applies.
-  - Header dropdown links, home-page category cards, and shared URLs containing `category` still open the matching filtered view; an unknown `category` value falls back to "Wszystkie", like other invalid filter parameters.
-  - `tests/a11y/catalog-url-state.spec.js` covers category restoration and clearing, and the catalog axe scan reports no new violations.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** The catalog filter form has a labelled "Kategorie" select synchronized with the `category` URL parameter; unknown values fall back to "Wszystkie". Subcategory options are limited to those present in the selected category, and changing the category clears an incompatible subcategory.
+- **Verification:** `catalog-url-state.spec.js` covers category restoration, change, clearing, invalid values, and incompatible subcategories; the full `tests/a11y` suite (52 tests, including catalog axe scans in both themes), `npm run test:build`, and `npm run lint` pass. A browser check against the `dist/` preview confirmed the home-page Kemping card opens 8 products with "Kemping" selected, "Wszystkie" lists 35 products with pagination intact, and the 375 px layout has no overflow; screen readers were not tested.
 - **Impact:** High
 - **Effort:** Medium
 

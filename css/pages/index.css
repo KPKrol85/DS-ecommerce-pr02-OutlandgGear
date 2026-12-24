@@ -79,7 +79,8 @@
 
 .marketplace-experience__intro {
   padding: var(--space-06);
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-04);
   background:
     radial-gradient(
@@ -116,6 +117,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-02);
+  margin-top: auto;
 }
 
 .marketplace-experience__highlights span {

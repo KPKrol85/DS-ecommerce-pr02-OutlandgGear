@@ -52,6 +52,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Centralized client-side validation setup and BFCache submit-state restoration across contact, checkout, and newsletter forms.
 - Scoped local and Playwright preview builds to `dist/` to preserve tracked root SEO files.
 - Enabled automatic discovery of `.test.mjs` files under `tests/build/` for the build test suite.
+- Unified displayed prices on the `pl-PL` `zł` notation through one currency formatter shared by the browser modules and the build.
 
 ### Fixed
 

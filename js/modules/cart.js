@@ -96,7 +96,7 @@ export const calculateCartTotals = (items) => {
 
 export const formatCartTotals = (totals) => ({
   subtotal: formatCurrency(totals.subtotal),
-  delivery: totals.delivery ? formatCurrency(totals.delivery) : "0 PLN",
+  delivery: formatCurrency(totals.delivery),
   total: formatCurrency(totals.total),
 });
 

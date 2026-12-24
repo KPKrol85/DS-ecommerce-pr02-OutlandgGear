@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { formatCurrency } from "../js/modules/currency.mjs";
 import {
   PRODUCT_ROUTE_SEGMENT,
   TRAVEL_KIT_ROUTE_SEGMENT,
@@ -121,11 +122,9 @@ const selectSocialImagePath = (...candidates) => {
   return validCandidate ? normalizePublicPath(validCandidate) : FALLBACK_SOCIAL_IMAGE;
 };
 
-const formatDisplayCurrency = (value, currency = "PLN") => {
-  if (!Number.isFinite(value)) return "";
-  const normalized = Number.isInteger(value) ? String(value) : value.toFixed(2);
-  return `${normalized} ${currency}`;
-};
+// A malformed price stays blank instead of shipping "NaN" in the static HTML.
+const formatDisplayPrice = (value, currency) =>
+  Number.isFinite(value) ? formatCurrency(value, currency) : "";
 
 const formatOfferPrice = (value) =>
   Number.isFinite(value) ? Number(value).toFixed(2) : "";
@@ -383,7 +382,7 @@ export const applyProductPrerender = (html, product) => {
       ? product.images
       : ["assets/svg/product-placeholder-01.svg"];
   const oldPrice = product.oldPrice
-    ? formatDisplayCurrency(product.oldPrice, product.currency)
+    ? formatDisplayPrice(product.oldPrice, product.currency)
     : "";
 
   let nextHtml = injectBaseHref(html);
@@ -471,7 +470,7 @@ export const applyProductPrerender = (html, product) => {
   );
   nextHtml = nextHtml.replace(
     /(<div class="product-price" data-product-price>)[\s\S]*?(<\/div>)/i,
-    `$1${escapeHtml(formatDisplayCurrency(product.price, product.currency))}$2`,
+    `$1${escapeHtml(formatDisplayPrice(product.price, product.currency))}$2`,
   );
   nextHtml = nextHtml.replace(
     /(<div class="subtle" data-product-old-price>)[\s\S]*?(<\/div>)/i,
@@ -557,7 +556,7 @@ const renderTravelKitCards = (products = []) =>
           <div class="kit-product-card__content">
             <p class="subtle kit-product-card__meta">${escapeHtml([product.category, product.subcategory].filter(Boolean).join(" • "))}</p>
             <h3 class="kit-product-card__title"><a href="${escapeHtml(buildProductPath(product.slug))}">${escapeHtml(product.name || "")}</a></h3>
-            <div class="kit-product-card__price">${escapeHtml(formatDisplayCurrency(product.price, product.currency))}</div>
+            <div class="kit-product-card__price">${escapeHtml(formatDisplayPrice(product.price, product.currency))}</div>
             <a class="kit-product-card__link" href="${escapeHtml(buildProductPath(product.slug))}">Zobacz produkt</a>
           </div>
         </article>`,

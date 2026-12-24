@@ -251,11 +251,32 @@ describe("product.html prerender contract", () => {
   it("writes price, stock, rating and description into the page", async () => {
     const result = applyProductPrerender(await readTemplate("product.html"), PRODUCT);
 
-    assert.match(result, /599 PLN/);
-    assert.match(result, /699 PLN/);
+    assert.match(result, /data-product-price>599\u00a0zł<\/div>/);
+    assert.match(result, /data-product-old-price>699\u00a0zł<\/div>/);
     assert.match(result, /Dostepny/);
     assert.match(result, /Ocena 4\.7/);
     assert.match(result, /Plecak uzyty w tescie kontraktowym\./);
+  });
+
+  it("formats a fractional price for display and keeps the offer price numeric", async () => {
+    const result = applyProductPrerender(await readTemplate("product.html"), {
+      ...PRODUCT,
+      price: 129.5,
+      oldPrice: undefined,
+    });
+
+    assert.match(result, /data-product-price>129,5\u00a0zł<\/div>/);
+    assert.match(result, /data-product-old-price><\/div>/);
+    assert.match(result, /"priceCurrency": "PLN",\s+"price": "129\.50"/);
+  });
+
+  it("leaves a malformed price blank", async () => {
+    const result = applyProductPrerender(await readTemplate("product.html"), {
+      ...PRODUCT,
+      price: undefined,
+    });
+
+    assert.match(result, /data-product-price><\/div>/);
   });
 
   it("renders highlights and spec rows from the product data", async () => {
@@ -354,6 +375,7 @@ describe("travel-kits.html prerender contract", () => {
     );
 
     assert.match(result, /kit-product-card/);
+    assert.match(result, /class="kit-product-card__price">599\u00a0zł<\/div>/);
     assert.match(result, /\/produkt\/contract-test-product\//);
     assert.match(result, /Contract Test Backpack/);
   });

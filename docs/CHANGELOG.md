@@ -79,6 +79,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Fixed legal modal readability in light mode by introducing theme-aware backgrounds, borders, text, and link colors.
 - Fixed Playwright compatibility in Accessibility CI by pinning the runner to Ubuntu 24.04.
 - Fixed focus indicators below 3:1 contrast in both themes by routing them through shared theme-aware tokens, and restored the clipped or missing rings on FAQ triggers and the selected gallery thumbnail.
+- Fixed touching action buttons on the 404 and confirmation pages, which hid part of the keyboard focus ring at narrow widths, by reusing the shared `.button-group` component.
 
 ### Security
 

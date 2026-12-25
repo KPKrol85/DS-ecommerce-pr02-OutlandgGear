@@ -3,6 +3,12 @@ const { test, expect } = require("@playwright/test");
 const THEMES = ["light", "dark"];
 const MIN_CONTRAST = 3;
 const FOOTER_CONTROLS = ".site-footer > .container :is(a[href], button, input)";
+const ACTION_PAGES = [
+  "/404.html",
+  "/checkout-confirmation.html",
+  "/contact-confirmation.html",
+  "/newsletter-confirmation.html",
+];
 
 // Each layer is composited over the surface, and the ring passes when at least one
 // layer stands out. --color-hero-bg stays dark in the light theme.
@@ -190,5 +196,26 @@ for (const theme of THEMES) {
       await expect(trigger).toHaveCSS("box-shadow", ring);
       await expect(page.locator(".faq-item").first()).toHaveCSS("overflow", "visible");
     });
+  });
+}
+
+for (const path of ACTION_PAGES) {
+  test(`stacked actions on ${path} leave room for the full ring`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 812 });
+    await openPage(page, "light", path);
+
+    const actions = page.locator("main .info-card .btn");
+    await expect(actions).toHaveCount(2);
+    const ring = await resolveValue(page, "box-shadow", "var(--focus-ring)");
+    const ringExtent = Math.max(
+      ...[...ring.matchAll(/([\d.]+)px(?=,|$)/g)].map(([, spread]) => Number(spread)),
+    );
+    expect(ringExtent).toBeGreaterThan(0);
+
+    // The ring is a box-shadow, so the next button paints over it when they touch.
+    const [first, second] = await Promise.all(
+      [0, 1].map((index) => actions.nth(index).boundingBox()),
+    );
+    expect(second.y - (first.y + first.height)).toBeGreaterThanOrEqual(ringExtent);
   });
 }

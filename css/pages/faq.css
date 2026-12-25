@@ -55,7 +55,6 @@
 }
 
 .faq-item {
-  overflow: hidden;
   background: linear-gradient(
     180deg,
     var(--color-surface-elevated),
@@ -75,6 +74,9 @@
   gap: var(--space-04);
   padding: var(--space-05);
   border: 0;
+  /* Rounds the hover fill here instead of clipping it with overflow on .faq-item,
+     which would also cut off the focus ring. */
+  border-radius: var(--radius-ui);
   background: transparent;
   color: var(--color-ink);
   text-align: left;

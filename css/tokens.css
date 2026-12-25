@@ -89,8 +89,16 @@
   /* Container */
   --container: 1200px;
 
-  /* Focus ring */
-  --focus-ring: 0 0 0 3px rgba(31, 76, 58, 0.25);
+  /* Focus indicators, one contract per surface type. The colors come from
+     theme-aware tokens, so dark mode needs no separate ring values.
+     The rings need two layers because no single light-theme color reaches 3:1
+     against the page, the solid buttons, and the dark hero at the same time.
+     --focus-ring-footer is an outline value, not a box-shadow: the footer stays
+     dark in both themes, and its offset gap shows the gradient behind it. */
+  --focus-ring-double:
+    0 0 0 2px var(--color-focus-outline-contrast), 0 0 0 4px var(--color-forest-dark);
+  --focus-ring: var(--focus-ring-double);
+  --focus-ring-footer: 2px solid var(--color-white);
 
   /* Easing */
   --ease-standard: ease;
@@ -168,7 +176,6 @@ html[data-theme="dark"] {
   --color-border: #30403a;
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.42);
-  --focus-ring: 0 0 0 3px rgba(95, 154, 124, 0.35);
   --color-page-bg: #0f1614;
   --color-surface-base: #17211e;
   --color-surface-alt: #12201d;

@@ -7,6 +7,14 @@
   padding: var(--space-07) 0 var(--space-05);
 }
 
+/* Scoped to the container because the footer partial also holds the legal modal,
+   which follows the page theme and keeps the global ring. */
+.site-footer > .container :focus-visible {
+  outline: var(--focus-ring-footer);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
 .site-footer__subscribe {
   display: grid;
   gap: var(--space-02);
@@ -73,10 +81,6 @@
   padding: 0 var(--space-04);
 }
 
-.site-footer__subscribe input:focus-visible {
-  box-shadow: 0 0 0 3px rgba(227, 233, 217, 0.28);
-}
-
 .site-footer__subscribe input[aria-invalid="true"] {
   border-color: rgba(255, 214, 214, 0.92);
 }
@@ -115,11 +119,6 @@
 
 .footer-brand:active {
   transform: translateY(1px);
-}
-
-.footer-brand:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.7);
-  outline-offset: 4px;
 }
 
 .footer-brand__mark {
@@ -161,12 +160,6 @@
   color: var(--color-moss);
 }
 
-.site-footer__link:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.65);
-  outline-offset: 3px;
-  border-radius: var(--radius-ui);
-}
-
 .site-footer__social {
   display: flex;
   flex-wrap: wrap;
@@ -191,17 +184,15 @@
 .site-footer__social-link:hover,
 .site-footer__social-link:focus-visible {
   color: var(--color-sand);
+}
+
+.site-footer__social-link:hover {
   box-shadow: 0 0 14px rgba(255, 255, 255, 0.42);
 }
 
 .site-footer__social-link:hover .site-footer__social-icon,
 .site-footer__social-link:focus-visible .site-footer__social-icon {
   transform: scale(1.18);
-}
-
-.site-footer__social-link:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.7);
-  outline-offset: 4px;
 }
 
 .site-footer__social-icon {

@@ -1,8 +1,9 @@
 # Outland Gear — Design Improvements
 
 **Analysis date:** 2026-12-25
+**Direction alignment:** 2026-12-25 — documentation-only revision after owner approval of the art direction
 **Project type:** Demonstration static multi-page e-commerce front end (HTML, layered CSS, Vanilla JavaScript, local JSON data)
-**Status:** Proposed — awaiting owner review; no implementation authorized
+**Status:** Art direction approved — Modern Expedition; all nine improvements remain proposed and no implementation is authorized
 **Analysis mode:** Evidence-based creative design review
 **Focus:** Project-wide design
 
@@ -16,13 +17,15 @@
 
 The archived UI cycle already unified card spacing, price notation, heading tokens, chips, and focus indicators. The proposals below build on that work and do not reopen it.
 
+Findings, measurements, and current-state descriptions record the original analysis. The direction alignment revises only the direction, proposals, dependencies, acceptance criteria, sequence, and decision status.
+
 ## 2. Executive design assessment
 
 Outland Gear has a disciplined interface and a clear natural palette. Its strongest assets are the hero landscape, the consistent studio shots of the four photographed products, structured product data, and copy that argues for concrete, practical choices.
 
 The principal limitation is that this character rarely reaches the layout. After the hero, the home page consists of 17 cards of similar weight on one background. Product data, the most distinctive material the shop owns, is almost invisible while browsing. 31 of 35 products share one placeholder illustration.
 
-The opportunity is to let the gear and its data carry the design. The recommended direction, **Expedition Sheet**, treats the shop as a well-made packing document: one strong landscape sets the scene, then ruled lists, precise figures, and calm product plates do the work.
+The opportunity is to let the gear and its data carry the design, set in landscapes that give them context. The approved direction, **Modern Expedition**, combines the **Expedition Sheet** design system with **Dawn Basecamp** photography. One immersive landscape sets the scene, then refined surfaces, precise figures, and packing lists do the work.
 
 ## 3. Current design identity
 
@@ -72,16 +75,18 @@ Supporting pages are coherent and readable. Cart, terms, contact, and about all 
 
 These are confirmed defects or missing inputs. They are not design proposals and need separate handling.
 
-| Prerequisite                                   | Evidence                                                                                                                                                                                                                   | Follow-up boundary                                                                              |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Badge contrast on product images               | Runtime: dark-theme "Eco" text measured 2.13:1 and "Limited" 2.53:1. Calculated light-theme "Limited" is 3.47–3.62:1. The text is 12 px semibold.                                                                          | Correct as an accessibility defect before IMP-DESIGN-01 assigns badge colors.                   |
-| Home copy that the catalog does not support    | Source: the hero promises "odzież termiczną" and the camping card lists "śpiwory", but the catalog has no such products. No product costs 129 zł; backpacks start at 279 zł and the weekend kit's cheapest item is 139 zł. | Owner corrects the content before IMP-DESIGN-04, 06, and 07 give it more prominence.            |
-| Missing product and kit imagery                | Source: 31 of 35 products and all three kits use `product-placeholder-01.svg`, which carries the English text "PRODUCT IMAGE COMING SOON".                                                                                 | Owner decides how images will be produced. Required for final approval of IMP-DESIGN-05 and 06. |
-| Limited source resolution                      | Source: the largest hero source is 1200 × 800 px and product sources are about 640 × 427 px. Runtime: the product gallery displays at 638 px wide.                                                                         | Larger masters are needed before media areas grow.                                              |
-| Unresolved CSS custom properties               | Source: `--lh-relaxe` (`css/pages/index.css`), `--lh-4`, and `--transition-base` (`css/components/cards.css`) are not defined. Runtime: the hero subtitle falls back to a 24 px line height.                               | Correct before IMP-DESIGN-02 tunes typography.                                                  |
-| Daily carry call to action leads to no results | Source: the kit links to the search phrase `edc`, which matches no product. Historical: recorded and left open in the UX cycle.                                                                                            | Resolve before IMP-DESIGN-06 emphasizes the kit actions.                                        |
+| Prerequisite                                   | Evidence                                                                                                                                                                                                                   | Follow-up boundary                                                                                                       |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Badge contrast on product images               | Runtime: dark-theme "Eco" text measured 2.13:1 and "Limited" 2.53:1. Calculated light-theme "Limited" is 3.47–3.62:1. The text is 12 px semibold.                                                                          | Correct as an accessibility defect before IMP-DESIGN-01 assigns badge colors.                                            |
+| Home copy that the catalog does not support    | Source: the hero promises "odzież termiczną" and the camping card lists "śpiwory", but the catalog has no such products. No product costs 129 zł; backpacks start at 279 zł and the weekend kit's cheapest item is 139 zł. | Owner corrects the content before IMP-DESIGN-04, 06, and 07 give it more prominence.                                     |
+| Missing product and kit imagery                | Source: 31 of 35 products and all three kits use `product-placeholder-01.svg`, which carries the English text "PRODUCT IMAGE COMING SOON".                                                                                 | Owner decides how images will be produced. Required for final approval of IMP-DESIGN-05 and 06.                          |
+| Limited source resolution                      | Source: the largest hero source is 1200 × 800 px and product sources are about 640 × 427 px. Runtime: the product gallery displays at 638 px wide.                                                                         | Larger masters are needed before media areas grow. Gates IMP-DESIGN-04 and photographic scene openings in IMP-DESIGN-09. |
+| Unresolved CSS custom properties               | Source: `--lh-relaxe` (`css/pages/index.css`), `--lh-4`, and `--transition-base` (`css/components/cards.css`) are not defined. Runtime: the hero subtitle falls back to a 24 px line height.                               | Correct before IMP-DESIGN-02 tunes typography.                                                                           |
+| Daily carry call to action leads to no results | Source: the kit links to the search phrase `edc`, which matches no product. Historical: recorded and left open in the UX cycle.                                                                                            | Resolve before IMP-DESIGN-06 emphasizes the kit actions.                                                                 |
 
 ## 5. Creative design directions
+
+The original comparison of three directions is retained as decision context.
 
 | Dimension              | Expedition Sheet                                                  | Dawn Basecamp                                              | Old Outfitter                                                  |
 | ---------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------- |
@@ -96,18 +101,44 @@ These are confirmed defects or missing inputs. They are not design proposals and
 | Trade-offs             | Quieter; depends on precise typography                            | Needs the most new imagery and heavier pages               | Conflicts with the "nowoczesny" tone of the copy and interface |
 | Technical implications | CSS, markup, and render templates in the current stack            | Larger image pipeline output and loading care              | New font, license review, and broad restyling                  |
 
-## 6. Recommended direction
+The original review recommended Expedition Sheet alone. The owner approved a combined direction:
 
-**Expedition Sheet** is the recommended direction.
+- **Expedition Sheet:** adopted as the primary design system.
+- **Dawn Basecamp:** adopted as the photographic direction.
+- **Old Outfitter:** not selected.
 
-- **Fit:** the copy already promises "zakupy zbudowane wokół konkretu" and states that the brand does not build its world around extremes. A documented, practical look expresses that position better than drama or nostalgia.
+## 6. Approved direction
+
+**Modern Expedition — Modern Outdoor Premium** is the approved project-wide art direction. It combines technical precision with the emotional appeal of outdoor exploration. The approval covers the creative direction only. Every improvement in Section 7 still requires separate authorization.
+
+- **Expedition Sheet, the primary design system:** precise typography, structured product information, refined material surfaces, functional layouts, and distinctive packing lists.
+- **Dawn Basecamp, the photographic direction:** immersive natural landscapes, authentic outdoor atmosphere, realistic lighting, and premium visual storytelling. It guides imagery, not page structure or motion, so large scenes are reserved for selected openings.
+
+### Rationale
+
+- **Fit:** the copy already promises "zakupy zbudowane wokół konkretu" and states that the brand does not build its world around extremes. A documented, practical look expresses that position better than drama or nostalgia, and calm natural scenes add emotion without staging extremes.
 - **Preserved strengths:** palette, typefaces, studio photography, restrained motion, both themes, and working shopping flows.
-- **Limitation addressed:** the design gains a recognizable voice from content the shop already holds, so it is not blocked by 31 missing photographs.
+- **Limitation addressed:** the design system gains a recognizable voice from content the shop already holds, so structural work is not blocked by 31 missing photographs. The photographic layer depends on new imagery and is gated separately.
 - **Distinctive element:** the packing list. Kits, product pages, and cards share one ruled, figure-led pattern.
-- **Technical consequence:** product and kit cards are rendered in several places, so markup changes must stay synchronized across static HTML, browser modules, and the build.
+- **Technical consequence:** product and kit cards are rendered in several places, so markup changes must stay synchronized across static HTML, browser modules, and the build. Larger landscape images also need responsive variants and loading care.
 - **Intentional boundaries:** no new typeface, framework, animation library, route, or shopping function.
 
-Guiding hierarchy:
+### Design principles
+
+| Area           | Principle                                                                                                                              | Applied in            |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Identity       | Modern, refined, premium outdoor e-commerce. Avoid military, tactical, survivalist, retro, or excessively technical styling            | All improvements      |
+| Color          | Refine the application of the existing forest, sand, moss, amber, and dark ink palette. Deep forest replaces navy as the dark identity | IMP-DESIGN-01         |
+| Typography     | Keep Sora and Inter, with stronger editorial hierarchy and a distinct treatment for technical product data                             | IMP-DESIGN-02         |
+| Hero landscape | The landscape is the dominant visual element of the home hero                                                                          | IMP-DESIGN-04         |
+| Imagery        | Realistic, cohesive product photography and immersive outdoor landscapes                                                               | IMP-DESIGN-04, 05, 09 |
+| Travel kits    | Packing lists are the distinctive visual pattern                                                                                       | IMP-DESIGN-06         |
+| Product cards  | Refined gear labels that put the product and its meaningful specifications first                                                       | IMP-DESIGN-08         |
+| Composition    | Varied editorial layouts, balanced whitespace, and controlled asymmetry instead of repeated card grids                                 | IMP-DESIGN-06, 07, 09 |
+| Decoration     | Subtle topographic lines as one restrained motif, without excessive gradients or ornament                                              | IMP-DESIGN-01, 09     |
+| Motion         | Preserve functional, restrained state changes and reduced-motion support                                                               | All improvements      |
+
+### Guiding hierarchy
 
 ```text
 one landscape → the trip scenario → the gear and its figures → the purchase action
@@ -117,6 +148,8 @@ one landscape → the trip scenario → the gear and its figures → the purchas
 
 Priorities express implementation value and dependencies, not defect severity. Impact and effort are relative professional judgments. The proposals do not authorize implementation, and acceptance criteria describe future verification.
 
+Every proposal must preserve accessibility, responsive behavior, light and dark themes, reduced-motion support, shopping flows, SEO, and parity between static, prerendered, and browser-rendered content. Heights and positions measured in the original analysis are reference baselines, not targets.
+
 ### IMP-DESIGN-01 — Establish a paper, ink, and signal material language
 
 - **Status:** Proposed
@@ -125,11 +158,11 @@ Priorities express implementation value and dependencies, not defect severity. I
 - **Evidence:** Source: `.card` in `css/components/cards.css`; matching gradient panels in `index.css`, `about.css`, and `faq.css`; navy values in `footer.css` and the dark `--color-modal-bg`; unused `--color-sun`; `theme-color` set to `#0f172a`. Visual: contour lines appear in `product-placeholder-01.svg` but nowhere in the interface.
 - **Current state:** One card treatment and one mint gradient cover most content roles. Dark areas alternate between forest and navy.
 - **Design judgment:** Surfaces are tidy but do not explain what kind of content they hold. The navy footer reads as a different brand from the forest hero.
-- **Proposed improvement:** Define a small set of surface roles: open page, ruled sheet, raised control or overlay, and one dark forest ink. Reserve amber as a rare signal and use the contour line as the single decorative motif.
+- **Proposed improvement:** Define a small set of surface roles: open page, ruled sheet, raised control or overlay, and one deep forest ink that replaces navy as the intended dark identity. Refine how the existing palette is applied instead of replacing it. Reserve amber as a rare signal and use subtle topographic lines as the single decorative motif.
 - **Expected value:** Clearer distinction between information, products, and controls, and one recognizable material identity across both themes.
-- **Implementation scope:** `css/tokens.css` and the shared component styles that consume it. Deliver as separate token, footer and modal, and gradient-panel slices. Focus tokens, footer contrast tokens, ARIA, and layout structure stay unchanged.
+- **Implementation scope:** `css/tokens.css` and the shared component styles that consume it, including the gradient panels in the cart, checkout, and product styles. Deliver as separate token, footer and modal, gradient-panel, and topographic-motif slices. Treat the `theme-color` value in page metadata and the web manifest as its own slice, because it touches the PWA contract. ARIA and layout structure stay unchanged. Focus tokens and footer contrast tokens change only if re-measurement on the forest surface requires it.
 - **Dependencies:** Badge contrast prerequisite.
-- **Acceptance criteria:** Each surface role has one documented purpose and is used consistently. Hero, footer, and modal share one dark color family. Amber never carries meaning alone. Measured contrast in both themes is at least 4.5:1 for text and badges and 3:1 for focus indicators.
+- **Acceptance criteria:** Each surface role has one documented purpose and is used consistently. Hero, footer, and the dark-theme modal share one deep forest color family, with no navy surface remaining. Topographic lines are decorative only and never reduce legibility. Remaining gradients serve a stated purpose. Amber never carries meaning alone. Measured contrast in both themes is at least 4.5:1 for text and badges and 3:1 for focus indicators, including the footer on its new surface.
 - **Impact:** High
 - **Effort:** Medium
 
@@ -141,10 +174,10 @@ Priorities express implementation value and dependencies, not defect severity. I
 - **Evidence:** Runtime: subpage `h1` 28 px, home `h2` 20 px, home `h3` 18 px, card price 14 px; 18 kickers on the home page. Historical: IMP-UI-03 mapped headings to the current tokens.
 - **Current state:** Headings use the token scale consistently, but the steps between levels are small. Prices and specifications have no typographic treatment of their own.
 - **Design judgment:** Consistent sizing alone does not create hierarchy. A 2 px step between section and card titles flattens the page, and a kicker above nearly every block loses its value as a signal.
-- **Proposed improvement:** Extend the scale with larger display steps for page and lead-section titles. Give figures a dedicated style using Inter with tabular numerals, and keep kickers only where they add information.
+- **Proposed improvement:** Extend the scale with larger Sora display steps for page and lead-section titles. Give technical product data a dedicated style using Inter with tabular numerals, and keep kickers only where they add information. The data style should read as refined product information, not as an instrument readout.
 - **Expected value:** Faster scanning, clearer section rank, and a distinctive role for weight, capacity, and price.
-- **Implementation scope:** Type tokens, base headings, and shared title and price styles. Heading levels in the DOM, copy, and font files stay unchanged.
-- **Dependencies:** Unresolved custom-property prerequisite.
+- **Implementation scope:** Type tokens, base headings, and shared title and price styles. Deliver as display-scale, data-style, and kicker slices. Heading levels in the DOM and font files stay unchanged; the bundled Inter file already includes tabular figures. Other copy stays unchanged, and removing a kicker is a content change that needs owner approval.
+- **Dependencies:** Unresolved custom-property prerequisite. Owner approval of kicker removals for the kicker slice only.
 - **Acceptance criteria:** Page, section, and card titles are distinguishable at 375, 768, and 1440 px without relying on color. Long Polish titles wrap without overflow at 320 px and at 200% zoom. Prices and specifications share one figure style on cards, product pages, kits, and cart.
 - **Impact:** High
 - **Effort:** Medium
@@ -156,11 +189,11 @@ Priorities express implementation value and dependencies, not defect severity. I
 - **Affected area:** Header and footer logo, favicon, social image, and the mark shown on photographed products.
 - **Evidence:** Source: `assets/logo/logo.png`, `assets/og-img/og-img.png`, `assets/img-src/firma/o-nas.png`, and product images. Runtime: the header mark renders at 56 px and the wordmark uses Inter, not Sora. Visual: four different marks are in use, and fine emblem details merge at header size.
 - **Current state:** The interface, social image, storefront photograph, and products each present a different version of the brand.
-- **Design judgment:** The simplified mountain arch on the products is the clearest at small sizes and fits the recommended direction best.
-- **Proposed improvement:** Adopt one simplified mark with a matching wordmark for interface use. Keep the detailed emblem only for large, occasional applications.
+- **Design judgment:** The simplified mountain arch on the products is the clearest at small sizes and fits the approved direction best. This is a recommendation, not a selection.
+- **Proposed improvement:** Adopt one owner-approved mark with a matching wordmark for interface use, consistent with a modern premium identity. If the detailed emblem is retained, keep it only for large, occasional applications. This report does not select or redesign the final mark.
 - **Expected value:** Immediate recognition between a product photograph and the shop that sells it.
 - **Implementation scope:** Logo, icon, and social assets plus header and footer logo styles. Logo link behavior, accessible names, and manifest structure stay unchanged.
-- **Dependencies:** Owner approval of the mark and an approved vector source. The decision should precede new product photography.
+- **Dependencies:** Owner selection of the mark and an approved vector source. The decision should precede new photography of branded products.
 - **Acceptance criteria:** Header, footer, favicon, social image, and new product imagery use the same mark. It remains legible at 32 px on light and dark surfaces. No version contains an empty ribbon.
 - **Impact:** High
 - **Effort:** Medium
@@ -173,11 +206,11 @@ Priorities express implementation value and dependencies, not defect severity. I
 - **Evidence:** Source: `.hero__content` and `.hero__media` in `css/layout.css` and `css/pages/index.css`. Runtime: the image is 505 × 337 px at both 1440 and 1920 px. Visual: it sits inside a translucent frame beside a 32-character text column.
 - **Current state:** The photograph is a framed inset at about a third of the 1440 px viewport. At 375 px it follows the copy and actions.
 - **Design judgment:** The project's most atmospheric asset is presented as a thumbnail. It competes with the headline instead of supporting it.
-- **Proposed improvement:** Make the landscape the dominant visual field, with headline and actions anchored to a calm area. Add a short text link from the scene to the weekend mountain kit, because both center on a tent, backpack, and thermos.
+- **Proposed improvement:** Make the landscape the dominant visual field, with headline and actions anchored to a calm area. Follow the Dawn Basecamp direction: natural light, authentic terrain, and a believable camp. A short text link from the scene to the weekend mountain kit remains an option, because both center on a tent, backpack, and thermos. It is outside the base scope until the owner approves it.
 - **Expected value:** A memorable first impression and a direct path from atmosphere to gear.
-- **Implementation scope:** Hero markup, styles, and responsive image sources. Deliver as structure, responsive crop, and typography slices. The `h1`, both existing actions, and DOM order stay unchanged. The scene must not be presented as showing exact catalog products.
-- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02, a larger hero master, corrected hero copy, and owner approval of the additional link.
-- **Acceptance criteria:** The image is the largest hero element at 375, 768, 1440, and 1920 px, with the tent and ridge line visible in every crop. Headline and primary action are visible without scrolling at 375 × 812 and 1440 × 900. Text contrast is measured over the final image in both themes, and content remains usable at 200% zoom and in short landscape viewports.
+- **Implementation scope:** Hero markup, styles, and responsive image sources. Deliver as structure, responsive crop, and typography slices. Any overlay behind text is limited to what contrast requires. The `h1`, both existing actions, and DOM order stay unchanged. The scene must not be presented as showing exact catalog products.
+- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02, a larger approved hero master, and corrected hero copy. The optional link also needs owner approval.
+- **Acceptance criteria:** The landscape is the dominant hero element at 375, 768, 1440, and 1920 px, and the camp and ridge line stay recognizable in every crop. Headline, supporting copy, and actions form one readable composition with the scene, without clipping, overlap, or reduced text size. No fixed above-the-fold position is required. Text contrast is measured over the final image in both themes, and content remains usable at 200% zoom and in short landscape viewports. The image causes no layout shift, and its transfer size is reviewed per breakpoint.
 - **Impact:** High
 - **Effort:** Medium
 
@@ -189,11 +222,11 @@ Priorities express implementation value and dependencies, not defect severity. I
 - **Evidence:** Source: 31 of 35 products repeat one placeholder three times; studio backgrounds range from `#ede9e8` to `#f8f4f3`; files 112-05, 112-06, 121-03, and 121-06 have visible edge artifacts; media areas add 4 px green bands. Visual: near-white image tiles are the brightest areas in the dark theme.
 - **Current state:** Photographed and unphotographed products look unrelated, and a placeholder product shows three identical thumbnails.
 - **Design judgment:** The placeholder is attractive once. Repeated across a grid, it hides the difference between a stove, a lamp, and a hammock.
-- **Proposed improvement:** Define one image stage with consistent background, crop, object scale, and shadow. Until photographs exist, use drawn plates that identify the product type, one for each of the 16 subcategories. Replace them in planned photography batches, starting with kits and bestsellers.
+- **Proposed improvement:** Define one image stage with consistent background, crop, object scale, and shadow. Realistic, cohesive product photography is the target state. Until photographs exist, use drawn plates that identify the product type, one for each of the 16 subcategories. Replace them in planned photography batches, starting with kits and bestsellers. Outdoor scenes follow Dawn Basecamp and stay distinct from the neutral product stage.
 - **Expected value:** A catalog that looks intentional before photography is complete and does not change character as images arrive.
 - **Implementation scope:** Media styles, interim plate assets, and image paths in `data/products.json`. Deliver as stage, plate, and photography slices. Gallery interaction and the image pipeline stay unchanged. The build excludes files named `product-placeholder` from product metadata, so interim plates must remain excluded in the same way.
-- **Dependencies:** IMP-DESIGN-01, IMP-DESIGN-03 for branded products, and approved imagery.
-- **Acceptance criteria:** Every subcategory is recognizable without reading the product name. Plates contain no embedded text and are clearly not photographs. A gallery shows only distinct images. Both themes use an intentional stage tone, and new photographs share background, light direction, and object scale. Final balance is approved with real assets only.
+- **Dependencies:** IMP-DESIGN-01 for the stage slice. Owner approval of the interim approach for the plate slice. An approved production method and photography specification for the photography slice, plus IMP-DESIGN-03 for branded products.
+- **Acceptance criteria:** Every subcategory is recognizable without reading the product name. Plates contain no embedded text and are clearly not photographs. A gallery shows only distinct images. Both themes use an intentional stage tone. New photographs look realistic and share background, light direction, and object scale as defined in the approved specification. Final balance is approved with real assets only.
 - **Impact:** High
 - **Effort:** Large
 
@@ -205,11 +238,11 @@ Priorities express implementation value and dependencies, not defect severity. I
 - **Evidence:** Source: `travel-kits.html`, `js/modules/travel-kits.js`, `renderTravelKitCards` in `scripts/build-dist.mjs`, and `data/travel-kits.json`. Runtime: on the weekend kit page at 1440 px, the left column ends at 1,221 px and the right column at 2,748 px. Visual: home kit cards are text only, and detail pages open with the placeholder.
 - **Current state:** Kits are the shop's clearest idea, but they look like ordinary cards. Detail pages place nested product cards beside a long empty column.
 - **Design judgment:** A kit should read as one considered set. Four separate product cards lose that relationship.
-- **Proposed improvement:** Make the packing list the signature composition: a scenario title and duration, one kit image, and a ruled list of items with thumbnail, name, weight, and price. Use a shorter version of the same list on the home page.
+- **Proposed improvement:** Make the packing list the signature composition of Modern Expedition: a scenario title and duration, one kit image, and a ruled list of items with thumbnail, name, weight, and price. Use a shorter version of the same list on the home page. It should feel like a carefully prepared travel set, not a military checklist or an inventory form.
 - **Expected value:** A distinctive element that expresses the brand promise and gives existing product data a purpose.
 - **Implementation scope:** Kit markup, styles, and both render paths. Deliver as detail-page and home-page slices. Kit membership, URLs, product links, existing actions, and prerender hooks stay unchanged. No combined purchase function, total, or new product claim is introduced.
-- **Dependencies:** IMP-DESIGN-01, IMP-DESIGN-02, corrected kit content, a working Daily carry action, and kit imagery for final approval.
-- **Acceptance criteria:** All kit items are visible as one list at 1440 px without an unbalanced empty column. Each item shows data taken from `data/products.json`. Prerendered and browser-rendered pages match. At 375 px the list keeps its order, readable figures, and comfortable touch targets.
+- **Dependencies:** IMP-DESIGN-01, IMP-DESIGN-02, the IMP-DESIGN-05 stage slice for thumbnails, corrected kit content, a working Daily carry action, and kit imagery for final approval.
+- **Acceptance criteria:** All kit items read as one continuous list, and the 1440 px layout has no unbalanced empty column. Each item shows data that matches `data/products.json`, including the static home-page version. Prerendered and browser-rendered pages match. At 375 px the list keeps its order, readable figures, and comfortable touch targets.
 - **Impact:** High
 - **Effort:** Large
 
@@ -221,11 +254,11 @@ Priorities express implementation value and dependencies, not defect severity. I
 - **Evidence:** Runtime: 17 cards in five sections with identical padding and background; page height 3,995 px at 1440 px and 9,392 px at 375 px. Visual: the fifth benefit card leaves an empty cell at 1440 px, and single cards are stranded in the category, product, and kit grids at 768 px.
 - **Current state:** Categories, service benefits, bestsellers, kits, and the closing prompt use similar card grids. Filtering, delivery, and returns are repeated in the benefits and the closing panel.
 - **Design judgment:** Equal emphasis makes the page long without making it rich. Service information takes as much attention as the products.
-- **Proposed improvement:** Assign each section one visual weight: an image-supported category index, a compact ruled service strip, one lead bestseller with supporting products, the packing lists, and one quiet closing prompt.
+- **Proposed improvement:** Assign each section one visual weight: an image-supported category index, a compact ruled service strip, one lead bestseller with supporting products, the packing lists, and one quiet closing prompt. Use varied compositions, balanced whitespace, and controlled asymmetry to mark emphasis.
 - **Expected value:** Clear moments of emphasis and rest, with products leading the story.
 - **Implementation scope:** `index.html` and `css/pages/index.css`. Deliver one section at a time. Category links, add-to-cart behavior, the `#travel-kits` anchor, and heading order stay unchanged. Content may be consolidated only with owner approval.
-- **Dependencies:** IMP-DESIGN-01, 02, 05, and 06, plus corrected home copy.
-- **Acceptance criteria:** No two adjacent sections use the same grid pattern. Service information appears once as a group. No stranded single card appears at 768, 1024, or 1440 px. The 375 px page is materially shorter than the 9,392 px baseline without hiding product information.
+- **Dependencies:** IMP-DESIGN-01, 02, 06, 08, and the IMP-DESIGN-05 stage slice, plus corrected home copy. The category index also needs approved imagery.
+- **Acceptance criteria:** No two adjacent sections use the same grid pattern, and asymmetric layouts keep visual order aligned with DOM order. Service information appears once as a group if the owner approves consolidation. No stranded single card appears at 768, 1024, or 1440 px. At 375 px the sections are easier to scan without hiding product information or reducing text and touch-target sizes. Page height is recorded against the 9,392 px baseline for reference only; no reduction target applies.
 - **Impact:** High
 - **Effort:** Large
 
@@ -237,11 +270,11 @@ Priorities express implementation value and dependencies, not defect severity. I
 - **Evidence:** Source: `createCard` in `js/modules/catalog.js`, `renderRelated` in `js/modules/product.js`, static cards in `index.html`, and `css/pages/product.css`; every product has four specifications. Runtime: catalog cards show no specifications, and two full-width buttons occupy 76 px of a 421 px card at 1440 px. On the tent page the gallery ends at 688 px and the information column at 958 px.
 - **Current state:** Cards show name, 14 px price, rating, and two stacked actions. Specifications appear only in a small table below the purchase controls.
 - **Design judgment:** Buttons are the loudest part of the grid, while the facts that distinguish a 45 L from a 55 L backpack are absent.
-- **Proposed improvement:** Design one gear-label pattern: product name, two defining specifications, and price in a fixed order, with one visually dominant action. Extend it on the product page into a prominent specification sheet that balances the gallery.
+- **Proposed improvement:** Design one refined gear-label pattern that puts the product first: a clear product image, then product name, two meaningful specifications, and price in a fixed order, with one visually dominant action. Extend it on the product page into a prominent specification sheet that balances the gallery. The result should read as a premium retail label, not as a technical datasheet.
 - **Expected value:** Products become comparable at a glance, and the catalog gains a look tied to its own content.
 - **Implementation scope:** Card and product-page styles and the matching render paths. Deliver as card and product-page slices. Both existing actions, filtering, sorting, gallery behavior, structured data, and purchase controls stay unchanged.
-- **Dependencies:** IMP-DESIGN-01, 02, and 05, and an agreed rule for selecting two specifications per category.
-- **Acceptance criteria:** Every card shows two specifications taken from existing data in the same position. Static and rendered cards match. Both actions keep their accessible names and keyboard access. The specification sheet follows the purchase controls in DOM order and is readable at 375 px in both themes.
+- **Dependencies:** IMP-DESIGN-01, 02, and the IMP-DESIGN-05 stage slice, and an owner-approved rule for selecting two specifications per category.
+- **Acceptance criteria:** The product image and name lead every card, and the price is easy to find. Every card shows two specifications taken from existing data in the same position. Static and rendered cards match. Both actions keep their accessible names and keyboard access. The specification sheet follows the purchase controls in DOM order and is readable at 375 px in both themes.
 - **Impact:** High
 - **Effort:** Large
 
@@ -253,25 +286,28 @@ Priorities express implementation value and dependencies, not defect severity. I
 - **Evidence:** Source: `css/components/subpage-hero.css`. Runtime: the same gradient band is 188–284 px tall at 1440 px across cart, terms, contact, about, FAQ, and kits, and up to 339 px at 375 px. Visual: the storefront and contact photographs sit inside cards below the band.
 - **Current state:** Task, legal, and story pages share one opening. Many leave the right side of the band empty.
 - **Design judgment:** The shared band provides continuity but delays tasks and gives story pages little character.
-- **Proposed improvement:** Define two variants. A compact opening serves the catalog, cart, checkout, legal, and status pages. A scene opening serves about, contact, and kits, using imagery or the contour motif.
+- **Proposed improvement:** Define two variants. A compact opening serves the catalog, cart, checkout, legal, and status pages. A scene opening serves about, contact, and kits, using Dawn Basecamp imagery or the topographic motif.
 - **Expected value:** Task pages reach their content sooner, and story pages gain identity without separate designs for each page.
-- **Implementation scope:** The shared subpage component and its use on affected pages. Breadcrumbs, `h1` content, legal prose, tables, and forms stay unchanged. Legal pages receive only the compact variant.
-- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02, plus an owner decision on storefront imagery.
-- **Acceptance criteria:** Every subpage uses one of two documented variants. Compact openings are shorter than the current baseline at 375 and 1440 px, so catalog, cart, and checkout content starts higher on the page. Scene openings keep readable text in both themes and at 200% zoom.
+- **Implementation scope:** The shared subpage component and its use on affected pages. Deliver the compact and scene variants as separate slices, and coordinate kit openings with IMP-DESIGN-06. Breadcrumbs, `h1` content, legal prose, tables, and forms stay unchanged. Legal pages receive only the compact variant.
+- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02 for both variants. Photographic scene openings also need approved landscape imagery and the treatment set by IMP-DESIGN-04, and about and contact need the owner decision on storefront imagery.
+- **Acceptance criteria:** Every subpage uses one of two documented variants. Compact openings bring task content forward without cramping titles, breadcrumbs, or leads. Their heights at 375 and 1440 px are compared with the current baseline for reference, not as a fixed target. Scene openings keep readable text in both themes and at 200% zoom.
 - **Impact:** Medium
 - **Effort:** Medium
 
 ## 8. Suggested implementation sequence and dependencies
 
-1. **Owner decisions:** approve the direction, the brand mark, and how imagery will be produced.
-2. **Prerequisites:** fix badge contrast, unresolved custom properties, unsupported copy, and the Daily carry action as separate tasks.
-3. **Foundations:** IMP-DESIGN-01, then IMP-DESIGN-02. Later compositions depend on both.
-4. **Asset stream:** IMP-DESIGN-03, followed by the stage and product-type plates from IMP-DESIGN-05. This can run beside the foundations once the mark is approved.
-5. **Primary compositions:** IMP-DESIGN-04, then IMP-DESIGN-06.
-6. **Dependent compositions:** IMP-DESIGN-08, then IMP-DESIGN-07, which reuses the cards and packing lists.
-7. **Supporting pages:** IMP-DESIGN-09, any time after the foundations.
-8. **Photography batches:** replace plates gradually, beginning with kit products and bestsellers.
-9. **Integration review:** check home, catalog, product, kit, cart, and one legal page together in both themes.
+The art direction is approved, so work starts with prerequisites and the decisions that gate each step. Every slice is analyzed and authorized as a separate task.
+
+1. **Owner decisions:** resolve the open items in Section 10 before the steps that depend on them. IMP-DESIGN-01 and the first two slices of IMP-DESIGN-02 need none of them.
+2. **Prerequisites:** fix badge contrast, unresolved custom properties, unsupported copy, and the Daily carry action as separate tasks. The first two gate the foundations; the others gate the home and kit compositions.
+3. **Foundations:** IMP-DESIGN-01 as token, footer and modal, gradient-panel, topographic-motif, and `theme-color` slices. Then IMP-DESIGN-02 as display-scale, data-style, and kicker slices.
+4. **Asset stream:** the IMP-DESIGN-05 stage slice after IMP-DESIGN-01, then the interim plates once approved. IMP-DESIGN-03 starts when the owner selects the mark. This stream can run beside IMP-DESIGN-02.
+5. **Primary compositions:** IMP-DESIGN-04 as structure, responsive-crop, and typography slices once the larger hero master is approved. Then IMP-DESIGN-06, detail pages before the home page. IMP-DESIGN-06 can go first if the hero master is delayed.
+6. **Product presentation:** IMP-DESIGN-08, cards before the product page.
+7. **Home sequence:** IMP-DESIGN-07, one section at a time, reusing the gear labels and packing lists.
+8. **Supporting pages:** the IMP-DESIGN-09 compact variant any time after the foundations. Photographic scene openings follow IMP-DESIGN-04, so both share one treatment. Topographic openings do not wait for it.
+9. **Photography batches:** replace plates gradually after the production method and specification are approved, beginning with kit products and bestsellers.
+10. **Integration review:** check home, catalog, product, kit, cart, and one legal page together in both themes.
 
 Each implementation slice should be checked at 375, 768, 1440, and 1920 px in both themes, with keyboard access, focus visibility, reduced motion, and 200% zoom. Use the focused Playwright spec for the affected behavior. Changes to product or kit templates also require `npm run test:build`.
 
@@ -295,11 +331,28 @@ Each implementation slice should be checked at 375, 768, 1440, and 1920 px in bo
 
 The badge measurements cover sampled cards only and are not a full contrast audit.
 
-## 10. Owner decisions required
+**Direction alignment revision**
 
-1. **Direction:** approve Expedition Sheet or choose another direction from Section 5.
-2. **Brand mark:** approve the simplified product arch as the interface mark, or name another canonical version.
-3. **Imagery:** decide whether new images will be photographed, licensed, or generated. `THIRD-PARTY-NOTICES.md` states that the current hero, product, company, logo, social, and placeholder graphics were generated for this project.
+- Reviewed this document and selected canonical sources. No browser session, build, lint, or test suite was run, and the original measurements were not repeated.
+- Confirmed in source: navy values in the footer, dark-theme modal, page metadata, and manifest; unused `--color-sun`; gradient panels in cart, checkout, and product styles; 31 of 35 products on the placeholder; 16 subcategories; and tabular figures in the bundled Inter file.
+- Checked the formatting of this file with Prettier. No proposed change has been implemented or verified.
+
+## 10. Owner decisions
+
+**Approved**
+
+- **Art direction:** Modern Expedition — Modern Outdoor Premium, with Expedition Sheet as the primary design system and Dawn Basecamp as the photographic direction. Old Outfitter is not selected.
+
+**Implementation authorization**
+
+- Not granted. Each prerequisite, improvement, and slice requires its own task analysis and owner approval.
+
+**Decisions still required**
+
+1. **Brand mark:** select the canonical interface mark. The simplified product arch is the recommendation of this report, not a decision.
+2. **Image production:** decide whether new images will be photographed, licensed, or generated, and whether drawn plates are acceptable in the interim. `THIRD-PARTY-NOTICES.md` states that the current hero, product, company, logo, social, and placeholder graphics were generated for this project.
+3. **Photography specification:** approve shared requirements for product and landscape images, and approve a larger hero master.
 4. **Storefront imagery:** decide whether generated images described as a "Showroom" should gain prominence on a demonstration site.
-5. **Home content:** confirm the correct product claims and starting prices, and approve merging repeated service messages.
+5. **Content:** confirm the correct product claims and starting prices, and approve merging repeated service messages and removing kickers.
 6. **Hero link:** approve or reject an additional link from the hero to the weekend mountain kit.
+7. **Gear-label specifications:** approve the rule for selecting two specifications per category.

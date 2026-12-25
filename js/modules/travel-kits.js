@@ -72,15 +72,16 @@ const renderTextList = (container, items, itemClassName = "") => {
   });
 };
 
-const renderMetaList = (container, items) => {
+const renderMetaChips = (container, items) => {
   if (!container) return;
   container.innerHTML = "";
 
   const values = Array.isArray(items) ? items.filter(Boolean) : [];
   values.forEach((value) => {
-    const span = document.createElement("span");
-    span.textContent = value;
-    container.appendChild(span);
+    const chip = document.createElement("span");
+    chip.className = "ui-chip ui-chip--tinted";
+    chip.textContent = value;
+    container.appendChild(chip);
   });
 };
 
@@ -217,7 +218,7 @@ const renderKit = (root, kit, products, missingIds) => {
   setTextContent(supportTitle, kit.supportTitle || "Dlaczego ten komplet działa");
   setTextContent(supportText, kit.supportText);
 
-  renderMetaList(meta, kit.meta);
+  renderMetaChips(meta, kit.meta);
   renderTextList(highlights, kit.highlights);
   renderKitProducts(root, products, missingIds);
 

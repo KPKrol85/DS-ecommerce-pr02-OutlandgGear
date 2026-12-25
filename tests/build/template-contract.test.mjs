@@ -367,6 +367,20 @@ describe("travel-kits.html prerender contract", () => {
     assert.match(result, /<li>Kompaktowy<\/li>/);
   });
 
+  it("renders the kit's meta tags as tinted chips, without empty ones", async () => {
+    const result = applyTravelKitPrerender(
+      await readTemplate("travel-kits.html"),
+      { ...TRAVEL_KIT, meta: ["3 dni", "", "2 osoby & <pies>"] },
+      [PRODUCT],
+    );
+
+    assert.equal(
+      result.match(/<div class="kit-detail__meta" data-kit-meta>([\s\S]*?)<\/div>/)?.[1],
+      '<span class="ui-chip ui-chip--tinted">3 dni</span>' +
+        '<span class="ui-chip ui-chip--tinted">2 osoby &amp; &lt;pies&gt;</span>',
+    );
+  });
+
   it("renders the kit's matched product cards", async () => {
     const result = applyTravelKitPrerender(
       await readTemplate("travel-kits.html"),

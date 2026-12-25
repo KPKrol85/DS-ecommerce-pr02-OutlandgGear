@@ -223,19 +223,6 @@
   padding: 0;
 }
 
-.category-card__highlights li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-07);
-  padding: var(--space-02) var(--space-03);
-  border-radius: var(--radius-pill);
-  background: var(--color-sky);
-  color: var(--color-forest-dark);
-  font-size: var(--fs-02);
-  line-height: var(--lh-heading);
-  font-weight: var(--fw-medium);
-}
-
 /* Travel Kit Card */
 
 .travel-kit-card {

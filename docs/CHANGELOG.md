@@ -53,6 +53,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Scoped local and Playwright preview builds to `dist/` to preserve tracked root SEO files.
 - Enabled automatic discovery of `.test.mjs` files under `tests/build/` for the build test suite.
 - Unified displayed prices on the `pl-PL` `zł` notation through one currency formatter shared by the browser modules and the build.
+- Mapped base `h1`–`h4` typography to the design-token type scale, unifying unclassed page and section headings with the shared title components.
 
 ### Fixed
 

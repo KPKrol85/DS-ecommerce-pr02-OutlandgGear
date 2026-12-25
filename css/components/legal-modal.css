@@ -35,6 +35,7 @@
   margin-top: var(--space-02);
   color: var(--color-text);
   font-size: var(--fs-06);
+  font-weight: var(--fw-bold);
 }
 
 .outland-legal-modal__text {

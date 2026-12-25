@@ -56,7 +56,27 @@ h4 {
   font-family: var(--font-display);
   margin: 0 0 var(--space-04);
   color: var(--color-ink);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-base);
   text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-07);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+h2 {
+  font-size: var(--fs-06);
+}
+
+h3 {
+  font-size: var(--fs-05);
+}
+
+h4 {
+  font-size: var(--fs-04);
 }
 
 :focus-visible {

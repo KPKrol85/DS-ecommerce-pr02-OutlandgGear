@@ -82,8 +82,11 @@
 .gallery__thumbs button:hover:not(:disabled),
 .gallery__thumbs button:focus-visible {
   border-color: color-mix(in srgb, var(--color-forest) 50%, var(--color-border));
-  box-shadow: var(--focus-ring);
   transform: translateY(-1px);
+}
+
+.gallery__thumbs button:hover:not(:disabled) {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-forest) 25%, transparent);
 }
 
 .gallery__thumbs button[aria-pressed="true"] {
@@ -98,6 +101,12 @@
       transparent 36%
     ),
     linear-gradient(180deg, var(--color-surface-elevated), var(--color-page-bg));
+}
+
+/* Placed after the pressed state, which sets its own box-shadow: only the pressed
+   thumbnail is in the Tab order, so it must be able to show the ring. */
+.gallery__thumbs button:focus-visible {
+  box-shadow: var(--focus-ring);
 }
 
 .product-meta {

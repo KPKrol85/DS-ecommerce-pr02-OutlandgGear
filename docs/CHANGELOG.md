@@ -78,6 +78,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Fixed four HTML build transforms to support formatted attributes and restore product images, gallery thumbnails, and travel-kit CTA content.
 - Fixed legal modal readability in light mode by introducing theme-aware backgrounds, borders, text, and link colors.
 - Fixed Playwright compatibility in Accessibility CI by pinning the runner to Ubuntu 24.04.
+- Fixed focus indicators below 3:1 contrast in both themes by routing them through shared theme-aware tokens, and restored the clipped or missing rings on FAQ triggers and the selected gallery thumbnail.
 
 ### Security
 

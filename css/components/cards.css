@@ -56,6 +56,7 @@
 
 .product-card__title {
   font-size: var(--fs-05);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-snug);
   margin: 0;
 }
@@ -266,6 +267,7 @@
 .travel-kit-card h3 {
   margin: 0;
   font-size: var(--fs-05);
+  font-weight: var(--fw-bold);
 }
 
 .travel-kit-card__list {
@@ -324,6 +326,7 @@
 .category-card h3 {
   margin: 0;
   font-size: var(--fs-05);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-snug);
 }
 

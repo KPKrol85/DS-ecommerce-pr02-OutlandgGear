@@ -29,13 +29,9 @@ The interface is built on a token layer (`css/tokens.css`) with light and dark v
 
 ### IMP-UI-03 — Map base heading levels to the type scale
 
-- **Affected area:** Headings without a component class on the product, travel-kit, contact, confirmation, and 404 pages, and in the shared footer.
-- **Evidence:** `css/base.css:52-60`, `css/tokens.css:34-40`, `css/layout.css:63-67`, `css/components/subpage-hero.css:20-25`, `css/pages/product.css:114-117`, `product.html:323`, `product.html:353`, `product.html:367`, `travel-kits.html:201`, `checkout-confirmation.html:155`, `partials/footer.html:6`.
-- **Current state:** The base heading rule sets font family, colour, margin, and `text-wrap` but no size or weight, so headings without a component class use browser defaults. In the browser check on a product page, the product `h1` rendered at 32 px, while every page title using `.hero-subpage__title` uses `--fs-07` (28 px). On the same page, the "Specyfikacja" `h2` rendered at 24 px and weight 700, while the "Często kupowane razem" `h2` rendered at 20 px and weight 600 through `.section-header__title`. The footer `h2` and the "Co dalej?" headings on confirmation pages and `404.html` also use the 24 px default.
-- **Proposed improvement:** Define base sizes, weights, and line heights for `h1`–`h4` from existing type-scale tokens, matching the values already used by `.hero-subpage__title` and `.section-header__title`, so unclassed headings render consistently while component classes keep their overrides. Add a scale step only if the product title needs a size that no current token provides.
-- **Expected value:** A predictable heading hierarchy across static, prerendered, and client-rendered pages without adding classes to every heading.
-- **Implementation scope:** `css/base.css`, and `css/tokens.css` only if a new step is required. Review rules that currently rely on browser defaults, including `.product-meta h1`, `.contact-card__title`, and `.site-footer h2`. Keep the home hero title, FAQ triggers, footer column titles, heading levels, and document outline unchanged.
-- **Acceptance criteria:** Every visible `h1`–`h3` computes a font size equal to a `--fs-*` token or the hero title clamp; both `h2` elements on a product page share the same computed size and weight; confirmation, 404, contact, and travel-kit `h2` elements match `.section-header__title`; no new wrapping overflow appears at 375 px.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** `css/base.css` maps `h1`–`h4` to `--fs-07`, `--fs-06`, `--fs-05`, and `--fs-04`, with bold `h1`, semibold `h2`–`h4`, and token-based line heights, so unclassed headings match `.hero-subpage__title` and `.section-header__title` in size, weight, and line height. Card and legal modal titles that relied on the browser-default weight now declare `--fw-bold` and render unchanged.
+- **Verification:** Before-and-after measurements of 22 `dist/` preview routes at 375 and 1366 px in both themes confirmed the token sizes, unchanged hero, FAQ trigger, footer column, modal, and card titles, and no horizontal overflow; all 35 product pages were also checked at 375 px. Stylelint, the Prettier check, and all 77 Playwright tests passed. Real devices and screen readers were not checked.
 - **Impact:** Medium
 - **Effort:** Small
 

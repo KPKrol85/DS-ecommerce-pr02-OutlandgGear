@@ -149,10 +149,6 @@
     --duration-fast: 0ms;
     --transition-fast: 0ms;
   }
-
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 html[data-theme="light"] {

@@ -80,6 +80,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Fixed Playwright compatibility in Accessibility CI by pinning the runner to Ubuntu 24.04.
 - Fixed focus indicators below 3:1 contrast in both themes by routing them through shared theme-aware tokens, and restored the clipped or missing rings on FAQ triggers and the selected gallery thumbnail.
 - Fixed touching action buttons on the 404 and confirmation pages, which hid part of the keyboard focus ring at narrow widths, by reusing the shared `.button-group` component.
+- Fixed smooth document scrolling persisting under `prefers-reduced-motion: reduce` by enabling it only when no motion reduction is requested.
 
 ### Security
 

@@ -139,6 +139,11 @@
   --color-btn-disabled-text: #4b5854;
   --color-hero-bg: var(--color-ink);
   --color-hero-kicker: #93b29b;
+  /* Fixed (theme-invariant) accent for headings, link states, and the success
+     message in the footer, which stays dark in both themes. --color-moss is too
+     dark there in the light theme, and its dark value drops below 4.5:1 on the
+     lightest part of the newsletter panel at narrow widths. */
+  --color-footer-accent: #a9cab3;
   --color-modal-bg:
     radial-gradient(circle at 85% -30%, rgba(131, 189, 127, 0.18), transparent 38%),
     linear-gradient(150deg, var(--color-sand), var(--color-sky) 62%, var(--color-stone));

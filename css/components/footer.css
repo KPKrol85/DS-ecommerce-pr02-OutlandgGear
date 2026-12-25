@@ -34,7 +34,7 @@
 }
 
 .site-footer__subscribe-status[data-state="success"] {
-  color: var(--color-moss);
+  color: var(--color-footer-accent);
 }
 
 .site-footer__subscribe-status[data-state="error"] {
@@ -64,7 +64,7 @@
 
 .site-footer__promo h2 {
   margin-bottom: var(--space-02);
-  color: var(--color-moss);
+  color: var(--color-footer-accent);
 }
 
 .site-footer .subtle {
@@ -114,7 +114,7 @@
 
 .footer-brand:hover .footer-brand__text,
 .footer-brand:focus-visible .footer-brand__text {
-  color: var(--color-moss);
+  color: var(--color-footer-accent);
 }
 
 .footer-brand:active {
@@ -135,7 +135,7 @@
 }
 
 .site-footer__title {
-  color: var(--color-moss);
+  color: var(--color-footer-accent);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-wider);
   font-size: var(--fs-03);
@@ -157,7 +157,7 @@
 
 .site-footer__link:hover,
 .site-footer__link:focus-visible {
-  color: var(--color-moss);
+  color: var(--color-footer-accent);
 }
 
 .site-footer__social {

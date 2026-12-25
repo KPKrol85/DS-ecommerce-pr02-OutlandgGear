@@ -545,6 +545,13 @@ const buildTravelKitMetadata = (kit) => {
   };
 };
 
+// Matches renderMetaChips in js/modules/travel-kits.js, which renders the same tags.
+const renderMetaChips = (items = []) =>
+  items
+    .filter(Boolean)
+    .map((item) => `<span class="ui-chip ui-chip--tinted">${escapeHtml(item)}</span>`)
+    .join("");
+
 const renderTravelKitCards = (products = []) =>
   products
     .map(
@@ -665,7 +672,7 @@ export const applyTravelKitPrerender = (html, kit, products) => {
   );
   nextHtml = nextHtml.replace(
     /(<div class="kit-detail__meta" data-kit-meta>)[\s\S]*?(<\/div>)/i,
-    `$1${(kit.meta || []).map((item) => `<span>${escapeHtml(item)}</span>`).join("")}$2`,
+    `$1${renderMetaChips(kit.meta || [])}$2`,
   );
   nextHtml = nextHtml.replace(
     /(<h2 data-kit-support-title>)[\s\S]*?(<\/h2>)/i,

@@ -45,18 +45,6 @@
   gap: var(--space-03);
 }
 
-.kit-detail__meta span {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--space-02) var(--space-03);
-  border-radius: var(--radius-pill);
-  background: var(--color-sky);
-  color: var(--color-forest-dark);
-  font-size: var(--fs-02);
-  line-height: var(--lh-heading);
-  font-weight: var(--fw-medium);
-}
-
 .kit-detail__highlights {
   display: grid;
   gap: var(--space-03);

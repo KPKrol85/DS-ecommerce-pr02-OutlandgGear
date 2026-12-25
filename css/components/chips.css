@@ -1,0 +1,21 @@
+/* Chips */
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-02) var(--space-03);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-elevated);
+  color: var(--color-ink);
+  font-size: var(--fs-02);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+/* The transparent border keeps the same size as the neutral chip. */
+.ui-chip--tinted {
+  border-color: transparent;
+  background: var(--color-sky);
+  color: var(--color-forest-dark);
+}

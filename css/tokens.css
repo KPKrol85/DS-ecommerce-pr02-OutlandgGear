@@ -144,6 +144,18 @@
      dark there in the light theme, and its dark value drops below 4.5:1 on the
      lightest part of the newsletter panel at narrow widths. */
   --color-footer-accent: #a9cab3;
+  /* Badge pairs. The backgrounds must stay opaque because badges sit on product
+     imagery, and every pair must keep at least 4.5:1. */
+  --color-badge-bg: #eef4f6;
+  --color-badge-text: #153227;
+  --color-badge-bestseller-bg: #f7edd9;
+  --color-badge-bestseller-text: #6b4500;
+  --color-badge-eco-bg: #dfebe7;
+  --color-badge-eco-text: #23664d;
+  --color-badge-new-bg: #e2e9ef;
+  --color-badge-new-text: #285b7d;
+  --color-badge-limited-bg: #f7e3e1;
+  --color-badge-limited-text: #a8322b;
   --color-modal-bg:
     radial-gradient(circle at 85% -30%, rgba(131, 189, 127, 0.18), transparent 38%),
     linear-gradient(150deg, var(--color-sand), var(--color-sky) 62%, var(--color-stone));
@@ -209,6 +221,16 @@ html[data-theme="dark"] {
   --color-btn-disabled-text: #a2b3a8;
   --color-hero-bg: #081412;
   --color-hero-kicker: #a9cab3;
+  --color-badge-bg: #12201d;
+  --color-badge-text: #8fc3a6;
+  --color-badge-bestseller-bg: #3e3b25;
+  --color-badge-bestseller-text: #eecc8c;
+  --color-badge-eco-bg: #1a2e27;
+  --color-badge-eco-text: #6fc79b;
+  --color-badge-new-bg: #243337;
+  --color-badge-new-text: #7dafcf;
+  --color-badge-limited-bg: #322622;
+  --color-badge-limited-text: #f58f83;
   --color-modal-bg:
     radial-gradient(circle at 85% -30%, rgba(131, 189, 127, 0.18), transparent 38%),
     linear-gradient(150deg, #0f1e2b, #112a38 62%, #163848);

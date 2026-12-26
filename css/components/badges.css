@@ -8,36 +8,26 @@
   font-weight: var(--fw-semibold);
   padding: var(--space-02) var(--space-04);
   border-radius: var(--radius-pill);
-  background: var(--color-sky);
-  color: var(--color-forest-dark);
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
 }
 
 .badge--bestseller {
-  background: rgba(217, 164, 65, 0.2);
-  color: #6b4500;
+  background: var(--color-badge-bestseller-bg);
+  color: var(--color-badge-bestseller-text);
 }
 
 .badge--eco {
-  background: rgba(42, 122, 92, 0.15);
-  color: var(--color-success);
+  background: var(--color-badge-eco-bg);
+  color: var(--color-badge-eco-text);
 }
 
 .badge--new {
-  background: rgba(93, 131, 166, 0.18);
-  color: #285b7d;
+  background: var(--color-badge-new-bg);
+  color: var(--color-badge-new-text);
 }
 
 .badge--limited {
-  background: rgba(200, 67, 58, 0.15);
-  color: var(--color-alert);
-}
-
-[data-theme="dark"] .category-card .badge--bestseller,
-[data-theme="dark"] .travel-kit-card .badge--bestseller {
-  color: #eecc8c;
-}
-
-[data-theme="dark"] .category-card .badge--new,
-[data-theme="dark"] .travel-kit-card .badge--new {
-  color: #7dafcf;
+  background: var(--color-badge-limited-bg);
+  color: var(--color-badge-limited-text);
 }

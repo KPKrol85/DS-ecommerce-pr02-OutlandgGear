@@ -22,6 +22,11 @@
   cursor: pointer;
 }
 
+/* The display rule above would otherwise override the UA [hidden] style. */
+.btn[data-load-more][hidden] {
+  display: none;
+}
+
 .btn:hover:not(:disabled):not([aria-disabled="true"]) {
   background: var(--color-brand-solid-strong);
 }

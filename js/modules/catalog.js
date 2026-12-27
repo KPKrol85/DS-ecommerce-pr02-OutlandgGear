@@ -392,8 +392,14 @@ export const initCatalog = async () => {
 
   if (loadMoreBtn) {
     on(loadMoreBtn, "click", () => {
+      const previousCount = grid.children.length;
       state.limit += CONFIG.perPage;
       updateListing();
+      // Hiding the activated button would drop focus to <body>, so continue
+      // from the first newly revealed product.
+      if (loadMoreBtn.hidden) {
+        grid.children[previousCount]?.querySelector("a")?.focus();
+      }
     });
   }
 

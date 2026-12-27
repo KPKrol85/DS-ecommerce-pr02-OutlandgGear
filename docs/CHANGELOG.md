@@ -83,6 +83,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Fixed smooth document scrolling persisting under `prefers-reduced-motion: reduce` by enabling it only when no motion reduction is requested.
 - Fixed footer headings, link and brand interaction states, and the newsletter success message below 4.5:1 contrast by introducing the theme-invariant `--color-footer-accent` token.
 - Fixed product badge contrast below 4.5:1, including badges over dark product imagery, by introducing opaque per-variant color tokens for both themes.
+- Fixed the catalog load-more button remaining visible and focusable when no further products were available, and moved keyboard focus to the newly revealed products after the last page.
 
 ### Security
 

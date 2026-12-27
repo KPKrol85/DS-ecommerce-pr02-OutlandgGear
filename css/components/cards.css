@@ -149,8 +149,8 @@
   font-size: var(--fs-04);
   font-weight: var(--fw-semibold);
   transition:
-    color var(--transition-base),
-    opacity var(--transition-base);
+    color var(--transition-fast),
+    opacity var(--transition-fast);
 }
 
 .contact-card__item a:hover,
@@ -164,7 +164,7 @@
   font-size: var(--fs-03);
   font-weight: var(--fw-medium);
   font-style: normal;
-  line-height: var(--lh-4);
+  line-height: var(--lh-base);
   color: var(--color-muted);
 }
 

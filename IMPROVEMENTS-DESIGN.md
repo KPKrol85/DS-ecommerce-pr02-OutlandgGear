@@ -81,7 +81,7 @@ These are confirmed defects or missing inputs. They are not design proposals and
 | Home copy that the catalog does not support    | Source: the hero promises "odzież termiczną" and the camping card lists "śpiwory", but the catalog has no such products. No product costs 129 zł; backpacks start at 279 zł and the weekend kit's cheapest item is 139 zł. | Owner corrects the content before IMP-DESIGN-04, 06, and 07 give it more prominence.                                     |
 | Missing product and kit imagery                | Source: 31 of 35 products and all three kits use `product-placeholder-01.svg`, which carries the English text "PRODUCT IMAGE COMING SOON".                                                                                 | Owner decides how images will be produced. Required for final approval of IMP-DESIGN-05 and 06.                          |
 | Limited source resolution                      | Source: the largest hero source is 1200 × 800 px and product sources are about 640 × 427 px. Runtime: the product gallery displays at 638 px wide.                                                                         | Larger masters are needed before media areas grow. Gates IMP-DESIGN-04 and photographic scene openings in IMP-DESIGN-09. |
-| Unresolved CSS custom properties               | Source: `--lh-relaxe` (`css/pages/index.css`), `--lh-4`, and `--transition-base` (`css/components/cards.css`) are not defined. Runtime: the hero subtitle falls back to a 24 px line height.                               | Correct before IMP-DESIGN-02 tunes typography.                                                                           |
+| Unresolved CSS custom properties               | Source: `--lh-relaxe` (`css/pages/index.css`), `--lh-4`, and `--transition-base` (`css/components/cards.css`) are not defined. Runtime: the hero subtitle falls back to a 24 px line height.                               | **Completed** (DESIGN-FIX-02, below). Correct before IMP-DESIGN-02 tunes typography.                                     |
 | Daily carry call to action leads to no results | Source: the kit links to the search phrase `edc`, which matches no product. Historical: recorded and left open in the UX cycle.                                                                                            | Resolve before IMP-DESIGN-06 emphasizes the kit actions.                                                                 |
 
 ### DESIGN-FIX-01 — Badge contrast on product images
@@ -89,6 +89,12 @@ These are confirmed defects or missing inputs. They are not design proposals and
 - **Status:** COMPLETED — implemented and verified (2026-12-26).
 - **Result:** Each badge variant uses a dedicated text color and opaque background token pair per theme, and the context-specific dark-theme overrides were removed. The lowest measured contrast is 5.40:1 in the light theme and 5.55:1 in the dark theme.
 - **Verification:** Rendered-pixel contrast in the `dist/` preview at 1440 px rose from 2.04:1 to 7.05:1 for dark "Eco", 2.43:1 to 6.36:1 for dark "Limited", 3.30:1 to 5.40:1 for light "Limited", and 1.20:1 to at least 7.30:1 for "Bestseller" over dark imagery. Badge size, position, and typography were unchanged; lint, 69 build tests, and all 106 Playwright tests passed.
+
+### DESIGN-FIX-02 — Unresolved CSS custom properties
+
+- **Status:** COMPLETED — implemented and verified (2026-12-27).
+- **Result:** The three undefined references now use existing tokens: `--lh-relaxed` for the hero subtitle, `--lh-base` for the contact address, and `--transition-fast` for contact links. The subtitle line height changed from 24 px to 26.4 px, and contact links gained the intended 150 ms color and opacity transition.
+- **Verification:** Chromium computed styles from source files at 320, 375, 768, and 1440 px in both themes confirmed the values, a 0 s transition under reduced motion, an unchanged 21 px address line height, and no horizontal overflow. Focused Stylelint and Prettier checks passed; the `dist/` build and test suites were not run.
 
 ## 5. Creative design directions
 

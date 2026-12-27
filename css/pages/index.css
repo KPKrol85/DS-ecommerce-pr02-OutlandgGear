@@ -23,7 +23,7 @@
 .hero__subtitle {
   max-inline-size: 32ch;
   font-size: var(--fs-04);
-  line-height: var(--lh-relaxe);
+  line-height: var(--lh-relaxed);
   color: rgb(255 255 255 / 0.92);
 }
 

@@ -82,7 +82,7 @@ These are confirmed defects or missing inputs. They are not design proposals and
 | Missing product and kit imagery                | Source: 31 of 35 products and all three kits use `product-placeholder-01.svg`, which carries the English text "PRODUCT IMAGE COMING SOON".                                                                                 | Owner decides how images will be produced. Required for final approval of IMP-DESIGN-05 and 06.                            |
 | Limited source resolution                      | Source: the largest hero source is 1200 × 800 px and product sources are about 640 × 427 px. Runtime: the product gallery displays at 638 px wide.                                                                         | Larger masters are needed before media areas grow. Gates IMP-DESIGN-04 and photographic scene openings in IMP-DESIGN-09.   |
 | Unresolved CSS custom properties               | Source: `--lh-relaxe` (`css/pages/index.css`), `--lh-4`, and `--transition-base` (`css/components/cards.css`) are not defined. Runtime: the hero subtitle falls back to a 24 px line height.                               | **Completed** (DESIGN-FIX-02, below). Correct before IMP-DESIGN-02 tunes typography.                                       |
-| Daily carry call to action leads to no results | Source: the kit links to the search phrase `edc`, which matches no product. Historical: recorded and left open in the UX cycle.                                                                                            | Resolve before IMP-DESIGN-06 emphasizes the kit actions.                                                                   |
+| Daily carry call to action leads to no results | Source: the kit links to the search phrase `edc`, which matches no product. Historical: recorded and left open in the UX cycle.                                                                                            | **Completed** (DESIGN-FIX-04, below). Resolve before IMP-DESIGN-06 emphasizes the kit actions.                             |
 
 ### DESIGN-FIX-01 — Badge contrast on product images
 
@@ -101,6 +101,12 @@ These are confirmed defects or missing inputs. They are not design proposals and
 - **Status:** COMPLETED — implemented and verified (2026-12-27).
 - **Result:** Five owner-approved corrections align the home page with the data: the hero names travel accessories, the camping card drops sleeping bags, the backpack price reads "plecaki od 279 zł", and the weekend kit shows its product count and a 2P tent without the tarp alternative.
 - **Verification:** The copy was checked against `products.json` and the weekend kit membership. Chromium captures from source files at 375 and 1440 px in both themes showed the new text with no horizontal overflow; focused Prettier and `git diff --check` passed, and the `dist/` build and test suites were not run.
+
+### DESIGN-FIX-04 — Daily carry call to action leads to no results
+
+- **Status:** COMPLETED — implemented and verified (2026-12-27).
+- **Result:** The short descriptions of the four Daily carry products (102, 104, 106, 126) now reference EDC, so the unchanged `edc` call to action and manual search return exactly those products instead of none. Search logic, kit data, and other product fields were not changed.
+- **Verification:** The new `daily-carry-search.spec.js` failed before the data change and passed 4/4 after it in the `dist/` preview, together with the catalog URL-state and kit-chip specs; 69 build tests and focused ESLint and Prettier checks passed. The full Playwright suite was not run.
 
 ## 5. Creative design directions
 

@@ -85,6 +85,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Fixed product badge contrast below 4.5:1, including badges over dark product imagery, by introducing opaque per-variant color tokens for both themes.
 - Fixed the catalog load-more button remaining visible and focusable when no further products were available, and moved keyboard focus to the newly revealed products after the last page.
 - Corrected home page copy that promised unavailable products, showed an unsupported starting price, and listed a tarp not included in the weekend kit.
+- Fixed the Daily carry call to action and the "edc" search returning no products by adding EDC references to the four kit product descriptions, with Playwright regression coverage.
 
 ### Security
 

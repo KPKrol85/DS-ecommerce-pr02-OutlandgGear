@@ -33,7 +33,7 @@
     "rating": 4.5,
     "reviewsCount": 86,
     "badges": ["New"],
-    "shortDescription": "Plecak miejsko-podróżny z kieszenią na laptop 16” i systemem organizerów.",
+    "shortDescription": "Plecak miejsko-podróżny na co dzień (EDC) z kieszenią na laptop 16” i systemem organizerów.",
     "highlights": ["Kieszeń TSA", "Panel wentylowany", "Pas piersiowy"],
     "specs": {
       "Pojemność": "28 L",
@@ -77,7 +77,7 @@
     "rating": 4.3,
     "reviewsCount": 54,
     "badges": ["Bestseller"],
-    "shortDescription": "Kompaktowy organizer z mocowaniem MOLLE-light i kieszeniami na akcesoria.",
+    "shortDescription": "Kompaktowy organizer EDC z mocowaniem MOLLE-light i kieszeniami na akcesoria.",
     "highlights": ["System kieszeni", "Wodoodporny zamek", "D-ring"],
     "specs": {
       "Pojemność": "2,5 L",
@@ -133,7 +133,7 @@
     "rating": 4.4,
     "reviewsCount": 90,
     "badges": ["New"],
-    "shortDescription": "Szczelny kubek termiczny z pokrywką one-hand i antypoślizgową stopką.",
+    "shortDescription": "Szczelny kubek termiczny do codziennego zestawu EDC, z pokrywką one-hand i antypoślizgową stopką.",
     "highlights": ["Pokrywka 360°", "Powłoka soft-touch", "Bez BPA"],
     "specs": {
       "Pojemność": "500 ml",
@@ -589,7 +589,7 @@
     "rating": 4.1,
     "reviewsCount": 44,
     "badges": ["Limited"],
-    "shortDescription": "Kompaktowy powerbank 10 000 mAh z szybkim ładowaniem PD 20W.",
+    "shortDescription": "Kompaktowy powerbank 10 000 mAh do zestawu EDC, z szybkim ładowaniem PD 20W.",
     "highlights": ["PD 20W", "Wskaźnik LED", "Waga 210 g"],
     "specs": {
       "Pojemność": "10 000 mAh",

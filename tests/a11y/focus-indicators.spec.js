@@ -11,11 +11,15 @@ const ACTION_PAGES = [
 ];
 
 // Each layer is composited over the surface, and the ring passes when at least one
-// layer stands out. --color-hero-bg stays dark in the light theme.
+// layer stands out. --color-surface-ink and its --color-hero-bg alias stay dark in
+// the light theme.
 const RING_SURFACES = [
   "--color-page-bg",
+  "--color-surface-sheet",
   "--color-surface-base",
   "--color-surface-alt",
+  "--color-surface-elevated",
+  "--color-surface-ink",
   "--color-header-bg",
   "--color-toolbar-bg-strong",
   "--color-hero-bg",

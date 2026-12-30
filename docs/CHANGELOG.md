@@ -55,6 +55,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Unified displayed prices on the `pl-PL` `zł` notation through one currency formatter shared by the browser modules and the build.
 - Mapped base `h1`–`h4` typography to the design-token type scale, unifying unclassed page and section headings with the shared title components.
 - Consolidated descriptive tags into the shared `.ui-chip` component with a tinted variant, unifying their size, weight, and letter case across pages.
+- Aligned the light and dark palettes with the forest identity and introduced shared `--color-surface-ink`, `--color-surface-sheet`, and `--color-divider` tokens as the semantic surface foundation.
 
 ### Fixed
 

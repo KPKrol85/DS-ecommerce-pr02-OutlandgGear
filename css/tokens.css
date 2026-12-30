@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   /* Colors */
-  --color-ink: #1d2a26;
+  --color-ink: #192d25;
   --color-forest: #1f4c3a;
   --color-forest-dark: #153227;
   /* Fixed (theme-invariant) fills for solid CTAs that carry white text.
@@ -13,7 +13,8 @@
   --color-sand: #f4f1ea;
   --color-stone: #e5e1d8;
   --color-moss: #526c5a;
-  --color-sky: #eef4f6;
+  /* Transitional alias. Use --color-surface-alt in new code. */
+  --color-sky: var(--color-surface-alt);
   --color-sun: #d9a441;
   --color-alert: #c8433a;
   --color-success: #23664d;
@@ -107,12 +108,24 @@
   --transition-fast: var(--duration-fast) var(--ease-standard);
 
   /* Colors */
+  /* Surface roles:
+     - page-bg: open page ground
+     - surface-sheet: structured informational and technical content
+     - surface-base: raised products, forms, and controls
+     - surface-elevated: the top raised level
+     - surface-alt: quiet tint for hover states, notices, and supporting panels
+     - surface-ink: deep forest brand surfaces, dark in both themes */
   --color-page-bg: var(--color-sand);
+  --color-surface-ink: #192d25;
+  --color-surface-sheet: #fcfbf8;
   --color-surface-base: var(--color-white);
-  --color-surface-alt: var(--color-sky);
+  --color-surface-alt: #ebefe6;
   --color-surface-subtle: rgba(255, 255, 255, 0.72);
-  --color-surface-elevated: rgba(255, 255, 255, 0.98);
+  --color-surface-elevated: #ffffff;
   --color-surface-sunken: var(--color-stone);
+  /* Decorative separators inside a surface. The contrast stays below 3:1, so
+     control boundaries and state indicators must not use this token. */
+  --color-divider: var(--color-stone);
   --color-header-bg: rgba(255, 255, 255, 0.96);
   --color-header-bg-strong: rgba(255, 255, 255, 0.985);
   --color-header-border: rgba(214, 217, 209, 0.72);
@@ -137,7 +150,7 @@
   --color-toast-bg: #1d2a26;
   --color-toast-info-border: #eef4f6;
   --color-btn-disabled-text: #4b5854;
-  --color-hero-bg: var(--color-ink);
+  --color-hero-bg: var(--color-surface-ink);
   --color-hero-kicker: #93b29b;
   /* Fixed (theme-invariant) accent for headings, link states, and the success
      message in the footer, which stays dark in both themes. --color-moss is too
@@ -177,26 +190,28 @@ html[data-theme="dark"] {
   --color-ink: #edf4ee;
   --color-forest: #5f9a7c;
   --color-forest-dark: #8fc3a6;
-  --color-sand: #0f1614;
+  --color-sand: #0f1916;
   --color-stone: #18211d;
   --color-moss: #94b09a;
-  --color-sky: #12201d70;
-  --color-sun: #e5bc67;
-  --color-alert: #e25c4d;
+  --color-sun: #e5b65b;
+  --color-alert: #e8695b;
   --color-success: #3aa873;
   --color-text: #dce7de;
   --color-muted: #a2b3a8;
-  --color-border: #30403a;
+  --color-border: #30463a;
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.42);
-  --color-page-bg: #0f1614;
-  --color-surface-base: #17211e;
+  --color-page-bg: #0f1916;
+  --color-surface-ink: #081412;
+  --color-surface-sheet: #131f1a;
+  --color-surface-base: #17251f;
   --color-surface-alt: #12201d;
   --color-surface-subtle: rgba(23, 33, 30, 0.78);
   --color-surface-elevated: rgba(22, 31, 29, 0.96);
   --color-surface-sunken: #0b1210;
-  --color-header-bg: rgba(15, 22, 20, 0.92);
-  --color-header-bg-strong: rgba(15, 22, 20, 0.975);
+  --color-divider: #283b31;
+  --color-header-bg: rgba(15, 25, 22, 0.92);
+  --color-header-bg-strong: rgba(15, 25, 22, 0.975);
   --color-header-border: rgba(49, 64, 58, 0.8);
   --color-header-border-strong: rgba(62, 78, 71, 0.92);
   --color-toolbar-bg: rgba(18, 32, 29, 0.86);
@@ -219,7 +234,6 @@ html[data-theme="dark"] {
   --color-toast-bg: #1d2a26;
   --color-toast-info-border: #94b09a;
   --color-btn-disabled-text: #a2b3a8;
-  --color-hero-bg: #081412;
   --color-hero-kicker: #a9cab3;
   --color-badge-bg: #12201d;
   --color-badge-text: #8fc3a6;

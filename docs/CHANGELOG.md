@@ -57,6 +57,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Consolidated descriptive tags into the shared `.ui-chip` component with a tinted variant, unifying their size, weight, and letter case across pages.
 - Aligned the light and dark palettes with the forest identity and introduced shared `--color-surface-ink`, `--color-surface-sheet`, and `--color-divider` tokens as the semantic surface foundation.
 - Unified the hero, footer, legal modal, and toast notifications under one forest identity with a restrained amber hero kicker, and raised light-theme toast state borders above 3:1.
+- Assigned page panels, forms, products, and order summaries to documented surface roles, replaced repeated panel gradients with one closing-CTA gradient, and kept the selected gallery thumbnail marked on hover.
 
 ### Fixed
 

@@ -6,11 +6,7 @@
 .checkout-form {
   padding: var(--space-06);
   gap: var(--space-05);
-  background: linear-gradient(
-    180deg,
-    var(--color-surface-elevated),
-    var(--color-page-bg)
-  );
+  background: var(--color-surface-sheet);
 }
 
 .checkout-form__status {
@@ -24,7 +20,7 @@
 
 .checkout-form__section + .checkout-form__section {
   padding-top: var(--space-05);
-  border-top: 1px solid color-mix(in srgb, var(--color-border) 84%, var(--color-white));
+  border-top: 1px solid var(--color-divider);
 }
 
 .checkout-form__stack {
@@ -65,9 +61,9 @@
 
 .checkout-form__checkbox {
   padding: var(--space-03) var(--space-04);
-  border: 1px solid color-mix(in srgb, var(--color-border) 82%, var(--color-white));
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-ui);
-  background: var(--color-surface-subtle);
+  background: var(--color-surface-base);
 }
 
 .checkout-form__actions {
@@ -92,9 +88,7 @@
 
 .order-summary {
   position: relative;
-  background:
-    radial-gradient(circle at top right, var(--color-page-accent-soft), transparent 34%),
-    linear-gradient(180deg, var(--color-surface-elevated), var(--color-page-bg));
+  background: var(--color-surface-elevated);
   border-radius: var(--radius-ui);
   border: 1px solid var(--color-border);
   padding: var(--space-06);
@@ -146,7 +140,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-01) var(--space-04);
   padding-bottom: var(--space-03);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 84%, var(--color-white));
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .order-summary__item-name {
@@ -197,7 +191,7 @@
 
 .order-summary__total-row--total {
   padding-top: var(--space-03);
-  border-top: 1px solid color-mix(in srgb, var(--color-border) 84%, var(--color-white));
+  border-top: 1px solid var(--color-divider);
   font-size: var(--fs-05);
 }
 
@@ -232,11 +226,7 @@
 
 .success-panel {
   margin-top: var(--space-06);
-  background: linear-gradient(
-    180deg,
-    var(--color-surface-elevated),
-    var(--color-page-bg)
-  );
+  background: var(--color-surface-sheet);
   border-radius: var(--radius-ui);
   border: 1px solid var(--color-border);
   padding: var(--space-07);

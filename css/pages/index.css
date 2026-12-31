@@ -82,13 +82,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-04);
-  background:
-    radial-gradient(
-      circle at top right,
-      var(--color-page-accent-strong),
-      transparent 34%
-    ),
-    linear-gradient(180deg, var(--color-surface-alt), var(--color-surface-elevated));
+  background: var(--color-surface-sheet);
 }
 
 .marketplace-experience__intro .section-header__title,
@@ -104,7 +98,7 @@
   padding: var(--space-04);
   border-radius: var(--radius-ui);
   border: 1px solid var(--color-border);
-  background: var(--color-surface-subtle);
+  background: var(--color-surface-alt);
 }
 
 .marketplace-experience__highlights {
@@ -154,13 +148,7 @@
   display: grid;
   gap: var(--space-05);
   padding: var(--space-06);
-  background:
-    radial-gradient(
-      circle at top right,
-      var(--color-page-accent-strong),
-      transparent 34%
-    ),
-    linear-gradient(180deg, var(--color-surface-alt), var(--color-surface-elevated));
+  background: var(--color-promo-bg);
 }
 
 .homepage-closing-cta__content {

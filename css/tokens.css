@@ -109,18 +109,18 @@
 
   /* Colors */
   /* Surface roles:
-     - page-bg: open page ground
-     - surface-sheet: structured informational and technical content
-     - surface-base: raised products, forms, and controls
-     - surface-elevated: the top raised level
+     - page-bg: open page ground and the neutral backing of product thumbnails
+     - surface-sheet: ruled sheet for information, forms, specifications, and kits
+     - surface-base: default cards, overlays, and control fills
+     - surface-elevated: raised products and transactional summaries
      - surface-alt: quiet tint for hover states, notices, and supporting panels
+     - surface-sunken: recessed wells, currently without a consumer
      - surface-ink: deep forest brand surfaces, dark in both themes */
   --color-page-bg: var(--color-sand);
   --color-surface-ink: #192d25;
   --color-surface-sheet: #fcfbf8;
   --color-surface-base: var(--color-white);
   --color-surface-alt: #ebefe6;
-  --color-surface-subtle: rgba(255, 255, 255, 0.72);
   --color-surface-elevated: #ffffff;
   --color-surface-sunken: var(--color-stone);
   /* Decorative separators inside a surface. The contrast stays below 3:1, so
@@ -141,8 +141,13 @@
   --color-focus-outline-contrast: rgba(255, 255, 255, 0.92);
   --color-overlay: rgba(25, 32, 29, 0.55);
   --color-panel-shadow: 0 20px 44px rgba(17, 24, 20, 0.16);
-  --color-page-accent-strong: rgba(131, 189, 127, 0.18);
-  --color-page-accent-soft: rgba(131, 189, 127, 0.14);
+  /* Closing promotional panels only. The forest tint fades into the sheet and sets
+     an invitation to act apart from the flat informational panels. */
+  --color-promo-bg: linear-gradient(
+    150deg,
+    var(--color-surface-alt),
+    var(--color-surface-sheet)
+  );
   --color-notice-bg: var(--color-sky);
   --color-notice-error-bg: #fff4f3;
   --color-notice-error-border: rgba(200, 67, 58, 0.35);
@@ -213,9 +218,12 @@ html[data-theme="dark"] {
   --color-surface-ink: #081412;
   --color-surface-sheet: #131f1a;
   --color-surface-base: #17251f;
-  --color-surface-alt: #12201d;
-  --color-surface-subtle: rgba(23, 33, 30, 0.78);
-  --color-surface-elevated: rgba(22, 31, 29, 0.96);
+  /* Lighter than every other surface, so hover states always lift. --color-forest
+     text drops below 4.5:1 here. */
+  --color-surface-alt: #1f3129;
+  /* The lightest value on which --color-forest links and --color-alert prices
+     keep 4.5:1. */
+  --color-surface-elevated: #1a2b23;
   --color-surface-sunken: #0b1210;
   --color-divider: #283b31;
   --color-header-bg: rgba(15, 25, 22, 0.92);
@@ -233,8 +241,7 @@ html[data-theme="dark"] {
   --color-focus-outline-contrast: rgba(6, 10, 9, 0.92);
   --color-overlay: rgba(2, 8, 7, 0.72);
   --color-panel-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
-  --color-page-accent-strong: rgba(111, 165, 132, 0.2);
-  --color-page-accent-soft: rgba(111, 165, 132, 0.16);
+  /* Notices contain --color-forest links, so they stay darker than surface-alt. */
   --color-notice-bg: #12201d;
   --color-notice-error-bg: rgba(112, 41, 37, 0.18);
   --color-notice-error-border: rgba(255, 145, 133, 0.32);

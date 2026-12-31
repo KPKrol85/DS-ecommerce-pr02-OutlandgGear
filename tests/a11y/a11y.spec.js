@@ -125,6 +125,13 @@ const ROUTES = [
     },
   },
   {
+    name: "faq",
+    path: "/faq.html",
+    waitFor(page) {
+      return page.locator(".faq--enhanced").waitFor();
+    },
+  },
+  {
     name: "terms",
     path: "/terms.html",
     waitFor(page) {

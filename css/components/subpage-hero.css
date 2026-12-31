@@ -1,9 +1,7 @@
 .hero-subpage {
   padding: var(--space-02) 0 var(--space-08);
-  background:
-    radial-gradient(circle at top right, var(--color-page-accent-soft), transparent 28%),
-    linear-gradient(180deg, var(--color-surface-alt), var(--color-page-bg));
-  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 78%, var(--color-white));
+  background: var(--color-surface-sheet);
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .hero-subpage__content {

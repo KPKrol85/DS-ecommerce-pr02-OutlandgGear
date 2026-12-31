@@ -15,13 +15,7 @@
   display: grid;
   gap: var(--space-05);
   padding: var(--space-06);
-  background:
-    radial-gradient(
-      circle at top right,
-      var(--color-page-accent-strong),
-      transparent 34%
-    ),
-    linear-gradient(180deg, var(--color-surface-alt), var(--color-surface-elevated));
+  background: var(--color-surface-sheet);
 }
 
 .faq-intro__body {
@@ -55,11 +49,7 @@
 }
 
 .faq-item {
-  background: linear-gradient(
-    180deg,
-    var(--color-surface-elevated),
-    var(--color-page-bg)
-  );
+  background: var(--color-surface-sheet);
 }
 
 .faq-item__heading {
@@ -102,7 +92,7 @@
 }
 
 .faq-item__trigger:hover {
-  background: var(--color-surface-subtle);
+  background: var(--color-surface-alt);
 }
 
 .faq-item__panel {
@@ -126,13 +116,7 @@
   display: grid;
   gap: var(--space-05);
   padding: var(--space-06);
-  background:
-    radial-gradient(
-      circle at top right,
-      var(--color-page-accent-strong),
-      transparent 34%
-    ),
-    linear-gradient(180deg, var(--color-surface-alt), var(--color-surface-elevated));
+  background: var(--color-promo-bg);
 }
 
 .faq-cta__content {

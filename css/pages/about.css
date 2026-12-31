@@ -12,41 +12,13 @@
 }
 
 .about-overview__panel {
-  position: relative;
   display: grid;
   gap: var(--space-05);
   padding: var(--space-06);
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at top right,
-      var(--color-page-accent-strong),
-      transparent 34%
-    ),
-    linear-gradient(180deg, var(--color-surface-alt), var(--color-surface-elevated));
-}
-
-.about-overview__panel::after {
-  content: "";
-  position: absolute;
-  top: -2.5rem;
-  right: -1.5rem;
-  width: clamp(11rem, 24vw, 17rem);
-  aspect-ratio: 1;
-  border-radius: var(--radius-pill);
-  background: radial-gradient(
-    circle,
-    var(--color-page-accent-strong) 0%,
-    rgba(217, 164, 65, 0.1) 42%,
-    rgba(238, 244, 246, 0) 74%
-  );
-  pointer-events: none;
-  filter: blur(6px);
+  background: var(--color-surface-sheet);
 }
 
 .about-overview__body {
-  position: relative;
-  z-index: 1;
   display: grid;
   gap: var(--space-04);
 }
@@ -133,13 +105,7 @@
   display: grid;
   gap: var(--space-05);
   padding: var(--space-06);
-  background:
-    radial-gradient(
-      circle at top right,
-      var(--color-page-accent-strong),
-      transparent 34%
-    ),
-    linear-gradient(180deg, var(--color-surface-alt), var(--color-surface-elevated));
+  background: var(--color-promo-bg);
 }
 
 .about-cta__content {

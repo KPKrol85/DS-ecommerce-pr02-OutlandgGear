@@ -19,6 +19,7 @@
   gap: var(--space-04);
   padding: var(--space-04);
   height: 100%;
+  background: var(--color-surface-elevated);
 }
 
 .product-card__media {
@@ -231,9 +232,7 @@
   gap: var(--space-04);
   min-height: 100%;
   padding: var(--space-06) var(--space-05);
-  background:
-    radial-gradient(circle at top right, var(--color-page-accent-soft), transparent 38%),
-    linear-gradient(180deg, var(--color-surface-elevated), var(--color-page-bg));
+  background: var(--color-surface-sheet);
 }
 
 .travel-kit-card__eyebrow {

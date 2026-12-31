@@ -29,12 +29,12 @@
 }
 
 .toast[data-feedback-type="success"] {
-  border-left-color: var(--color-success);
+  border-left-color: var(--color-toast-success-border);
 }
 
 .toast[data-feedback-type="warning"],
 .toast[data-feedback-type="error"] {
-  border-left-color: var(--color-alert);
+  border-left-color: var(--color-toast-alert-border);
 }
 
 .toast[data-feedback-type="info"] {

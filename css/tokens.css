@@ -147,11 +147,21 @@
   --color-notice-error-bg: #fff4f3;
   --color-notice-error-border: rgba(200, 67, 58, 0.35);
   --color-notice-success-border: rgba(35, 102, 77, 0.35);
-  --color-toast-bg: #1d2a26;
+  /* Fixed (theme-invariant) toast surface with its success and alert borders. The
+     light-theme --color-success and --color-alert drop below 3:1 on this surface. */
+  --color-toast-bg: #192d25;
+  --color-toast-success-border: #3aa873;
+  --color-toast-alert-border: #e8695b;
   --color-toast-info-border: #eef4f6;
   --color-btn-disabled-text: #4b5854;
   --color-hero-bg: var(--color-surface-ink);
-  --color-hero-kicker: #93b29b;
+  --color-hero-kicker: var(--color-sun);
+  /* Fixed (theme-invariant) footer surface. The footer stays dark in both themes,
+     so it must not use the theme-dependent surface roles. A stronger highlight
+     hides the edge of the green newsletter button. */
+  --color-footer-bg:
+    radial-gradient(circle at top right, rgba(131, 189, 127, 0.16), transparent 38%),
+    linear-gradient(150deg, #081412, #131f1a 65%, #192d25);
   /* Fixed (theme-invariant) accent for headings, link states, and the success
      message in the footer, which stays dark in both themes. --color-moss is too
      dark there in the light theme, and its dark value drops below 4.5:1 on the
@@ -169,9 +179,7 @@
   --color-badge-new-text: #285b7d;
   --color-badge-limited-bg: #f7e3e1;
   --color-badge-limited-text: #a8322b;
-  --color-modal-bg:
-    radial-gradient(circle at 85% -30%, rgba(131, 189, 127, 0.18), transparent 38%),
-    linear-gradient(150deg, var(--color-sand), var(--color-sky) 62%, var(--color-stone));
+  --color-modal-bg: var(--color-surface-sheet);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -231,10 +239,8 @@ html[data-theme="dark"] {
   --color-notice-error-bg: rgba(112, 41, 37, 0.18);
   --color-notice-error-border: rgba(255, 145, 133, 0.32);
   --color-notice-success-border: rgba(58, 168, 115, 0.32);
-  --color-toast-bg: #1d2a26;
   --color-toast-info-border: #94b09a;
   --color-btn-disabled-text: #a2b3a8;
-  --color-hero-kicker: #a9cab3;
   --color-badge-bg: #12201d;
   --color-badge-text: #8fc3a6;
   --color-badge-bestseller-bg: #3e3b25;
@@ -245,7 +251,9 @@ html[data-theme="dark"] {
   --color-badge-new-text: #7dafcf;
   --color-badge-limited-bg: #322622;
   --color-badge-limited-text: #f58f83;
-  --color-modal-bg:
-    radial-gradient(circle at 85% -30%, rgba(131, 189, 127, 0.18), transparent 38%),
-    linear-gradient(150deg, #0f1e2b, #112a38 62%, #163848);
+  --color-modal-bg: linear-gradient(
+    150deg,
+    var(--color-surface-base),
+    var(--color-surface-sheet)
+  );
 }

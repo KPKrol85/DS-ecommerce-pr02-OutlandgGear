@@ -335,3 +335,51 @@ test.describe("interaction-only state accessibility audit", () => {
     }
   }
 });
+
+const luminance = (color) => {
+  const [r, g, b] = color.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrast = (first, second) => {
+  const [lighter, darker] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+};
+
+// Axe does not check borders. The toast stays dark in both themes, so its state
+// borders must not depend on the light-theme feedback colors.
+for (const theme of THEMES) {
+  test(`toast state borders reach 3:1 on the toast surface (${theme} theme)`, async ({
+    page,
+  }) => {
+    await page.addInitScript((themeName) => {
+      window.localStorage.setItem("outlandgear-theme", themeName);
+    }, theme);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+
+    for (const type of ["success", "info", "warning", "error"]) {
+      const colors = await page
+        .locator("[data-toast]")
+        .evaluate((toast, feedbackType) => {
+          toast.dataset.feedbackType = feedbackType;
+          const { borderLeftColor, backgroundColor } = getComputedStyle(toast);
+          return [borderLeftColor, backgroundColor];
+        }, type);
+      // Computed colors come back as rgb() only when they are fully opaque.
+      const [border, surface] = colors.map((value) =>
+        value
+          .match(/^rgb\((\d+), (\d+), (\d+)\)$/)
+          ?.slice(1)
+          .map(Number),
+      );
+
+      expect(border, `${type} border is opaque`).toBeDefined();
+      expect(surface, "toast surface is opaque").toBeDefined();
+      expect.soft(contrast(border, surface), `${type} border`).toBeGreaterThanOrEqual(3);
+    }
+  });
+}

@@ -1,8 +1,6 @@
 .site-footer {
   margin-top: var(--space-09);
-  background:
-    radial-gradient(circle at top right, rgba(131, 189, 127, 0.25), transparent 38%),
-    linear-gradient(150deg, #0d1722, #0f2230 65%, #102e3a);
+  background: var(--color-footer-bg);
   color: var(--color-white);
   padding: var(--space-07) 0 var(--space-05);
 }
@@ -74,7 +72,8 @@
 .site-footer__subscribe input {
   width: 100%;
   border-radius: var(--radius-ui);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  /* Keeps at least 3:1 against the lightest part of the newsletter panel. */
+  border: 1px solid rgba(255, 255, 255, 0.45);
   background: rgba(0, 0, 0, 0.25);
   color: var(--color-white);
   min-height: 46px;

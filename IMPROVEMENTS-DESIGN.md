@@ -3,7 +3,7 @@
 **Analysis date:** 2026-12-25
 **Direction alignment:** 2026-12-25 — documentation-only revision after owner approval of the art direction
 **Project type:** Demonstration static multi-page e-commerce front end (HTML, layered CSS, Vanilla JavaScript, local JSON data)
-**Status:** Art direction approved — Modern Expedition; all nine improvements remain proposed and no implementation is authorized
+**Status:** Art direction approved — Modern Expedition; one of nine improvements completed (IMP-DESIGN-01), the remaining eight are proposed and not authorized for implementation
 **Analysis mode:** Evidence-based creative design review
 **Focus:** Project-wide design
 
@@ -176,17 +176,9 @@ Every proposal must preserve accessibility, responsive behavior, light and dark 
 
 ### IMP-DESIGN-01 — Establish a paper, ink, and signal material language
 
-- **Status:** Proposed
-- **Priority:** P1
-- **Affected area:** Shared surfaces, dividers, accents, badges, footer, and modal in both themes.
-- **Evidence:** Source: `.card` in `css/components/cards.css`; matching gradient panels in `index.css`, `about.css`, and `faq.css`; navy values in `footer.css` and the dark `--color-modal-bg`; unused `--color-sun`; `theme-color` set to `#0f172a`. Visual: contour lines appear in `product-placeholder-01.svg` but nowhere in the interface.
-- **Current state:** One card treatment and one mint gradient cover most content roles. Dark areas alternate between forest and navy.
-- **Design judgment:** Surfaces are tidy but do not explain what kind of content they hold. The navy footer reads as a different brand from the forest hero.
-- **Proposed improvement:** Define a small set of surface roles: open page, ruled sheet, raised control or overlay, and one deep forest ink that replaces navy as the intended dark identity. Refine how the existing palette is applied instead of replacing it. Reserve amber as a rare signal and use subtle topographic lines as the single decorative motif.
-- **Expected value:** Clearer distinction between information, products, and controls, and one recognizable material identity across both themes.
-- **Implementation scope:** `css/tokens.css` and the shared component styles that consume it, including the gradient panels in the cart, checkout, and product styles. Deliver as separate token, footer and modal, gradient-panel, and topographic-motif slices. Treat the `theme-color` value in page metadata and the web manifest as its own slice, because it touches the PWA contract. ARIA and layout structure stay unchanged. Focus tokens and footer contrast tokens change only if re-measurement on the forest surface requires it.
-- **Dependencies:** Badge contrast prerequisite.
-- **Acceptance criteria:** Each surface role has one documented purpose and is used consistently. Hero, footer, and the dark-theme modal share one deep forest color family, with no navy surface remaining. Topographic lines are decorative only and never reduce legibility. Remaining gradients serve a stated purpose. Amber never carries meaning alone. Measured contrast in both themes is at least 4.5:1 for text and badges and 3:1 for focus indicators, including the footer on its new surface.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Documented surface roles separate the open page, ruled information sheets, raised products and summaries, and one forest ink shared by the hero, footer, and dark-theme modal. Gradients remain only in the hero, footer, dark-theme modal, and closing calls to action; `--color-sun` marks only the hero kicker, and topographic lines appear only in the footer. Page metadata uses `#192d25`, and the manifest pairs it with a `#f4f1ea` background.
+- **Verification:** On the changed surfaces in both themes, rendered contrast reached at least 4.53:1 for text, 5.55:1 for badges, 3:1 for focus indicators, and 3.35:1 for the newsletter field. All 69 build tests, the relevant Playwright suites, and the metadata of all 54 generated pages passed. Form field borders (1.38–1.67:1) and the light-theme return arrow on legal pages (2.59:1) were already below 3:1 and stay outside this scope; other browsers, real devices, and the installed application were not tested.
 - **Impact:** High
 - **Effort:** Medium
 
@@ -369,7 +361,7 @@ The badge measurements cover sampled cards only and are not a full contrast audi
 
 **Implementation authorization**
 
-- Not granted. Each prerequisite, improvement, and slice requires its own task analysis and owner approval.
+- Not granted for the remaining improvements. Each prerequisite, improvement, and slice requires its own task analysis and owner approval.
 
 **Decisions still required**
 

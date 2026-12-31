@@ -16,7 +16,7 @@
 }
 
 .hero-subpage__title {
-  font-size: var(--fs-07);
+  font-size: var(--fs-page-title);
   letter-spacing: var(--ls-tight);
   line-height: var(--lh-tight);
   margin: 0;

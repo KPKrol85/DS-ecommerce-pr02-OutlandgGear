@@ -63,7 +63,9 @@
 .section-header__title {
   margin: 0;
   font-weight: var(--fw-semibold);
-  font-size: var(--fs-06);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-snug);
 }
 
 .section-header__lead {

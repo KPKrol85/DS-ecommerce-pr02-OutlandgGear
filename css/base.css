@@ -64,9 +64,10 @@ h4 {
 }
 
 h1 {
-  font-size: var(--fs-07);
+  font-size: var(--fs-page-title);
   font-weight: var(--fw-bold);
   line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
 }
 
 h2 {

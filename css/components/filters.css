@@ -45,8 +45,9 @@
 
 .listing-results__title {
   margin: 0;
-  font-size: var(--fs-06);
-  line-height: var(--lh-snug);
+  font-size: var(--fs-section-title);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-snug);
 }
 
 .listing-results__lead {

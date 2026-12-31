@@ -58,7 +58,7 @@
 .about-audience__card h3,
 .about-trust__card h3 {
   margin: 0;
-  font-size: var(--fs-05);
+  font-size: var(--fs-card-title);
   font-weight: var(--fw-bold);
   line-height: var(--lh-snug);
 }

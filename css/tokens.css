@@ -39,7 +39,19 @@
   --fs-05: 1.125rem;
   --fs-06: 1.25rem;
   --fs-07: 1.75rem;
-  --fs-hero-title: clamp(2.3rem, 4vw, 2.9rem);
+
+  /* Display roles for editorial titles. Each one grows linearly between 375px and
+     1280px viewports; the rem term keeps the titles responsive to the root font size.
+     Compact functional headings (forms, summaries, specifications, legal text, and
+     the footer) stay on the fixed --fs-05 and --fs-06 steps.
+     - hero-title: 36-56px, home page hero
+     - page-title: 28-40px, every other h1
+     - section-title: 24-32px, titles that open a page section
+     - card-title: 18-20px, product, kit, category, and informational cards */
+  --fs-hero-title: clamp(2.25rem, 1.73rem + 2.2vw, 3.5rem);
+  --fs-page-title: clamp(1.75rem, 1.44rem + 1.325vw, 2.5rem);
+  --fs-section-title: clamp(1.5rem, 1.293rem + 0.884vw, 2rem);
+  --fs-card-title: clamp(1.125rem, 1.073rem + 0.221vw, 1.25rem);
 
   /* Font weights */
   --fw-regular: 400;

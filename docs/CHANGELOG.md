@@ -38,6 +38,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Added direct links to the five product categories in the mobile navigation drawer, matching the desktop category menu.
 - Added the active search phrase and a "Wyczyść filtry" reset to the empty catalog state, restoring the full catalog while keeping the selected sort order.
 - Added a linked category breadcrumb to prerendered and client-rendered product pages and pointed the related-products "Zobacz więcej" link to the same filtered catalog view.
+- Added a shared decorative topographic contour motif to the footer as a lightweight SVG background layer that preserves text, focus, and newsletter contrast.
 
 ### Changed
 

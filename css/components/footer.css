@@ -1,6 +1,11 @@
 .site-footer {
   margin-top: var(--space-09);
-  background: var(--color-footer-bg);
+  /* The contour lines fade out inside the SVG, so the image edges stay invisible at
+     every size. The offset keeps the summit clear of the link columns. */
+  background:
+    url("../../assets/svg/topographic-pattern.svg") right -80px bottom /
+      clamp(560px, 62%, 1040px) auto no-repeat,
+    var(--color-footer-bg);
   color: var(--color-white);
   padding: var(--space-07) 0 var(--space-05);
 }

@@ -90,6 +90,21 @@ for (const { width, height, edge } of VIEWPORTS) {
   });
 }
 
+// Section, category, and benefit titles stand on their own size. A kicker stays only
+// where it adds context: the season, a product category, and the closing question.
+test("the home page keeps kickers only where they add context", async ({ page }) => {
+  await openPage(page, HOME_PATH);
+
+  await expect(page.locator("main .kicker")).toHaveText([
+    "Nowy sezon 2026",
+    "Termika i napoje",
+    "Kemping",
+    "Plecaki i torby",
+    "Akcesoria",
+    "Potrzebujesz pomocy w wyborze?",
+  ]);
+});
+
 test("long titles wrap inside their containers at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
 

@@ -62,6 +62,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Aligned the browser `theme-color` metadata on all pages and the web manifest theme and background colors with the forest and sand palette.
 - Introduced responsive Sora display roles for hero, page, section, and card titles, making the heading levels distinct at mobile, tablet, and desktop widths without resizing prices, controls, or compact functional headings.
 - Unified prices, order totals, specifications, and travel-kit data under one Inter style with tabular figures, and raised current product-card prices from 14 px to 16 px for readability.
+- Removed 12 redundant kickers from the home page, keeping six that add context, so section and card titles carry the editorial hierarchy.
 
 ### Fixed
 

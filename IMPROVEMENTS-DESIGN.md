@@ -3,7 +3,7 @@
 **Analysis date:** 2026-12-25
 **Direction alignment:** 2026-12-25 — documentation-only revision after owner approval of the art direction
 **Project type:** Demonstration static multi-page e-commerce front end (HTML, layered CSS, Vanilla JavaScript, local JSON data)
-**Status:** Art direction approved — Modern Expedition; one of nine improvements completed (IMP-DESIGN-01), the remaining eight are proposed and not authorized for implementation
+**Status:** Art direction approved — Modern Expedition; two of nine improvements completed (IMP-DESIGN-01 and IMP-DESIGN-02), the remaining seven are proposed and not authorized for implementation
 **Analysis mode:** Evidence-based creative design review
 **Focus:** Project-wide design
 
@@ -184,17 +184,9 @@ Every proposal must preserve accessibility, responsive behavior, light and dark 
 
 ### IMP-DESIGN-02 — Separate the editorial voice from the data voice
 
-- **Status:** Proposed
-- **Priority:** P1
-- **Affected area:** Page titles, section titles, card titles, kickers, prices, and specifications.
-- **Evidence:** Runtime: subpage `h1` 28 px, home `h2` 20 px, home `h3` 18 px, card price 14 px; 18 kickers on the home page. Historical: IMP-UI-03 mapped headings to the current tokens.
-- **Current state:** Headings use the token scale consistently, but the steps between levels are small. Prices and specifications have no typographic treatment of their own.
-- **Design judgment:** Consistent sizing alone does not create hierarchy. A 2 px step between section and card titles flattens the page, and a kicker above nearly every block loses its value as a signal.
-- **Proposed improvement:** Extend the scale with larger Sora display steps for page and lead-section titles. Give technical product data a dedicated style using Inter with tabular numerals, and keep kickers only where they add information. The data style should read as refined product information, not as an instrument readout.
-- **Expected value:** Faster scanning, clearer section rank, and a distinctive role for weight, capacity, and price.
-- **Implementation scope:** Type tokens, base headings, and shared title and price styles. Deliver as display-scale, data-style, and kicker slices. Heading levels in the DOM and font files stay unchanged; the bundled Inter file already includes tabular figures. Other copy stays unchanged, and removing a kicker is a content change that needs owner approval.
-- **Dependencies:** Unresolved custom-property prerequisite. Owner approval of kicker removals for the kicker slice only.
-- **Acceptance criteria:** Page, section, and card titles are distinguishable at 375, 768, and 1440 px without relying on color. Long Polish titles wrap without overflow at 320 px and at 200% zoom. Prices and specifications share one figure style on cards, product pages, kits, and cart.
+- **Status:** COMPLETED — implemented and verified.
+- **Result:** Responsive Sora roles separate hero (36–56 px), page (28–40 px), section (24–32 px), and card titles (18–20 px). Prices, totals, specifications, and travel-kit data share one Inter style with tabular figures, and the current product-card price grew from 14 px to 16 px. Home-page kickers dropped from 18 to six: the hero, four product categories, and the closing call to action.
+- **Verification:** Neighboring title levels differ by at least 1.15 times at 375, 768, and 1440 px, and long Polish titles wrap without overflow at 320 px and at 200% browser zoom. All 69 build tests and 134 Playwright tests passed, including the accessibility suites and focused checks for titles, data figures, and home-page kickers. Travel-kit pages keep an earlier 6 px overflow at a 312 px viewport, caused by the product grid; other browsers and real devices were not tested.
 - **Impact:** High
 - **Effort:** Medium
 
@@ -369,6 +361,6 @@ The badge measurements cover sampled cards only and are not a full contrast audi
 2. **Image production:** decide whether new images will be photographed, licensed, or generated, and whether drawn plates are acceptable in the interim. `THIRD-PARTY-NOTICES.md` states that the current hero, product, company, logo, social, and placeholder graphics were generated for this project.
 3. **Photography specification:** approve shared requirements for product and landscape images, and approve a larger hero master.
 4. **Storefront imagery:** decide whether generated images described as a "Showroom" should gain prominence on a demonstration site.
-5. **Content:** confirm the correct product claims and starting prices, and approve merging repeated service messages and removing kickers.
+5. **Content:** confirm the correct product claims and starting prices, and approve merging repeated service messages.
 6. **Hero link:** approve or reject an additional link from the hero to the weekend mountain kit.
 7. **Gear-label specifications:** approve the rule for selecting two specifications per category.

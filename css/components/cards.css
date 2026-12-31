@@ -70,18 +70,24 @@
   max-width: 42ch;
 }
 
+/* The flex row lets a long previous price move below the current one, because the
+   rendered markup has no space between them. */
 .product-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-02);
   font-weight: var(--fw-bold);
   color: var(--color-ink);
-  font-size: var(--fs-03);
+  font-size: var(--fs-04);
   line-height: var(--lh-heading);
 }
 
 .product-card__price--old {
   text-decoration: line-through;
   color: var(--color-alert);
+  font-size: var(--fs-03);
   font-weight: var(--fw-medium);
-  margin-left: var(--space-02);
 }
 
 .product-card__meta {

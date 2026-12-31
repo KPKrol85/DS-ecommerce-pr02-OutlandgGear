@@ -61,6 +61,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Assigned page panels, forms, products, and order summaries to documented surface roles, replaced repeated panel gradients with one closing-CTA gradient, and kept the selected gallery thumbnail marked on hover.
 - Aligned the browser `theme-color` metadata on all pages and the web manifest theme and background colors with the forest and sand palette.
 - Introduced responsive Sora display roles for hero, page, section, and card titles, making the heading levels distinct at mobile, tablet, and desktop widths without resizing prices, controls, or compact functional headings.
+- Unified prices, order totals, specifications, and travel-kit data under one Inter style with tabular figures, and raised current product-card prices from 14 px to 16 px for readability.
 
 ### Fixed
 

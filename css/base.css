@@ -82,6 +82,28 @@ h4 {
   font-size: var(--fs-04);
 }
 
+/* Data voice: prices, totals, and technical values use Inter with tabular figures,
+   so digits keep one width in columns and across cards. Editorial titles use the
+   display roles from tokens.css instead. Zero specificity leaves size, weight, and
+   color to the component styles. */
+:where(
+  .product-card__price,
+  .product-price,
+  [data-product-old-price],
+  .product-specs td,
+  .kit-product-card__price,
+  [data-kit-duration],
+  .travel-kit-card__eyebrow .subtle,
+  .travel-kit-card__list,
+  .cart-item__price,
+  .cart-summary__rows,
+  .order-summary__item-price,
+  .order-summary__totals
+) {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
 :focus-visible {
   outline: none;
   outline-offset: 2px;

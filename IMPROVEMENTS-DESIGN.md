@@ -192,7 +192,10 @@ Every proposal must preserve accessibility, responsive behavior, light and dark 
 
 ### IMP-DESIGN-03 — Unify the brand mark across interface, products, and social image
 
-- **Status:** Proposed
+- **Status:** In progress — IMP-DESIGN-03A completed; IMP-DESIGN-03B (Interface Brand Integration) and IMP-DESIGN-03C (Favicon & Social Identity) pending
+- **IMP-DESIGN-03A — Brand Mark Design:** COMPLETED — implemented and verified.
+  - **Result:** The owner-approved Summit Cut mark is available in two geometrically identical vector variants: `logo.svg` in Forest Ink `#192D25` and `logo-light.svg` in Sand `#F4F1EA`. The unreferenced raster `logo.png` was removed.
+  - **Verification:** Both files are valid SVG with matching `viewBox`, path data, and rendered alpha masks. Chromium renders at 16, 32, 44, and 56 px stayed legible on the intended light and dark surfaces with at least 12.49:1 contrast, although the cut softens at 16 px on 1x displays. The production build passed; placement in the header, footer, favicon, and social image was not part of this slice.
 - **Priority:** P1
 - **Affected area:** Header and footer logo, favicon, social image, and the mark shown on photographed products.
 - **Evidence:** Source: `assets/logo/logo.png`, `assets/og-img/og-img.png`, `assets/img-src/firma/o-nas.png`, and product images. Runtime: the header mark renders at 56 px and the wordmark uses Inter, not Sora. Visual: four different marks are in use, and fine emblem details merge at header size.

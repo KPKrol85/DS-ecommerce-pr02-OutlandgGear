@@ -55,11 +55,15 @@ const openPage = async (page, path) => {
 
 // The probe inherits the font of the measured element. Proportional Inter draws "1"
 // much narrower than "0", so the difference shows whether the figures are tabular.
+// Headless Chromium on Linux applies full hinting, which rounds every digit to a whole
+// pixel and can leave equal tabular digits 1px apart. geometricPrecision turns hinting
+// off for the probe, so it measures the advances defined by the font.
 const readFigures = (locator) =>
   locator.evaluate((element) => {
     const { fontFamily, fontSize, fontVariantNumeric } = getComputedStyle(element);
     const probe = document.createElement("span");
-    probe.style.cssText = "position: absolute; white-space: nowrap;";
+    probe.style.cssText =
+      "position: absolute; white-space: nowrap; text-rendering: geometricPrecision;";
     element.append(probe);
     const [ones, zeros] = ["1111111111", "0000000000"].map((digits) => {
       probe.textContent = digits;

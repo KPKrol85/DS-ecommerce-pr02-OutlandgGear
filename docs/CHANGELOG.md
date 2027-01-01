@@ -118,3 +118,4 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Extended Playwright and axe accessibility tests to cover both light and dark themes.
 - Moved the travel-kit loading-state accessibility test to the non-prerendered HTML template.
 - Added `tests/build/` coverage for HTML transformations and real-template prerender contracts, including regression detection for failed markup matching.
+- Made the tabular-figure regression test independent of Linux font hinting, which rounds digit widths to whole pixels in headless Chromium.

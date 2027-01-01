@@ -186,7 +186,7 @@ Every proposal must preserve accessibility, responsive behavior, light and dark 
 
 - **Status:** COMPLETED — implemented and verified.
 - **Result:** Responsive Sora roles separate hero (36–56 px), page (28–40 px), section (24–32 px), and card titles (18–20 px). Prices, totals, specifications, and travel-kit data share one Inter style with tabular figures, and the current product-card price grew from 14 px to 16 px. Home-page kickers dropped from 18 to six: the hero, four product categories, and the closing call to action.
-- **Verification:** Neighboring title levels differ by at least 1.15 times at 375, 768, and 1440 px, and long Polish titles wrap without overflow at 320 px and at 200% browser zoom. All 69 build tests and 134 Playwright tests passed, including the accessibility suites and focused checks for titles, data figures, and home-page kickers. Travel-kit pages keep an earlier 6 px overflow at a 312 px viewport, caused by the product grid; other browsers and real devices were not tested.
+- **Verification:** Neighboring title levels differ by at least 1.15 times at 375, 768, and 1440 px, and long Polish titles wrap without overflow at 320 px and at 200% browser zoom. All 69 build tests and 134 Playwright tests passed locally, including the accessibility suites and focused checks for titles, data figures, and home-page kickers; six data-figure checks then failed in Linux CI, where font hinting rounds digit widths to whole pixels, so DESIGN-FIX-03 measures them without hinting, and a passing CI run is not yet confirmed. Travel-kit pages keep an earlier 6 px overflow at a 312 px viewport, caused by the product grid; other browsers and real devices were not tested.
 - **Impact:** High
 - **Effort:** Medium
 

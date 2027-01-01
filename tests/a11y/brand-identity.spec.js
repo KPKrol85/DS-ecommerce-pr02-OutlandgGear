@@ -212,3 +212,96 @@ test("company photographs load at their declared dimensions", async ({ page }) =
     }
   }
 });
+
+test.describe("browser and social identity", () => {
+  const PRODUCT_SLUG = "outland-thermal-core-075l";
+  const metaContent = (page, name) =>
+    page
+      .locator(`meta[property="${name}"], meta[name="${name}"]`)
+      .getAttribute("content");
+  // The served pages carry the production origin, so the local origin in og:url shows
+  // that the client-side render has refreshed the metadata.
+  const waitForClientMetadata = (page) =>
+    expect
+      .poll(async () => new URL(await metaContent(page, "og:url")).origin)
+      .toBe(new URL(page.url()).origin);
+
+  for (const url of PAGES) {
+    test(`icons and manifest resolve on ${url}`, async ({ page, request }) => {
+      await page.goto(url);
+      const links = await page
+        .locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')
+        .evaluateAll((elements) => elements.map(({ rel, href }) => ({ rel, href })));
+
+      expect(links.map(({ rel }) => rel)).toEqual([
+        "icon",
+        "icon",
+        "apple-touch-icon",
+        "manifest",
+      ]);
+      for (const { rel, href } of links) {
+        const response = await request.get(href);
+        expect(response.status(), href).toBe(200);
+        if (rel === "manifest") continue;
+        const width = await page.evaluate(async (src) => {
+          const image = new Image();
+          image.src = src;
+          await image.decode();
+          return image.naturalWidth;
+        }, href);
+        expect(width, href).toBeGreaterThan(0);
+      }
+    });
+  }
+
+  test("a prerendered product keeps its own social image after rendering", async ({
+    page,
+    request,
+  }) => {
+    const url = `/produkt/${PRODUCT_SLUG}/`;
+    const servedHtml = await (await request.get(url)).text();
+    await page.goto(url);
+    await waitForClientMetadata(page);
+
+    const imageUrl = await metaContent(page, "og:image");
+    expect(imageUrl).toContain("/assets/img/products/");
+    expect(await metaContent(page, "twitter:image")).toBe(imageUrl);
+    for (const name of [
+      "og:image",
+      "og:image:alt",
+      "og:image:type",
+      "og:image:width",
+      "og:image:height",
+    ]) {
+      expect(servedHtml, name).toContain(`content="${await metaContent(page, name)}"`);
+    }
+    const schema = JSON.parse(
+      await page.locator('script[data-schema="product"]').textContent(),
+    );
+    expect(schema.image).toEqual([imageUrl]);
+  });
+
+  test("a query-string product page uses the brand graphic", async ({
+    page,
+    request,
+  }) => {
+    await page.goto(`/product.html?slug=${PRODUCT_SLUG}`);
+    await waitForClientMetadata(page);
+
+    const imageUrl = await metaContent(page, "og:image");
+    expect(new URL(imageUrl).pathname).toBe("/assets/og-img/og.png");
+    expect(await metaContent(page, "twitter:image")).toBe(imageUrl);
+    const { format, width, height } = await sharp(
+      await (await request.get(imageUrl)).body(),
+    ).metadata();
+    expect({
+      type: await metaContent(page, "og:image:type"),
+      width: await metaContent(page, "og:image:width"),
+      height: await metaContent(page, "og:image:height"),
+    }).toEqual({
+      type: `image/${format}`,
+      width: String(width),
+      height: String(height),
+    });
+  });
+});

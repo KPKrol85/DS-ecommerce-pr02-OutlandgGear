@@ -3,7 +3,7 @@
 **Analysis date:** 2026-12-25
 **Direction alignment:** 2026-12-25 — documentation-only revision after owner approval of the art direction
 **Project type:** Demonstration static multi-page e-commerce front end (HTML, layered CSS, Vanilla JavaScript, local JSON data)
-**Status:** Art direction approved — Modern Expedition; two of nine improvements completed (IMP-DESIGN-01 and IMP-DESIGN-02), the remaining seven are proposed and not authorized for implementation
+**Status:** Art direction approved — Modern Expedition; three of nine improvements completed (IMP-DESIGN-01, IMP-DESIGN-02, and IMP-DESIGN-03), the remaining six are proposed and not authorized for implementation
 **Analysis mode:** Evidence-based creative design review
 **Focus:** Project-wide design
 
@@ -192,23 +192,9 @@ Every proposal must preserve accessibility, responsive behavior, light and dark 
 
 ### IMP-DESIGN-03 — Unify the brand mark across interface, products, and social image
 
-- **Status:** In progress — IMP-DESIGN-03A and IMP-DESIGN-03B completed; IMP-DESIGN-03C (Favicon & Social Identity) pending
-- **IMP-DESIGN-03A — Brand Mark Design:** COMPLETED — implemented and verified.
-  - **Result:** The owner-approved Summit Cut mark is available in two geometrically identical vector variants: `logo.svg` in Forest Ink `#192D25` and `logo-light.svg` in Sand `#F4F1EA`. The unreferenced raster `logo.png` was removed.
-  - **Verification:** Both files are valid SVG with matching `viewBox`, path data, and rendered alpha masks. Chromium renders at 16, 32, 44, and 56 px stayed legible on the intended light and dark surfaces with at least 12.49:1 contrast, although the cut softens at 16 px on 1x displays. The production build passed; placement in the header, footer, favicon, and social image was not part of this slice.
-- **IMP-DESIGN-03B — Interface Brand Integration:** COMPLETED — implemented and verified.
-  - **Result:** The header shows the Forest Ink mark in the light theme and the Sand mark in the dark theme through the existing `data-theme` attribute, and the footer always uses the Sand mark. Both wordmarks use Sora 700. The About page shows the new 1536 × 1024 px showroom image, and the company images moved to `assets/img/company/`.
-  - **Verification:** Rendered mark contrast reached at least 14.55:1 in both themes on source and built pages, including prerendered details and the 404 page, and header and footer heights were unchanged from 320 to 1920 px. All 69 build tests and 140 Playwright tests passed, including six new brand checks. Full image regeneration also re-encoded the 16 hero and product AVIF files with small pixel differences; other browsers and real devices were not tested.
-- **Priority:** P1
-- **Affected area:** Header and footer logo, favicon, social image, and the mark shown on photographed products.
-- **Evidence:** Source: `assets/logo/logo.png`, `assets/og-img/og-img.png`, `assets/img-src/firma/o-nas.png`, and product images. Runtime: the header mark renders at 56 px and the wordmark uses Inter, not Sora. Visual: four different marks are in use, and fine emblem details merge at header size.
-- **Current state:** The interface, social image, storefront photograph, and products each present a different version of the brand.
-- **Design judgment:** The simplified mountain arch on the products is the clearest at small sizes and fits the approved direction best. This is a recommendation, not a selection.
-- **Proposed improvement:** Adopt one owner-approved mark with a matching wordmark for interface use, consistent with a modern premium identity. If the detailed emblem is retained, keep it only for large, occasional applications. This report does not select or redesign the final mark.
-- **Expected value:** Immediate recognition between a product photograph and the shop that sells it.
-- **Implementation scope:** Logo, icon, and social assets plus header and footer logo styles. Logo link behavior, accessible names, and manifest structure stay unchanged.
-- **Dependencies:** Owner selection of the mark and an approved vector source. The decision should precede new photography of branded products.
-- **Acceptance criteria:** Header, footer, favicon, social image, and new product imagery use the same mark. It remains legible at 32 px on light and dark surfaces. No version contains an empty ribbon.
+- **Status:** COMPLETED — implemented and verified, except new product photography, which the project owner deferred to IMP-DESIGN-05.
+- **Result:** The owner-approved Summit Cut mark replaces the earlier emblems in the header, footer, About showroom image, favicon, application icons, and social image. All vector and icon assets share one path in Forest Ink `#192D25` and Sand `#F4F1EA`, and both wordmarks use Sora 700. Detail pages now declare the type, size, and alternative text of the social image they select; existing product photographs are unchanged.
+- **Verification:** All 81 build tests and 147 Playwright tests passed; rendered mark contrast reached at least 14.55:1 in both themes, and the social image metadata matches the actual file on all 54 generated pages. The mark stays legible at 32 px, softens at 16 px on 1x displays, and reaches 37.5% from the icon center, inside the 40% maskable safe zone. The manifest screenshots still show the old badge; installed icons, social-platform previews, other browsers, and real devices were not tested.
 - **Impact:** High
 - **Effort:** Medium
 
@@ -239,8 +225,8 @@ Every proposal must preserve accessibility, responsive behavior, light and dark 
 - **Proposed improvement:** Define one image stage with consistent background, crop, object scale, and shadow. Realistic, cohesive product photography is the target state. Until photographs exist, use drawn plates that identify the product type, one for each of the 16 subcategories. Replace them in planned photography batches, starting with kits and bestsellers. Outdoor scenes follow Dawn Basecamp and stay distinct from the neutral product stage.
 - **Expected value:** A catalog that looks intentional before photography is complete and does not change character as images arrive.
 - **Implementation scope:** Media styles, interim plate assets, and image paths in `data/products.json`. Deliver as stage, plate, and photography slices. Gallery interaction and the image pipeline stay unchanged. The build excludes files named `product-placeholder` from product metadata, so interim plates must remain excluded in the same way.
-- **Dependencies:** IMP-DESIGN-01 for the stage slice. Owner approval of the interim approach for the plate slice. An approved production method and photography specification for the photography slice, plus IMP-DESIGN-03 for branded products.
-- **Acceptance criteria:** Every subcategory is recognizable without reading the product name. Plates contain no embedded text and are clearly not photographs. A gallery shows only distinct images. Both themes use an intentional stage tone. New photographs look realistic and share background, light direction, and object scale as defined in the approved specification. Final balance is approved with real assets only.
+- **Dependencies:** IMP-DESIGN-01 for the stage slice. Owner approval of the interim approach for the plate slice. An approved production method and photography specification for the photography slice. IMP-DESIGN-03 is complete and supplies the Summit Cut mark for branded products.
+- **Acceptance criteria:** Every subcategory is recognizable without reading the product name. Plates contain no embedded text and are clearly not photographs. A gallery shows only distinct images. Both themes use an intentional stage tone. New photographs look realistic and share background, light direction, and object scale as defined in the approved specification. Branded products in new photographs carry the Summit Cut mark, a requirement the project owner deferred from IMP-DESIGN-03; existing photographs still show earlier marks. Final balance is approved with real assets only.
 - **Impact:** High
 - **Effort:** Large
 
@@ -315,7 +301,7 @@ The art direction is approved, so work starts with prerequisites and the decisio
 1. **Owner decisions:** resolve the open items in Section 10 before the steps that depend on them. IMP-DESIGN-01 and the first two slices of IMP-DESIGN-02 need none of them.
 2. **Prerequisites:** fix badge contrast, unresolved custom properties, unsupported copy, and the Daily carry action as separate tasks. The first two gate the foundations; the others gate the home and kit compositions.
 3. **Foundations:** IMP-DESIGN-01 as token, footer and modal, gradient-panel, topographic-motif, and `theme-color` slices. Then IMP-DESIGN-02 as display-scale, data-style, and kicker slices.
-4. **Asset stream:** the IMP-DESIGN-05 stage slice after IMP-DESIGN-01, then the interim plates once approved. IMP-DESIGN-03 starts when the owner selects the mark. This stream can run beside IMP-DESIGN-02.
+4. **Asset stream:** the IMP-DESIGN-05 stage slice after IMP-DESIGN-01, then the interim plates once approved. IMP-DESIGN-03 is complete, except the mark on new product photography, which belongs to the photography slice of IMP-DESIGN-05.
 5. **Primary compositions:** IMP-DESIGN-04 as structure, responsive-crop, and typography slices once the larger hero master is approved. Then IMP-DESIGN-06, detail pages before the home page. IMP-DESIGN-06 can go first if the hero master is delayed.
 6. **Product presentation:** IMP-DESIGN-08, cards before the product page.
 7. **Home sequence:** IMP-DESIGN-07, one section at a time, reusing the gear labels and packing lists.
@@ -356,6 +342,7 @@ The badge measurements cover sampled cards only and are not a full contrast audi
 **Approved**
 
 - **Art direction:** Modern Expedition — Modern Outdoor Premium, with Expedition Sheet as the primary design system and Dawn Basecamp as the photographic direction. Old Outfitter is not selected.
+- **Brand mark:** Summit Cut, in Forest Ink and Sand variants. Its use in new product photography is part of IMP-DESIGN-05.
 
 **Implementation authorization**
 
@@ -363,10 +350,9 @@ The badge measurements cover sampled cards only and are not a full contrast audi
 
 **Decisions still required**
 
-1. **Brand mark:** select the canonical interface mark. The simplified product arch is the recommendation of this report, not a decision.
-2. **Image production:** decide whether new images will be photographed, licensed, or generated, and whether drawn plates are acceptable in the interim. `THIRD-PARTY-NOTICES.md` states that the current hero, product, company, logo, social, and placeholder graphics were generated for this project.
-3. **Photography specification:** approve shared requirements for product and landscape images, and approve a larger hero master.
-4. **Storefront imagery:** decide whether generated images described as a "Showroom" should gain prominence on a demonstration site.
-5. **Content:** confirm the correct product claims and starting prices, and approve merging repeated service messages.
-6. **Hero link:** approve or reject an additional link from the hero to the weekend mountain kit.
-7. **Gear-label specifications:** approve the rule for selecting two specifications per category.
+1. **Image production:** decide whether new images will be photographed, licensed, or generated, and whether drawn plates are acceptable in the interim. `THIRD-PARTY-NOTICES.md` states that the current hero, product, company, logo, social, and placeholder graphics were generated for this project.
+2. **Photography specification:** approve shared requirements for product and landscape images, and approve a larger hero master.
+3. **Storefront imagery:** decide whether generated images described as a "Showroom" should gain prominence on a demonstration site.
+4. **Content:** confirm the correct product claims and starting prices, and approve merging repeated service messages.
+5. **Hero link:** approve or reject an additional link from the hero to the weekend mountain kit.
+6. **Gear-label specifications:** approve the rule for selecting two specifications per category.

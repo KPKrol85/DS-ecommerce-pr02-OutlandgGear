@@ -65,6 +65,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Removed 12 redundant kickers from the home page, keeping six that add context, so section and card titles carry the editorial hierarchy.
 - Replaced the raster logo with the Summit Cut vector brand mark in geometrically identical Forest Ink and Sand variants, and removed the obsolete 2.6 MB PNG from the published assets.
 - Integrated the Summit Cut mark into the header and footer with theme-appropriate variants, set both wordmarks in Sora 700, and replaced the About page showroom image with one that shows the new mark.
+- Extended the Summit Cut identity to the favicon, application icons, and social sharing image, and matched the social image type, dimensions, and alternative text of detail pages to the image each page selects.
 
 ### Fixed
 

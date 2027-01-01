@@ -9,10 +9,10 @@ import {
   buildCatalogCategoryPath,
 } from "../js/modules/detail-routes.mjs";
 
-// postcss, cssnano and esbuild are loaded on demand inside buildCss/buildJs.
-// They are the heaviest dependencies here, and keeping them off the module's
-// top level lets `build:html` and the build-transform tests import this file
-// without paying for a toolchain they never use.
+// postcss, cssnano and esbuild are loaded on demand inside buildCss/buildJs, and
+// sharp inside resolveSocialImage. They are the heaviest dependencies here, and
+// keeping them off the module's top level lets the build-transform tests import
+// this file without paying for a toolchain they never use.
 import {
   SEO_ORIGIN,
   buildProductPath,
@@ -42,12 +42,13 @@ const PARTIALS = {
 const PRODUCT_TEMPLATE = "product.html";
 const TRAVEL_KIT_TEMPLATE = "travel-kits.html";
 const SITE_NAME = "Outland Gear";
-const FALLBACK_SOCIAL_IMAGE = "/assets/og-img/og-img.png";
-const FALLBACK_SOCIAL_IMAGE_ALT =
-  "Grafika Outland Gear przedstawiajaca lesny krajobraz, gory, jezioro i centralne logo marki w zielono-bezowej kolorystyce.";
-const FALLBACK_SOCIAL_IMAGE_TYPE = "image/png";
-const FALLBACK_SOCIAL_IMAGE_WIDTH = "1536";
-const FALLBACK_SOCIAL_IMAGE_HEIGHT = "1024";
+const FALLBACK_SOCIAL_IMAGE = {
+  path: "/assets/og-img/og.png",
+  alt: "Grafika Outland Gear: znak górskiego szczytu i hasło „Przygoda, wolność, odkrywanie” obok zielonego plecaka na skałach nad górskim jeziorem. Projekt demonstracyjny KP_Code Digital Studio.",
+  type: "image/png",
+  width: "1200",
+  height: "630",
+};
 
 const command = process.argv[2] || "build";
 
@@ -119,7 +120,26 @@ const selectSocialImagePath = (...candidates) => {
   const validCandidate = candidates
     .flat()
     .find((candidate) => candidate && !isPlaceholderAsset(candidate));
-  return validCandidate ? normalizePublicPath(validCandidate) : FALLBACK_SOCIAL_IMAGE;
+  return validCandidate
+    ? normalizePublicPath(validCandidate)
+    : FALLBACK_SOCIAL_IMAGE.path;
+};
+
+// Reads the type and size from the selected file, because the size in a catalog
+// filename does not always match the image. A missing file fails the build.
+const resolveSocialImage = async (candidate, alt) => {
+  const imagePath = selectSocialImagePath(candidate);
+  if (imagePath === FALLBACK_SOCIAL_IMAGE.path) return FALLBACK_SOCIAL_IMAGE;
+
+  const { default: sharp } = await import("sharp");
+  const { mediaType, width, height } = await sharp(path.join(ROOT, imagePath)).metadata();
+  return {
+    path: imagePath,
+    alt,
+    type: mediaType,
+    width: String(width),
+    height: String(height),
+  };
 };
 
 // A malformed price stays blank instead of shipping "NaN" in the static HTML.
@@ -168,6 +188,24 @@ export const replaceMetaContent = (html, attrName, attrValue, content) => {
     "i",
   );
   return html.replace(pattern, `$1${escapeHtml(content)}$2`);
+};
+
+// Writes every image tag from one record, so a page never pairs an image with the
+// text, type, or size of another file.
+const replaceSocialImageMetadata = (html, image) => {
+  const imageUrl = buildAbsoluteAssetUrl(image.path);
+  return [
+    ["property", "og:image", imageUrl],
+    ["property", "og:image:alt", image.alt],
+    ["property", "og:image:type", image.type],
+    ["property", "og:image:width", image.width],
+    ["property", "og:image:height", image.height],
+    ["name", "twitter:image", imageUrl],
+  ].reduce(
+    (nextHtml, [attrName, attrValue, content]) =>
+      replaceMetaContent(nextHtml, attrName, attrValue, content),
+    html,
+  );
 };
 
 export const replaceLinkHref = (html, rel, href) => {
@@ -317,14 +355,11 @@ const buildProductMetadata = (product) => {
   const description = [product.shortDescription, product.subcategory]
     .filter(Boolean)
     .join(" ");
-  const socialImagePath = selectSocialImagePath(product.images?.[0]);
-  const socialImageUrl = buildAbsoluteAssetUrl(socialImagePath);
 
   return {
     pageTitle,
     description,
     canonicalUrl,
-    socialImageUrl,
     webpageSchema: {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -375,7 +410,11 @@ const buildProductMetadata = (product) => {
   };
 };
 
-export const applyProductPrerender = (html, product) => {
+export const applyProductPrerender = (
+  html,
+  product,
+  socialImage = FALLBACK_SOCIAL_IMAGE,
+) => {
   const metadata = buildProductMetadata(product);
   const images =
     Array.isArray(product.images) && product.images.length
@@ -403,48 +442,13 @@ export const applyProductPrerender = (html, product) => {
     metadata.description,
   );
   nextHtml = replaceMetaContent(nextHtml, "property", "og:url", metadata.canonicalUrl);
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image",
-    metadata.socialImageUrl,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image:alt",
-    FALLBACK_SOCIAL_IMAGE_ALT,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image:type",
-    FALLBACK_SOCIAL_IMAGE_TYPE,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image:width",
-    FALLBACK_SOCIAL_IMAGE_WIDTH,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image:height",
-    FALLBACK_SOCIAL_IMAGE_HEIGHT,
-  );
+  nextHtml = replaceSocialImageMetadata(nextHtml, socialImage);
   nextHtml = replaceMetaContent(nextHtml, "name", "twitter:title", metadata.pageTitle);
   nextHtml = replaceMetaContent(
     nextHtml,
     "name",
     "twitter:description",
     metadata.description,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "name",
-    "twitter:image",
-    metadata.socialImageUrl,
   );
   nextHtml = replaceLinkHref(nextHtml, "canonical", metadata.canonicalUrl);
   nextHtml = replaceLinkHref(nextHtml, "alternate", metadata.canonicalUrl);
@@ -521,14 +525,11 @@ const buildTravelKitMetadata = (kit) => {
   const canonicalUrl = new URL(canonicalPath, `${SEO_ORIGIN}/`).toString();
   const pageTitle = [kit.title, kit.label, SITE_NAME].filter(Boolean).join(" | ");
   const description = [kit.description, kit.duration].filter(Boolean).join(" ");
-  const socialImagePath = selectSocialImagePath(kit.heroImage);
-  const socialImageUrl = buildAbsoluteAssetUrl(socialImagePath);
 
   return {
     pageTitle,
     description,
     canonicalUrl,
-    socialImageUrl,
     webpageSchema: {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -570,7 +571,12 @@ const renderTravelKitCards = (products = []) =>
     )
     .join("");
 
-export const applyTravelKitPrerender = (html, kit, products) => {
+export const applyTravelKitPrerender = (
+  html,
+  kit,
+  products,
+  socialImage = FALLBACK_SOCIAL_IMAGE,
+) => {
   const metadata = buildTravelKitMetadata(kit);
   const matchedProducts = (Array.isArray(products) ? products : []).filter((product) =>
     Array.isArray(kit.productIds) ? kit.productIds.includes(product.id) : false,
@@ -595,48 +601,13 @@ export const applyTravelKitPrerender = (html, kit, products) => {
     metadata.description,
   );
   nextHtml = replaceMetaContent(nextHtml, "property", "og:url", metadata.canonicalUrl);
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image",
-    metadata.socialImageUrl,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image:alt",
-    FALLBACK_SOCIAL_IMAGE_ALT,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image:type",
-    FALLBACK_SOCIAL_IMAGE_TYPE,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image:width",
-    FALLBACK_SOCIAL_IMAGE_WIDTH,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "property",
-    "og:image:height",
-    FALLBACK_SOCIAL_IMAGE_HEIGHT,
-  );
+  nextHtml = replaceSocialImageMetadata(nextHtml, socialImage);
   nextHtml = replaceMetaContent(nextHtml, "name", "twitter:title", metadata.pageTitle);
   nextHtml = replaceMetaContent(
     nextHtml,
     "name",
     "twitter:description",
     metadata.description,
-  );
-  nextHtml = replaceMetaContent(
-    nextHtml,
-    "name",
-    "twitter:image",
-    metadata.socialImageUrl,
   );
   nextHtml = replaceLinkHref(nextHtml, "canonical", metadata.canonicalUrl);
   nextHtml = replaceLinkHref(nextHtml, "alternate", metadata.canonicalUrl);
@@ -784,14 +755,22 @@ export const buildPrerenderedDetailPages = async (
 ) => {
   await Promise.all([
     ...products.map(async (product) => {
+      const socialImage = await resolveSocialImage(
+        product.images?.[0],
+        product.imageAlt || `Zdjęcie produktu ${product.name}`,
+      );
       const html = await createDistHtml(PRODUCT_TEMPLATE, (sourceHtml) =>
-        applyProductPrerender(sourceHtml, product),
+        applyProductPrerender(sourceHtml, product, socialImage),
       );
       await writeHtml(path.join(PRODUCT_ROUTE_SEGMENT, product.slug, "index.html"), html);
     }),
     ...travelKits.map(async (kit) => {
+      const socialImage = await resolveSocialImage(
+        kit.heroImage,
+        kit.heroAlt || kit.title,
+      );
       const html = await createDistHtml(TRAVEL_KIT_TEMPLATE, (sourceHtml) =>
-        applyTravelKitPrerender(sourceHtml, kit, products),
+        applyTravelKitPrerender(sourceHtml, kit, products, socialImage),
       );
       await writeHtml(path.join(TRAVEL_KIT_ROUTE_SEGMENT, kit.slug, "index.html"), html);
     }),

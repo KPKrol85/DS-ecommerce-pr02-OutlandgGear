@@ -192,10 +192,13 @@ Every proposal must preserve accessibility, responsive behavior, light and dark 
 
 ### IMP-DESIGN-03 — Unify the brand mark across interface, products, and social image
 
-- **Status:** In progress — IMP-DESIGN-03A completed; IMP-DESIGN-03B (Interface Brand Integration) and IMP-DESIGN-03C (Favicon & Social Identity) pending
+- **Status:** In progress — IMP-DESIGN-03A and IMP-DESIGN-03B completed; IMP-DESIGN-03C (Favicon & Social Identity) pending
 - **IMP-DESIGN-03A — Brand Mark Design:** COMPLETED — implemented and verified.
   - **Result:** The owner-approved Summit Cut mark is available in two geometrically identical vector variants: `logo.svg` in Forest Ink `#192D25` and `logo-light.svg` in Sand `#F4F1EA`. The unreferenced raster `logo.png` was removed.
   - **Verification:** Both files are valid SVG with matching `viewBox`, path data, and rendered alpha masks. Chromium renders at 16, 32, 44, and 56 px stayed legible on the intended light and dark surfaces with at least 12.49:1 contrast, although the cut softens at 16 px on 1x displays. The production build passed; placement in the header, footer, favicon, and social image was not part of this slice.
+- **IMP-DESIGN-03B — Interface Brand Integration:** COMPLETED — implemented and verified.
+  - **Result:** The header shows the Forest Ink mark in the light theme and the Sand mark in the dark theme through the existing `data-theme` attribute, and the footer always uses the Sand mark. Both wordmarks use Sora 700. The About page shows the new 1536 × 1024 px showroom image, and the company images moved to `assets/img/company/`.
+  - **Verification:** Rendered mark contrast reached at least 14.55:1 in both themes on source and built pages, including prerendered details and the 404 page, and header and footer heights were unchanged from 320 to 1920 px. All 69 build tests and 140 Playwright tests passed, including six new brand checks. Full image regeneration also re-encoded the 16 hero and product AVIF files with small pixel differences; other browsers and real devices were not tested.
 - **Priority:** P1
 - **Affected area:** Header and footer logo, favicon, social image, and the mark shown on photographed products.
 - **Evidence:** Source: `assets/logo/logo.png`, `assets/og-img/og-img.png`, `assets/img-src/firma/o-nas.png`, and product images. Runtime: the header mark renders at 56 px and the wordmark uses Inter, not Sora. Visual: four different marks are in use, and fine emblem details merge at header size.

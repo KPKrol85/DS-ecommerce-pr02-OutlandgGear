@@ -35,11 +35,12 @@ Distributions retain the MIT and ISC copyright and permission notices. Apache 2.
 
 ## Images and Graphics
 
-The project owner confirms that the hero images, product images, company illustrations, original raster logo badge, social-sharing graphics, and product placeholders were generated using ChatGPT for the Outland Gear project. The project owner also confirms that the approved Summit Cut brand mark was designed with ChatGPT assistance.
+The project owner confirms that the hero images, product images, company illustrations (including the current showroom image), original raster logo badge, social-sharing graphics, and product placeholders were generated using ChatGPT for the Outland Gear project. The project owner also confirms that the approved Summit Cut brand mark was designed with ChatGPT assistance.
 
 This provenance is based on the project owner's confirmation. It does not constitute a claim of exclusive copyright or independent verification of rights to any third-party inputs.
 
-- The image pipeline generates variants under [`assets/img/`](assets/img/) from 18 canonical files under `assets/img-src/`, paired by relative path and filename stem. The product and hero files have JPEG, WebP, and AVIF variants. The company images have PNG, WebP, and AVIF variants.
+- The image pipeline generates variants under [`assets/img/`](assets/img/) from 18 canonical files under `assets/img-src/` (14 product, 2 hero, and 2 company images), paired by relative path and filename stem. The product and hero files have JPEG, WebP, and AVIF variants. The company images have PNG, WebP, and AVIF variants.
+- The [showroom image](assets/img/company/about.png) on the About page shows the Summit Cut mark and replaces the earlier showroom illustration.
 - [`logo.svg`](assets/logo/logo.svg) and [`logo-light.svg`](assets/logo/logo-light.svg) implement the Summit Cut mark as native SVG paths without embedded raster images. They share identical geometry and differ only in fill color: Forest Ink `#192D25` and Sand `#F4F1EA`.
 - [`favicon.svg`](assets/fav-icons/favicon.svg) identifies [RealFaviconGenerator](https://realfavicongenerator.net/terms-of-service) as the generator. It embeds two byte-identical copies of the original raster logo badge, which is no longer stored as a separate file. The generator's terms allow use of its output and leave responsibility for rights in the input with the user. The raster favicons and manifest icons use the same badge design.
 - The [desktop](assets/screenshots/desktop.jpg) and [mobile](assets/screenshots/mobile.jpg) screenshots depict the Outland Gear site and reproduce assets used on the page.

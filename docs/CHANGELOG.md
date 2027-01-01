@@ -64,6 +64,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Unified prices, order totals, specifications, and travel-kit data under one Inter style with tabular figures, and raised current product-card prices from 14 px to 16 px for readability.
 - Removed 12 redundant kickers from the home page, keeping six that add context, so section and card titles carry the editorial hierarchy.
 - Replaced the raster logo with the Summit Cut vector brand mark in geometrically identical Forest Ink and Sand variants, and removed the obsolete 2.6 MB PNG from the published assets.
+- Integrated the Summit Cut mark into the header and footer with theme-appropriate variants, set both wordmarks in Sora 700, and replaced the About page showroom image with one that shows the new mark.
 
 ### Fixed
 

@@ -111,6 +111,7 @@
   width: fit-content;
   color: var(--color-white);
   text-decoration: none;
+  font-family: var(--font-display);
   font-weight: var(--fw-bold);
   letter-spacing: var(--ls-wider);
   font-size: var(--fs-06);

@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const sharp = require("sharp");
 
 // Matches every size and format, so blocking it leaves no candidate to fall back to.
 const HERO_IMAGE = /\/assets\/img\/hero\/hero(-\d+x\d+)?\.(avif|webp|png)$/;
@@ -30,6 +31,12 @@ const CROP_VIEWPORTS = [
   { width: 3440, height: 1440 },
 ];
 
+// WCAG AA: the title is large text, and the outline is the boundary of the second action.
+const MIN_CONTRAST = { title: 3, outline: 3, text: 4.5 };
+// Tall enough for the whole hero at every tested font size. A full-page screenshot would
+// reset the emulated font size.
+const TALL_VIEWPORT = 2000;
+
 // Rounding can move an edge by a fraction of a pixel.
 const TOLERANCE = 1;
 
@@ -41,6 +48,12 @@ const openHome = async (page, theme = "light") => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
   await page.evaluate(() => document.fonts.ready);
+};
+
+// The browser font-size setting: rem units and em media queries follow it, unlike page zoom.
+const setBrowserFontSize = async (page, fontSize) => {
+  const session = await page.context().newCDPSession(page);
+  await session.send("Page.setFontSizes", { fontSizes: { standard: fontSize } });
 };
 
 const readFormat = (body) => {
@@ -88,6 +101,115 @@ const expectInside = (inner, outer, label) => {
       .soft(inner[edge], `${label}: ${edge}`)
       .toBeLessThanOrEqual(outer[edge] + TOLERANCE);
   }
+};
+
+const luminance = (color) => {
+  const [r, g, b] = color.map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrast = (first, second) => {
+  const [lighter, darker] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+};
+
+const readPixels = async (page) => {
+  const { data, info } = await sharp(await page.screenshot())
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  return (x, y) => {
+    const index = (y * info.width + x) * info.channels;
+    return [data[index], data[index + 1], data[index + 2]];
+  };
+};
+
+// Compares the hero with and without its text. Every pixel that the glyphs cover is checked
+// against the photograph behind it, so the worst spot counts and not the average.
+const measureHeroContrast = async (page) => {
+  await page.locator(".hero__media img").evaluate((element) => element.decode());
+  const { texts, outline } = await page.evaluate(() => {
+    const roles = {
+      kicker: ".hero .kicker",
+      title: ".hero__title",
+      subtitle: ".hero__subtitle",
+      "first action": ".hero .btn:not(.btn--ghost)",
+      "second action": ".hero .btn--ghost",
+    };
+    const { left, top, right } = document
+      .querySelector(roles["second action"])
+      .getBoundingClientRect();
+    return {
+      outline: { left, top, right },
+      texts: Object.entries(roles).map(([role, selector]) => {
+        const element = document.querySelector(selector);
+        const { color, backgroundImage } = getComputedStyle(element);
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return {
+          role,
+          // The title is painted by a clipped gradient that ends with its darkest color.
+          color: (color === "rgba(0, 0, 0, 0)" ? backgroundImage : color)
+            .match(/rgba?\([^)]+\)/g)
+            .at(-1)
+            .match(/[\d.]+/g)
+            .map(Number),
+          lines: Array.from(range.getClientRects(), (line) => ({
+            left: Math.floor(line.left),
+            top: Math.floor(line.top),
+            right: Math.ceil(line.right),
+            bottom: Math.ceil(line.bottom),
+          })),
+        };
+      }),
+    };
+  });
+
+  const shown = await readPixels(page);
+  await page.addStyleTag({
+    content: `.hero__body * { color: transparent !important; transition: none !important; }
+      .hero__title { background: none !important; }
+      .hero .btn--ghost { border-color: transparent !important; }`,
+  });
+  const hidden = await readPixels(page);
+
+  const worst = {};
+  for (const { role, color, lines } of texts) {
+    const [alpha = 1] = color.slice(3);
+    worst[role] = Infinity;
+    for (const { left, top, right, bottom } of lines) {
+      for (let y = top; y < bottom; y += 1) {
+        for (let x = left; x < right; x += 1) {
+          const background = hidden(x, y);
+          const painted = shown(x, y);
+          const change = painted.reduce(
+            (sum, channel, index) => sum + Math.abs(channel - background[index]),
+            0,
+          );
+          if (change < 60) continue;
+          const text = background.map(
+            (channel, index) => color[index] * alpha + channel * (1 - alpha),
+          );
+          worst[role] = Math.min(worst[role], contrast(text, background));
+        }
+      }
+    }
+  }
+
+  // The straight part of the top edge, which can fall on either side of a whole pixel.
+  worst.outline = Infinity;
+  const corner = 24;
+  for (let x = Math.ceil(outline.left) + corner; x < outline.right - corner; x += 1) {
+    const edge = [-1, 0, 1].map((offset) => {
+      const y = Math.round(outline.top) + offset;
+      return contrast(shown(x, y), hidden(x, y));
+    });
+    worst.outline = Math.min(worst.outline, Math.max(...edge));
+  }
+  return worst;
 };
 
 test("the hero keeps its copy, actions, and photograph in reading order", async ({
@@ -301,5 +423,92 @@ for (const { width, height } of [
 
     expect(missing.hero.height).toBeCloseTo(loaded.hero.height, 0);
     expect(missing.image.height).toBeCloseTo(loaded.image.height, 0);
+  });
+}
+
+for (const { width, fontSize, theme } of [
+  { width: 375, fontSize: 16, theme: "light" },
+  { width: 900, fontSize: 16, theme: "light" },
+  { width: 1440, fontSize: 16, theme: "dark" },
+  { width: 1920, fontSize: 24, theme: "light" },
+  { width: 1920, fontSize: 24, theme: "dark" },
+  { width: 2560, fontSize: 32, theme: "light" },
+]) {
+  test(`the copy stays readable over the photograph at ${width}px with ${fontSize}px text (${theme} theme)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: TALL_VIEWPORT });
+    await setBrowserFontSize(page, fontSize);
+    await openHome(page, theme);
+
+    for (const [role, ratio] of Object.entries(await measureHeroContrast(page))) {
+      // A role without any sampled pixel would otherwise pass as an infinite ratio.
+      expect.soft(ratio, `${role} is sampled`).toBeLessThan(21);
+      expect
+        .soft(ratio, role)
+        .toBeGreaterThanOrEqual(MIN_CONTRAST[role] ?? MIN_CONTRAST.text);
+    }
+  });
+}
+
+for (const { width, fontSize, immersive } of [
+  { width: 1440, fontSize: 24, immersive: true },
+  { width: 1440, fontSize: 32, immersive: false },
+  { width: 1920, fontSize: 32, immersive: true },
+]) {
+  test(`the hero makes room for ${fontSize}px text at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: TALL_VIEWPORT });
+    await setBrowserFontSize(page, fontSize);
+    await openHome(page);
+    const { hero, copy, actions, image } = await readLayout(page);
+
+    expectInside(copy, hero, "copy inside the hero");
+    expectInside(actions, copy, "actions inside the copy");
+    const clipped = await page
+      .locator(".hero :is(.kicker, h1, .hero__subtitle, .btn)")
+      .evaluateAll((elements) =>
+        elements
+          .filter((element) => element.scrollWidth > element.clientWidth + 1)
+          .map((element) => element.className),
+      );
+    expect.soft(clipped, "text wider than its box").toEqual([]);
+
+    if (immersive) {
+      expect.soft(image.height, "image fills the hero").toBeCloseTo(hero.height, 0);
+      expect
+        .soft(copy.right, "copy leaves the camp uncovered")
+        .toBeLessThanOrEqual(width / 2);
+    } else {
+      expect
+        .soft(image.top, "image follows the copy")
+        .toBeGreaterThanOrEqual(copy.bottom);
+    }
+  });
+}
+
+for (const { width, height } of [
+  { width: 375, height: 812 },
+  { width: 1440, height: 900 },
+]) {
+  test(`spacing groups the hero copy and sets the actions apart at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await openHome(page);
+
+    const [kicker, title, subtitle, actions] = await page
+      .locator(".hero :is(.kicker, h1, .hero__subtitle, .button-group)")
+      .evaluateAll((elements) =>
+        elements.map((element) => {
+          const { top, bottom } = element.getBoundingClientRect();
+          return { top, bottom };
+        }),
+      );
+    const kickerGap = title.top - kicker.bottom;
+    const subtitleGap = subtitle.top - title.bottom;
+    const actionsGap = actions.top - subtitle.bottom;
+
+    expect(kickerGap, "the kicker belongs to the title").toBeLessThan(subtitleGap);
+    expect(actionsGap, "the actions stand apart").toBeGreaterThan(subtitleGap);
   });
 }

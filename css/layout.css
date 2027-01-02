@@ -183,5 +183,6 @@
 }
 
 .hero .kicker {
+  margin-block-end: var(--space-02);
   color: var(--color-hero-kicker);
 }

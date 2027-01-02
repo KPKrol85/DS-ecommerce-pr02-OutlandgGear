@@ -3,7 +3,7 @@
 **Analysis date:** 2026-12-25
 **Direction alignment:** 2026-12-25 — documentation-only revision after owner approval of the art direction
 **Project type:** Demonstration static multi-page e-commerce front end (HTML, layered CSS, Vanilla JavaScript, local JSON data)
-**Status:** Art direction approved — Modern Expedition; three of nine improvements completed (IMP-DESIGN-01, IMP-DESIGN-02, and IMP-DESIGN-03), the remaining six are proposed and not authorized for implementation
+**Status:** Art direction approved — Modern Expedition; four of nine improvements (44.4%) completed (IMP-DESIGN-01 through IMP-DESIGN-04), the remaining five are proposed and not authorized for implementation
 **Analysis mode:** Evidence-based creative design review
 **Focus:** Project-wide design
 
@@ -75,14 +75,14 @@ Supporting pages are coherent and readable. Cart, terms, contact, and about all 
 
 These are confirmed defects or missing inputs. They are not design proposals and need separate handling.
 
-| Prerequisite                                   | Evidence                                                                                                                                                                                                                   | Follow-up boundary                                                                                                         |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Badge contrast on product images               | Runtime: dark-theme "Eco" text measured 2.13:1 and "Limited" 2.53:1. Calculated light-theme "Limited" is 3.47–3.62:1. The text is 12 px semibold.                                                                          | **Completed** (DESIGN-FIX-01, below). Correct as an accessibility defect before IMP-DESIGN-01 assigns badge colors.        |
-| Home copy that the catalog does not support    | Source: the hero promises "odzież termiczną" and the camping card lists "śpiwory", but the catalog has no such products. No product costs 129 zł; backpacks start at 279 zł and the weekend kit's cheapest item is 139 zł. | **Completed** (DESIGN-FIX-03, below). Owner corrects the content before IMP-DESIGN-04, 06, and 07 give it more prominence. |
-| Missing product and kit imagery                | Source: 31 of 35 products and all three kits use `product-placeholder-01.svg`, which carries the English text "PRODUCT IMAGE COMING SOON".                                                                                 | Owner decides how images will be produced. Required for final approval of IMP-DESIGN-05 and 06.                            |
-| Limited source resolution                      | Source: the largest hero source is 1200 × 800 px and product sources are about 640 × 427 px. Runtime: the product gallery displays at 638 px wide.                                                                         | Larger masters are needed before media areas grow. Gates IMP-DESIGN-04 and photographic scene openings in IMP-DESIGN-09.   |
-| Unresolved CSS custom properties               | Source: `--lh-relaxe` (`css/pages/index.css`), `--lh-4`, and `--transition-base` (`css/components/cards.css`) are not defined. Runtime: the hero subtitle falls back to a 24 px line height.                               | **Completed** (DESIGN-FIX-02, below). Correct before IMP-DESIGN-02 tunes typography.                                       |
-| Daily carry call to action leads to no results | Source: the kit links to the search phrase `edc`, which matches no product. Historical: recorded and left open in the UX cycle.                                                                                            | **Completed** (DESIGN-FIX-04, below). Resolve before IMP-DESIGN-06 emphasizes the kit actions.                             |
+| Prerequisite                                   | Evidence                                                                                                                                                                                                                   | Follow-up boundary                                                                                                                         |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Badge contrast on product images               | Runtime: dark-theme "Eco" text measured 2.13:1 and "Limited" 2.53:1. Calculated light-theme "Limited" is 3.47–3.62:1. The text is 12 px semibold.                                                                          | **Completed** (DESIGN-FIX-01, below). Correct as an accessibility defect before IMP-DESIGN-01 assigns badge colors.                        |
+| Home copy that the catalog does not support    | Source: the hero promises "odzież termiczną" and the camping card lists "śpiwory", but the catalog has no such products. No product costs 129 zł; backpacks start at 279 zł and the weekend kit's cheapest item is 139 zł. | **Completed** (DESIGN-FIX-03, below). Owner corrects the content before IMP-DESIGN-04, 06, and 07 give it more prominence.                 |
+| Missing product and kit imagery                | Source: 31 of 35 products and all three kits use `product-placeholder-01.svg`, which carries the English text "PRODUCT IMAGE COMING SOON".                                                                                 | Owner decides how images will be produced. Required for final approval of IMP-DESIGN-05 and 06.                                            |
+| Limited source resolution                      | Source: the largest hero source is 1200 × 800 px and product sources are about 640 × 427 px. Runtime: the product gallery displays at 638 px wide.                                                                         | **Completed for the home hero** (IMP-DESIGN-04). Product media and photographic scene openings in IMP-DESIGN-09 still need larger masters. |
+| Unresolved CSS custom properties               | Source: `--lh-relaxe` (`css/pages/index.css`), `--lh-4`, and `--transition-base` (`css/components/cards.css`) are not defined. Runtime: the hero subtitle falls back to a 24 px line height.                               | **Completed** (DESIGN-FIX-02, below). Correct before IMP-DESIGN-02 tunes typography.                                                       |
+| Daily carry call to action leads to no results | Source: the kit links to the search phrase `edc`, which matches no product. Historical: recorded and left open in the UX cycle.                                                                                            | **Completed** (DESIGN-FIX-04, below). Resolve before IMP-DESIGN-06 emphasizes the kit actions.                                             |
 
 ### DESIGN-FIX-01 — Badge contrast on product images
 
@@ -200,25 +200,18 @@ Every proposal must preserve accessibility, responsive behavior, light and dark 
 
 ### IMP-DESIGN-04 — Make the landscape the opening scene of the home page
 
-- **Status:** In progress — IMP-DESIGN-04A and IMP-DESIGN-04B completed; IMP-DESIGN-04C (typography refinement, comprehensive contrast verification, and actual browser zoom verification) pending
+- **Status:** COMPLETED — implemented and verified in slices 04A, 04B, and 04C.
 - **IMP-DESIGN-04A — Hero Structure & Composition:** COMPLETED — implemented and verified.
-  - **Result:** The owner-approved Dawn Basecamp photograph (1672 × 941 px) replaces the framed two-column hero. From 900 px it fills the full width behind the copy, which stays over the dark forest; below that width the copy sits above an unframed, full-width photograph. The ratio sets only a minimum height, one corner gradient shades the lit grass, and the copy, both actions, and DOM order are unchanged.
-  - **Verification:** At 375, 768, 1440, and 1920 px in both themes the camp and ridge line stayed recognizable, the photograph was the largest hero element, and text reached at least 6.4:1 in rendered pixels (6.2:1 at 960 px). Content stayed usable at 200% zoom and in short landscape viewports, and the photograph caused no layout shift. All 81 build tests and 164 Playwright tests passed, including 17 new hero checks; other browsers and real devices were not tested.
-  - **Open for 04C:** With the browser font size at 150% on a 1920 px screen, isolated bright grass pixels behind the subtitle and the second action drop below 4.5:1.
+  - **Result:** The owner-approved Dawn Basecamp photograph (1672 × 941 px) replaced the framed two-column hero. From 900 px it fills the full width behind the copy, which stays over the dark forest; below that width the copy sits above an unframed, full-width photograph. The ratio sets only a minimum height, and both actions and the DOM order are unchanged.
+  - **Verification:** At 375, 768, 1440, and 1920 px in both themes the photograph was the largest hero element, and the camp and ridge line stayed recognizable. Short landscape viewports stayed usable, and the photograph caused no layout shift. 200% zoom was only simulated with reduced viewports in this slice.
 - **IMP-DESIGN-04B — Responsive Imagery & Cropping:** COMPLETED — implemented and verified.
-  - **Result:** The browser selects the photograph at 960, 1280, or 1672 px in AVIF, WebP, or PNG; the two smaller sources are scaled down from the unchanged master. `sizes` declares at least 730 px, because the 410 px tall phone crop uses the full frame at that width, so a 640 px variant was never sufficient and was not added. The refined phone crop shows the whole backpack, tent, and ridge line from 320 px; the crop behind the copy is unchanged.
-  - **Verification:** Measured AVIF transfer fell from 113.1 KB to 43.6 KB (−61%) at 320–900 px and 1x, and to 73.0 KB (−35%) at 1024–1280 px and 1x and at 412 px and 1.75x. It stays at 113.1 KB on phones at 2x–3x and from 1440 px, which need the full master. Each of 24 viewport and density combinations loaded one file, and every smaller file covered its rendered frame. Text contrast and layout stability did not regress; all 81 build tests and 179 Playwright tests passed. Other browsers and real devices were not tested.
-  - **Limitations:** The master is enlarged 1.15 times at 1920 px, 1.53 times at 2560 px, and 2.06 times at 3440 px; softness is slight at 2560 px and visible at 3440 px. Further savings on high-density phones would need a separately cropped phone image.
+  - **Result:** The browser selects the photograph at 960, 1280, or 1672 px in AVIF, WebP, or PNG; the two smaller sources are scaled down from the unchanged master. `sizes` declares at least 730 px, because the 410 px tall phone crop uses the full frame at that width. The phone crop shows the whole backpack, tent, and ridge line from 320 px.
+  - **Verification:** Measured AVIF transfer fell from 113.1 KB to 43.6 KB (−61%) at 320–900 px and 1x, and to 73.0 KB (−35%) at 1024–1280 px and 1x and at 412 px and 1.75x. It stays at 113.1 KB on phones at 2x–3x and from 1440 px, which need the full master. Each of 24 viewport and density combinations loaded one file.
+- **IMP-DESIGN-04C — Typography, Contrast & Final Verification:** COMPLETED — implemented and verified.
+  - **Result:** Vertical spacing now groups the kicker with the title and sets the actions apart, and single-letter conjunctions no longer end a line of the supporting text; type sizes, copy, and hero heights are unchanged. A soft shade that follows the copy column replaced the corner gradient, so enlarged text stays readable on the lit grass and the forest keeps its natural tone. The outline of the second action rose from about 2:1 to at least 3.2:1.
+  - **Verification:** At 1920 px with a 150% browser font size, the lowest contrast rose from 2.67:1 to 8.12:1 for the supporting text and from 3.88:1 to 8.18:1 for the second action; across all measured cases, text reached at least 6.2:1 at the default font size and 4.8:1 at 150% and 200%, and focus rings at least 4.2:1. Actual 200% page zoom in Chromium (`chrome.tabs.setZoom`, windows from 768 to 3440 px) and browser font sizes of 150% and 200% caused no clipping, overlap, or horizontal overflow, and both actions stayed keyboard-operable. Image delivery, crops, and layout stability match 04B; all 81 build tests and 190 Playwright tests passed, including 43 hero checks.
+- **Limitations:** The master is enlarged 1.15 times at 1920 px, 1.53 times at 2560 px, and 2.06 times at 3440 px; softness is slight at 2560 px and visible at 3440 px. Further savings on high-density phones would need a separately cropped phone image. Firefox and WebKit were checked only for default-size contrast, and real devices and screen readers were not tested. The optional link to the weekend mountain kit was not approved or added.
 - **Priority:** P1
-- **Affected area:** Home hero.
-- **Evidence:** Source: `.hero__content` and `.hero__media` in `css/layout.css` and `css/pages/index.css`. Runtime: the image is 505 × 337 px at both 1440 and 1920 px. Visual: it sits inside a translucent frame beside a 32-character text column.
-- **Current state:** The photograph is a framed inset at about a third of the 1440 px viewport. At 375 px it follows the copy and actions.
-- **Design judgment:** The project's most atmospheric asset is presented as a thumbnail. It competes with the headline instead of supporting it.
-- **Proposed improvement:** Make the landscape the dominant visual field, with headline and actions anchored to a calm area. Follow the Dawn Basecamp direction: natural light, authentic terrain, and a believable camp. A short text link from the scene to the weekend mountain kit remains an option, because both center on a tent, backpack, and thermos. It is outside the base scope until the owner approves it.
-- **Expected value:** A memorable first impression and a direct path from atmosphere to gear.
-- **Implementation scope:** Hero markup, styles, and responsive image sources. Deliver as structure, responsive crop, and typography slices. Any overlay behind text is limited to what contrast requires. The `h1`, both existing actions, and DOM order stay unchanged. The scene must not be presented as showing exact catalog products.
-- **Dependencies:** IMP-DESIGN-01 and IMP-DESIGN-02, a larger approved hero master, and corrected hero copy. The optional link also needs owner approval.
-- **Acceptance criteria:** The landscape is the dominant hero element at 375, 768, 1440, and 1920 px, and the camp and ridge line stay recognizable in every crop. Headline, supporting copy, and actions form one readable composition with the scene, without clipping, overlap, or reduced text size. No fixed above-the-fold position is required. Text contrast is measured over the final image in both themes, and content remains usable at 200% zoom and in short landscape viewports. The image causes no layout shift, and its transfer size is reviewed per breakpoint.
 - **Impact:** High
 - **Effort:** Medium
 
@@ -310,10 +303,10 @@ The art direction is approved, so work starts with prerequisites and the decisio
 2. **Prerequisites:** fix badge contrast, unresolved custom properties, unsupported copy, and the Daily carry action as separate tasks. The first two gate the foundations; the others gate the home and kit compositions.
 3. **Foundations:** IMP-DESIGN-01 as token, footer and modal, gradient-panel, topographic-motif, and `theme-color` slices. Then IMP-DESIGN-02 as display-scale, data-style, and kicker slices.
 4. **Asset stream:** the IMP-DESIGN-05 stage slice after IMP-DESIGN-01, then the interim plates once approved. IMP-DESIGN-03 is complete, except the mark on new product photography, which belongs to the photography slice of IMP-DESIGN-05.
-5. **Primary compositions:** IMP-DESIGN-04 as structure, responsive-crop, and typography slices once the larger hero master is approved. Then IMP-DESIGN-06, detail pages before the home page. IMP-DESIGN-06 can go first if the hero master is delayed.
+5. **Primary compositions:** IMP-DESIGN-04 is complete. IMP-DESIGN-06 follows, detail pages before the home page.
 6. **Product presentation:** IMP-DESIGN-08, cards before the product page.
 7. **Home sequence:** IMP-DESIGN-07, one section at a time, reusing the gear labels and packing lists.
-8. **Supporting pages:** the IMP-DESIGN-09 compact variant any time after the foundations. Photographic scene openings follow IMP-DESIGN-04, so both share one treatment. Topographic openings do not wait for it.
+8. **Supporting pages:** the IMP-DESIGN-09 compact variant any time after the foundations. Photographic scene openings reuse the treatment set by IMP-DESIGN-04. Topographic openings do not wait for it.
 9. **Photography batches:** replace plates gradually after the production method and specification are approved, beginning with kit products and bestsellers.
 10. **Integration review:** check home, catalog, product, kit, cart, and one legal page together in both themes.
 
@@ -351,6 +344,7 @@ The badge measurements cover sampled cards only and are not a full contrast audi
 
 - **Art direction:** Modern Expedition — Modern Outdoor Premium, with Expedition Sheet as the primary design system and Dawn Basecamp as the photographic direction. Old Outfitter is not selected.
 - **Brand mark:** Summit Cut, in Forest Ink and Sand variants. Its use in new product photography is part of IMP-DESIGN-05.
+- **Hero photograph:** the Dawn Basecamp master at 1672 × 941 px, delivered in IMP-DESIGN-04.
 
 **Implementation authorization**
 
@@ -359,7 +353,7 @@ The badge measurements cover sampled cards only and are not a full contrast audi
 **Decisions still required**
 
 1. **Image production:** decide whether new images will be photographed, licensed, or generated, and whether drawn plates are acceptable in the interim. `THIRD-PARTY-NOTICES.md` states that the current hero, product, company, logo, social, and placeholder graphics were generated for this project.
-2. **Photography specification:** approve shared requirements for product and landscape images, and approve a larger hero master.
+2. **Photography specification:** approve shared requirements for product images and for landscape images beyond the home hero.
 3. **Storefront imagery:** decide whether generated images described as a "Showroom" should gain prominence on a demonstration site.
 4. **Content:** confirm the correct product claims and starting prices, and approve merging repeated service messages.
 5. **Hero link:** approve or reject an additional link from the hero to the weekend mountain kit.

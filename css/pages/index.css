@@ -21,6 +21,7 @@
 }
 
 .hero__subtitle {
+  margin-block-end: var(--space-06);
   max-inline-size: 32ch;
   font-size: var(--fs-04);
   line-height: var(--lh-relaxed);
@@ -54,23 +55,30 @@
     object-position: 25% 25%;
   }
 
-  /* The forest is dark enough for the copy. Only the lit grass in the bottom corner needs
-     shading, where the subtitle and the actions reach it below about 1100px. */
-  .hero__media::after {
+  /* The forest is dark enough for the copy, but larger text pushes the subtitle and the
+     actions onto the lit grass. This soft shade rises from the bottom edge of the hero. It
+     has no inline inset, so it starts from the copy column and follows it on wide screens,
+     and the rem sizes grow with the text. Black keeps the forest texture, while the lighter
+     hero ink would cover it with haze. */
+  .hero__content::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      45deg,
-      color-mix(in srgb, var(--color-hero-bg) 55%, transparent) 18rem,
-      transparent 32rem
+    inset-block-end: 0;
+    z-index: -1;
+    inline-size: 48rem;
+    block-size: 26rem;
+    margin-inline-start: -14rem;
+    background: radial-gradient(
+      farthest-side at 50% 100%,
+      rgb(0 0 0 / 0.5) 60%,
+      transparent
     );
   }
 }
 
 .hero .btn--ghost {
   color: var(--color-white);
-  border: 1px solid color-mix(in srgb, var(--color-white) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-white) 50%, transparent);
 }
 .hero .btn--ghost:hover {
   color: var(--color-ink);

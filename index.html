@@ -130,11 +130,34 @@
         </div>
         <!-- hero__media -->
         <div class="hero__media">
+          <!-- sizes: the 410px tall phone crop uses the full frame at a width of 730px -->
           <picture>
-            <source type="image/avif" srcset="assets/img/hero/hero.avif" />
-            <source type="image/webp" srcset="assets/img/hero/hero.webp" />
+            <source
+              type="image/avif"
+              srcset="
+                assets/img/hero/hero-960x540.avif   960w,
+                assets/img/hero/hero-1280x720.avif 1280w,
+                assets/img/hero/hero.avif          1672w
+              "
+              sizes="(min-width: 730px) 100vw, 730px"
+            />
+            <source
+              type="image/webp"
+              srcset="
+                assets/img/hero/hero-960x540.webp   960w,
+                assets/img/hero/hero-1280x720.webp 1280w,
+                assets/img/hero/hero.webp          1672w
+              "
+              sizes="(min-width: 730px) 100vw, 730px"
+            />
             <img
               src="assets/img/hero/hero.png"
+              srcset="
+                assets/img/hero/hero-960x540.png   960w,
+                assets/img/hero/hero-1280x720.png 1280w,
+                assets/img/hero/hero.png          1672w
+              "
+              sizes="(min-width: 730px) 100vw, 730px"
               alt="Namiot i sprzęt outdoorowy na tle górskiego krajobrazu"
               width="1672"
               height="941"

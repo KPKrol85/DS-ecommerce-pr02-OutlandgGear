@@ -67,6 +67,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Integrated the Summit Cut mark into the header and footer with theme-appropriate variants, set both wordmarks in Sora 700, and replaced the About page showroom image with one that shows the new mark.
 - Extended the Summit Cut identity to the favicon, application icons, and social sharing image, and matched the social image type, dimensions, and alternative text of detail pages to the image each page selects.
 - Replaced the framed two-column home hero with a full-width Dawn Basecamp landscape that fills the scene behind the copy from 900 px and follows it on narrower screens.
+- Served the home hero photograph in three responsive widths, cutting its transfer by up to 61% on low-density screens, and refined the phone crop to keep the whole camp visible from 320 px.
 
 ### Fixed
 

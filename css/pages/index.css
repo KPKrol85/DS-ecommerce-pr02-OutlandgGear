@@ -32,15 +32,16 @@
 }
 
 /* On phones the minimum height keeps the scene larger than the copy, and the crop follows
-   the camp and the ridge on the right. It stays in pixels because enlarged text must not
-   narrow the crop. */
+   the camp and the ridge on the right. It ignores the text size, because enlarged text must
+   not narrow the crop, and the vw limit keeps the whole camp visible below about 360px.
+   Changing this height changes the image width that "sizes" declares in index.html. */
 .hero__media img {
   inline-size: 100%;
   block-size: auto;
-  min-block-size: 416px;
+  min-block-size: min(410px, 115vw);
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: 90% 50%;
+  object-position: 89% 50%;
 }
 
 /* Behind the copy the crop favors the left side, so a hero that grows with its content

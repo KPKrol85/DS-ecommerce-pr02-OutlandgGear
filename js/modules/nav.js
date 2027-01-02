@@ -1,6 +1,5 @@
 import { qs, qsa, on, wrapTabFocus } from "./dom.js";
 
-const DESKTOP_NAV_MIN = 1040;
 const FOCUSABLE_SELECTOR = [
   "a[href]",
   "button:not([disabled])",
@@ -38,6 +37,12 @@ const getNavElements = () => {
     searchInput: searchPanel ? qs("[data-search-input]", searchPanel) : null,
   };
 };
+
+const isRendered = (element) => Boolean(element?.getClientRects().length);
+
+// The header layout depends on the viewport, the container, and the font size. CSS alone
+// makes that choice, and the visible menu button tells which layout is active.
+const isCompactNav = () => isRendered(getNavElements().navToggle);
 
 const getDrawerFocusable = (drawer) => {
   if (!drawer) return [];
@@ -166,24 +171,11 @@ const setupDrawer = () => {
     wrapTabFocus(event, drawer, getDrawerFocusable(drawer), drawerPanel);
   });
 
-  on(
-    window,
-    "resize",
-    () => {
-      if (window.innerWidth >= DESKTOP_NAV_MIN) {
-        closeDrawer();
-      }
-    },
-    { passive: true },
-  );
-
   setDrawerState(false);
 };
 
 const setupSearchToggle = () => {
   let lastActiveElement = null;
-
-  const isDesktop = () => window.innerWidth >= DESKTOP_NAV_MIN;
 
   const closeSearch = () => {
     const { searchInput } = getNavElements();
@@ -208,14 +200,14 @@ const setupSearchToggle = () => {
     if (!header || !searchToggle || !searchPanel || !(target instanceof Node)) return;
 
     if (target instanceof Element && target.closest("[data-search-toggle]")) {
-      if (isDesktop()) return;
+      if (!isCompactNav()) return;
       const isOpen = header.classList.contains("is-search-open");
       if (isOpen) closeSearch();
       else openSearch();
       return;
     }
 
-    if (isDesktop() || !header.classList.contains("is-search-open")) return;
+    if (!isCompactNav() || !header.classList.contains("is-search-open")) return;
     if (searchPanel.contains(target) || searchToggle.contains(target)) return;
     closeSearch();
   });
@@ -225,26 +217,42 @@ const setupSearchToggle = () => {
     if (!header) return;
     if (
       event.key !== "Escape" ||
-      isDesktop() ||
+      !isCompactNav() ||
       !header.classList.contains("is-search-open")
     )
       return;
     closeSearch();
   });
 
-  on(
-    window,
-    "resize",
-    () => {
-      if (isDesktop()) {
-        setSearchState(false);
-        lastActiveElement = null;
-      }
-    },
-    { passive: true },
-  );
-
   setSearchState(false);
+};
+
+// Closes every panel when the header switches layouts. The focus moves on only when the
+// new layout hides the focused control.
+const setupLayoutSync = () => {
+  const { header, navToggle, searchToggle, searchPanel, searchInput } = getNavElements();
+  if (!header || !navToggle) return;
+
+  let wasCompact = isCompactNav();
+
+  // The menu button loses its box when CSS hides it, so the observer also reports layout
+  // changes that come from the font size alone.
+  const observer = new ResizeObserver(() => {
+    const isCompact = isCompactNav();
+    if (isCompact === wasCompact) return;
+    wasCompact = isCompact;
+
+    const active = document.activeElement;
+    closeAllDropdowns();
+    setDrawerState(false);
+    setSearchState(false);
+    if (!header.contains(active) || isRendered(active)) return;
+
+    const isSearch = active === searchToggle || searchPanel?.contains(active);
+    if (isCompact) (isSearch ? searchToggle : navToggle)?.focus();
+    else (isSearch ? searchInput : qs("[data-dropdown-toggle]", header))?.focus();
+  });
+  observer.observe(navToggle);
 };
 
 const setupStickyHeaderShrink = () => {
@@ -291,5 +299,6 @@ export const initNav = () => {
   setupDropdowns();
   setupDrawer();
   setupSearchToggle();
+  setupLayoutSync();
   setupStickyHeaderShrink();
 };

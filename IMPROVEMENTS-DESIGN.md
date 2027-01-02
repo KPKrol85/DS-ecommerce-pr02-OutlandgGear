@@ -83,6 +83,7 @@ These are confirmed defects or missing inputs. They are not design proposals and
 | Limited source resolution                      | Source: the largest hero source is 1200 × 800 px and product sources are about 640 × 427 px. Runtime: the product gallery displays at 638 px wide.                                                                         | **Completed for the home hero** (IMP-DESIGN-04). Product media and photographic scene openings in IMP-DESIGN-09 still need larger masters. |
 | Unresolved CSS custom properties               | Source: `--lh-relaxe` (`css/pages/index.css`), `--lh-4`, and `--transition-base` (`css/components/cards.css`) are not defined. Runtime: the hero subtitle falls back to a 24 px line height.                               | **Completed** (DESIGN-FIX-02, below). Correct before IMP-DESIGN-02 tunes typography.                                                       |
 | Daily carry call to action leads to no results | Source: the kit links to the search phrase `edc`, which matches no product. Historical: recorded and left open in the UX cycle.                                                                                            | **Completed** (DESIGN-FIX-04, below). Resolve before IMP-DESIGN-06 emphasizes the kit actions.                                             |
+| Desktop header layout at enlarged font sizes   | Runtime: with 24 px browser text the navigation wraps into two rows. With 32 px text the search form covers 80 px of the wordmark, and the header grows from 81 px to 399 px.                                              | **Completed** (DESIGN-FIX-05, below). Shared header defect found while verifying IMP-DESIGN-04.                                            |
 
 ### DESIGN-FIX-01 — Badge contrast on product images
 
@@ -107,6 +108,13 @@ These are confirmed defects or missing inputs. They are not design proposals and
 - **Status:** COMPLETED — implemented and verified (2026-12-27).
 - **Result:** The short descriptions of the four Daily carry products (102, 104, 106, 126) now reference EDC, so the unchanged `edc` call to action and manual search return exactly those products instead of none. Search logic, kit data, and other product fields were not changed.
 - **Verification:** The new `daily-carry-search.spec.js` failed before the data change and passed 4/4 after it in the `dist/` preview, together with the catalog URL-state and kit-chip specs; 69 build tests and focused ESLint and Prettier checks passed. The full Playwright suite was not run.
+
+### DESIGN-FIX-05 — Desktop header layout at enlarged browser font sizes
+
+- **Status:** COMPLETED — implemented and verified (2027-01-02).
+- **Result:** The full header row needs about 54–59 rem, but its breakpoints and the 1200 px container are fixed in pixels, so the container offers only 50 rem at a 150% font size and 37.5 rem at 200%. Container queries now also require enough room in `rem`, and the existing compact navigation stays active otherwise; the wordmark follows the same rule, and the header stops being sticky on viewports lower than 15 em. `nav.js` reads the rendered layout instead of its own 1040 px threshold, closes open panels when the layout changes, and moves the focus from a hidden control to its visible counterpart.
+- **Verification:** From 320 to 3440 px at 100%, 125%, 150%, and 200% font size, no header control overlapped, left the container, or wrapped its label; the header height at 1440 px fell from 165 to 121 px at 150% and from 399 to 161 px at 200%. Actual 200% page zoom (`chrome.tabs.setZoom`) and the browser font-size preference gave the same result, and 144 default-size screenshots matched the previous build. All 81 build tests and 206 Playwright tests passed, including 16 new header checks, 12 of which fail on the previous build.
+- **Limitations:** The compact controls still wrap into two rows where they cannot fit, for example at 320 px with 150% text. The home page content, not the header, overflows horizontally at 320 px with 150% text and at 320–376 px with 200% text. Firefox and WebKit were checked for header geometry and layout changes only; real devices and screen readers were not tested.
 
 ## 5. Creative design directions
 

@@ -11,11 +11,27 @@
     border-color var(--transition-fast);
 }
 
+/* On a low viewport with enlarged text the header would fill most of the screen, so it
+   scrolls away with the page. At the default font size this starts at 240px. */
+@media (max-height: 15em) {
+  .site-header {
+    position: relative;
+  }
+}
+
+/* The header layout queries this container, because the page container stops growing at
+   --container while the header content follows the browser font size. */
+.site-header > .container {
+  container: site-header / inline-size;
+}
+
 .site-header__top {
   display: flex;
   align-items: center;
   gap: var(--space-01);
   flex-wrap: wrap;
+  /* Keeps the controls together on the right when enlarged text wraps them. */
+  justify-content: flex-end;
   row-gap: var(--space-02);
   padding: var(--space-03) 0;
   transition:
@@ -477,10 +493,10 @@
   transform: scale(1) rotate(0deg);
 }
 
-/* Hidden below the 1040px breakpoint, where .site-nav collapses and .nav-toggle
-   takes over: the drawer carries its own .theme-toggle--drawer instance, so the
-   header copy would be a redundant second control. Restored to the .btn default
-   inside the same media query that hides .nav-toggle. */
+/* Hidden in the compact layout, where .site-nav collapses and .nav-toggle takes
+   over: the drawer carries its own .theme-toggle--drawer instance, so the header
+   copy would be a redundant second control. Restored to the .btn default inside
+   the same query that hides .nav-toggle. */
 .site-nav__actions .theme-toggle {
   display: none;
   inline-size: var(--space-09);
@@ -573,68 +589,94 @@
   padding: var(--space-01);
 }
 
+/* The pixel breakpoints set the layout at the default font size. The container queries
+   also require room for the content, so enlarged text keeps the more compact layout.
+   nav.js reads the rendered layout, so these conditions exist only here. */
 @media (min-width: 480px) {
-  .logo__text {
-    display: inline-flex;
+  @container site-header (min-width: 22rem) {
+    .logo__text {
+      display: inline-flex;
+    }
   }
 }
 
+/* The full row needs about 54rem. The rest is a reserve for user text spacing and a
+   longer cart count. */
 @media (min-width: 1040px) {
-  .site-header__top {
-    flex-wrap: nowrap;
-    row-gap: 0;
-  }
-  .search {
-    display: flex;
-    order: 0;
-    flex: 0 1 clamp(15.5rem, 28vw, 21rem);
-    width: clamp(15.5rem, 28vw, 21rem);
-    min-width: 14rem;
-    margin-top: 0;
-  }
-  .search-toggle,
-  .nav-toggle,
-  .nav-drawer {
-    display: none;
-  }
-  .site-nav__actions .theme-toggle {
-    display: inline-flex;
-  }
-  .logo {
-    order: 0;
-  }
-  .site-nav {
-    display: flex;
-  }
-  .site-nav__actions {
-    order: 0;
-    margin-left: var(--space-01);
+  @container site-header (min-width: 59rem) {
+    .site-header__top {
+      flex-wrap: nowrap;
+      row-gap: 0;
+    }
+
+    /* Only the search field gives up width. The other items would wrap their text. */
+    .site-header__top > * {
+      flex-shrink: 0;
+    }
+
+    .search {
+      display: flex;
+      order: 0;
+      flex: 0 1 clamp(15.5rem, 28vw, 21rem);
+      width: clamp(15.5rem, 28vw, 21rem);
+      min-width: 14rem;
+      margin-top: 0;
+    }
+
+    .search-toggle,
+    .nav-toggle {
+      display: none;
+    }
+
+    .site-nav__actions .theme-toggle {
+      display: inline-flex;
+    }
+
+    .logo {
+      order: 0;
+    }
+
+    .site-nav {
+      display: flex;
+    }
+
+    .site-nav__actions {
+      order: 0;
+      margin-left: var(--space-01);
+    }
   }
 }
 
+/* The roomier row needs about 59rem. */
 @media (min-width: 1140px) {
-  .site-header__top {
-    gap: var(--space-04);
-  }
-  .search {
-    flex: 0 1 clamp(18rem, 29vw, 27rem);
-    width: clamp(18rem, 29vw, 27rem);
-    min-width: 16rem;
-  }
-  .site-nav__link,
-  .dropdown__toggle {
-    padding-inline: var(--space-03);
-  }
-  .site-nav__actions {
-    margin-left: var(--space-02);
-  }
-  .site-nav__actions .btn {
-    padding: var(--space-02) var(--space-04);
-    font-size: var(--fs-03);
-  }
+  @container site-header (min-width: 64rem) {
+    .site-header__top {
+      gap: var(--space-04);
+    }
 
-  .site-nav__actions .theme-toggle {
-    inline-size: calc(var(--space-09) + var(--space-01));
+    .search {
+      flex: 0 1 clamp(18rem, 29vw, 27rem);
+      width: clamp(18rem, 29vw, 27rem);
+      min-width: 16rem;
+    }
+
+    .site-nav__link,
+    .dropdown__toggle {
+      padding-inline: var(--space-03);
+    }
+
+    .site-nav__actions {
+      margin-left: var(--space-02);
+    }
+
+    .site-nav__actions .btn {
+      padding: var(--space-02) var(--space-04);
+      font-size: var(--fs-03);
+    }
+
+    .site-nav__actions .theme-toggle {
+      inline-size: calc(var(--space-09) + var(--space-01));
+    }
   }
 }
 

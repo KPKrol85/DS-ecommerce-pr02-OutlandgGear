@@ -100,6 +100,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Corrected home page copy that promised unavailable products, showed an unsupported starting price, and listed a tarp not included in the weekend kit.
 - Fixed the Daily carry call to action and the "edc" search returning no products by adding EDC references to the four kit product descriptions, with Playwright regression coverage.
 - Fixed home hero text contrast at enlarged browser font sizes with photo shading that follows the copy, and raised the outline of its second action above 3:1.
+- Fixed overlapping and wrapping header controls at enlarged browser font sizes by keeping the compact navigation until the full row fits its container, and kept keyboard focus on a visible control when the layout changes.
 
 ### Security
 

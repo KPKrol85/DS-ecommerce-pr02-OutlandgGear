@@ -66,6 +66,7 @@ For each implementation task, determine `Changelog: yes` or `Changelog: no`. Add
 - Replaced the raster logo with the Summit Cut vector brand mark in geometrically identical Forest Ink and Sand variants, and removed the obsolete 2.6 MB PNG from the published assets.
 - Integrated the Summit Cut mark into the header and footer with theme-appropriate variants, set both wordmarks in Sora 700, and replaced the About page showroom image with one that shows the new mark.
 - Extended the Summit Cut identity to the favicon, application icons, and social sharing image, and matched the social image type, dimensions, and alternative text of detail pages to the image each page selects.
+- Replaced the framed two-column home hero with a full-width Dawn Basecamp landscape that fills the scene behind the copy from 900 px and follows it on narrower screens.
 
 ### Fixed
 

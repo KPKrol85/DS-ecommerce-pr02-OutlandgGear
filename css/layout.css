@@ -109,18 +109,37 @@
 .hero {
   background: var(--color-hero-bg);
   color: var(--color-white);
-  padding: var(--space-09) 0;
 }
 
 .hero__content {
-  display: grid;
-  gap: var(--space-06);
-  align-items: center;
+  padding-block: var(--space-08);
 }
 
-@media (min-width: 900px) {
+/* 900px at the default font size: the width from which the copy fits over the dark forest
+   on the left of the photograph. The em unit keeps the stacked layout longer when the
+   browser font size is larger. The ratio is only a minimum, so longer copy extends the
+   hero instead of being clipped. */
+@media (min-width: 56.25em) {
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    aspect-ratio: 20 / 9;
+  }
+
   .hero__content {
-    grid-template-columns: 1.1fr 0.9fr;
+    z-index: 1;
+    padding-block: var(--space-10);
+  }
+
+  .hero__body {
+    min-inline-size: min-content;
+    max-inline-size: 44%;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
   }
 }
 

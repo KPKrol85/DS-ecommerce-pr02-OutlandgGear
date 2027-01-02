@@ -200,7 +200,11 @@ Every proposal must preserve accessibility, responsive behavior, light and dark 
 
 ### IMP-DESIGN-04 — Make the landscape the opening scene of the home page
 
-- **Status:** Proposed
+- **Status:** In progress — IMP-DESIGN-04A completed; IMP-DESIGN-04B (responsive image variants, crop refinement, and transfer size) and IMP-DESIGN-04C (typography refinement and comprehensive contrast verification) pending
+- **IMP-DESIGN-04A — Hero Structure & Composition:** COMPLETED — implemented and verified.
+  - **Result:** The owner-approved Dawn Basecamp photograph (1672 × 941 px) replaces the framed two-column hero. From 900 px it fills the full width behind the copy, which stays over the dark forest; below that width the copy sits above an unframed, full-width photograph. The ratio sets only a minimum height, one corner gradient shades the lit grass, and the copy, both actions, and DOM order are unchanged.
+  - **Verification:** At 375, 768, 1440, and 1920 px in both themes the camp and ridge line stayed recognizable, the photograph was the largest hero element, and text reached at least 6.4:1 in rendered pixels (6.2:1 at 960 px). Content stayed usable at 200% zoom and in short landscape viewports, and the photograph caused no layout shift. All 81 build tests and 164 Playwright tests passed, including 17 new hero checks; other browsers and real devices were not tested.
+  - **Open for 04B and 04C:** Every width loads the same 1672 px file (113 KB as AVIF), which is enlarged above 1672 px and on high-density screens. With the browser font size at 150% on a 1920 px screen, isolated bright grass pixels behind the subtitle and the second action drop below 4.5:1.
 - **Priority:** P1
 - **Affected area:** Home hero.
 - **Evidence:** Source: `.hero__content` and `.hero__media` in `css/layout.css` and `css/pages/index.css`. Runtime: the image is 505 × 337 px at both 1440 and 1920 px. Visual: it sits inside a translucent frame beside a 32-character text column.

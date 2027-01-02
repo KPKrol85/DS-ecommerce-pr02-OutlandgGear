@@ -35,11 +35,12 @@ Distributions retain the MIT and ISC copyright and permission notices. Apache 2.
 
 ## Images and Graphics
 
-The project owner confirms that the hero images, product images, company illustrations (including the current showroom image), original raster logo badge, social-sharing graphics, and product placeholders were generated using ChatGPT for the Outland Gear project. The project owner also confirms that the approved Summit Cut brand mark was designed with ChatGPT assistance.
+The project owner confirms that the hero image, product images, company illustrations (including the current showroom image), original raster logo badge, social-sharing graphics, and product placeholders were generated using ChatGPT for the Outland Gear project. The project owner also confirms that the approved Summit Cut brand mark was designed with ChatGPT assistance.
 
 This provenance is based on the project owner's confirmation. It does not constitute a claim of exclusive copyright or independent verification of rights to any third-party inputs.
 
-- The image pipeline generates variants under [`assets/img/`](assets/img/) from 18 canonical files under `assets/img-src/` (14 product, 2 hero, and 2 company images), paired by relative path and filename stem. The product and hero files have JPEG, WebP, and AVIF variants. The company images have PNG, WebP, and AVIF variants.
+- The image pipeline generates variants under [`assets/img/`](assets/img/) from 17 canonical files under `assets/img-src/` (14 product, 1 hero, and 2 company images), paired by relative path and filename stem. The product files have JPEG, WebP, and AVIF variants. The hero and company images have PNG, WebP, and AVIF variants.
+- The [hero image](assets/img/hero/hero.png) on the home page shows the Dawn Basecamp scene and replaces the two earlier hero images.
 - The [showroom image](assets/img/company/about.png) on the About page shows the Summit Cut mark and replaces the earlier showroom illustration.
 - [`logo.svg`](assets/logo/logo.svg) and [`logo-light.svg`](assets/logo/logo-light.svg) implement the Summit Cut mark as native SVG paths without embedded raster images. They share identical geometry and differ only in fill color: Forest Ink `#192D25` and Sand `#F4F1EA`.
 - [`favicon.svg`](assets/fav-icons/favicon.svg) places the same Summit Cut path in Sand on a Forest Ink square as native SVG. [`favicon.ico`](assets/fav-icons/favicon.ico) (16, 32, and 48 px), `apple-touch-icon.png`, and both `web-app-manifest-*.png` icons were rendered from that path with the project's `sharp` dependency. They replace the earlier badge icons produced with [RealFaviconGenerator](https://realfavicongenerator.net/terms-of-service).
